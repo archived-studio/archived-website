@@ -1,0 +1,349 @@
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0 65px;
+  background: var(--color-background);
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-areas:
+    "content visual"
+    "capabilities capabilities";
+  align-items: center;
+  column-gap: 55px;
+  row-gap: 55px;
+}
+
+.hero-content {
+  grid-area: content;
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 28px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+.hero-eyebrow-line {
+  width: 34px;
+  height: 2px;
+  background: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.hero-content h1 {
+  margin: 0;
+  font-size: clamp(46px, 5.2vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+}
+
+.hero-content h1 span {
+  color: var(--color-accent);
+}
+
+.hero-description {
+  max-width: 490px;
+  margin: 27px 0 30px;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 49px;
+  padding: 0 21px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.hero-button:hover {
+  transform: translateY(-3px);
+}
+
+.hero-button-primary {
+  background: var(--color-text-primary);
+  color: var(--color-background);
+  border-color: var(--color-text-primary);
+}
+
+.hero-button-primary:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+}
+
+.hero-button-secondary {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.hero-button-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Mechanical A and mapped light pulses */
+.hero-visual {
+  grid-area: visual;
+  position: relative;
+  isolation: isolate;
+  width: 118%;
+  max-width: 820px;
+  justify-self: end;
+  margin-right: -10%;
+  z-index: 1;
+}
+
+.hero-visual-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 520 / 410;
+  overflow: visible;
+  background: transparent;
+  transform: translateZ(0) scale(1);
+  transform-origin: center center;
+  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-visual:hover .hero-visual-frame {
+    transform: translateZ(0) scale(1.045);
+  }
+}
+
+.hero-artwork {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 24px 32px rgb(0 0 0 / 12%));
+}
+
+.hero-pulse-layers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hero-floor-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 55% 9% at 50% 93%,
+    rgb(255 255 255 / 28%),
+    transparent 70%
+  );
+  opacity: 0.55;
+  animation: archived-floor-breathe 5s ease-in-out infinite;
+}
+
+.hero-pulse-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-pulse-dim {
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+}
+
+.hero-pulse-glow {
+  mix-blend-mode: screen;
+  filter: blur(7px) brightness(1.6);
+  opacity: 0.95;
+}
+
+.hero-pulse-core {
+  mix-blend-mode: screen;
+  filter: brightness(1.1);
+}
+
+@keyframes archived-floor-breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.hero-capabilities {
+  grid-area: capabilities;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.hero-capabilities span {
+  padding: 0 20px;
+  border-right: 1px solid var(--color-border-strong);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.hero-capabilities span:first-child {
+  padding-left: 0;
+}
+
+.hero-capabilities span:last-child {
+  border-right: 0;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .hero-section {
+    padding: 80px 0 55px;
+  }
+
+  .hero-container {
+    column-gap: 30px;
+    row-gap: 40px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(42px, 5.5vw, 58px);
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-visual {
+    width: 112%;
+    max-width: 650px;
+    margin-right: -7%;
+  }
+}
+
+/* Mobile: same approved text-first layout; only the light pulse continues. */
+@media (max-width: 650px) {
+  .hero-section {
+    padding: 65px 0 40px;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "content"
+      "visual"
+      "capabilities";
+    row-gap: 35px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 22px;
+    font-size: 9px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(40px, 10.5vw, 58px);
+  }
+
+  .hero-description {
+    margin: 22px 0 25px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-button {
+    min-height: 46px;
+    padding-inline: 16px;
+    font-size: 12px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .hero-visual-frame {
+    aspect-ratio: 520 / 410;
+  }
+
+  .hero-floor-glow {
+    background: radial-gradient(
+      ellipse 58% 10% at 50% 93%,
+      rgb(255 255 255 / 24%),
+      transparent 70%
+    );
+  }
+
+  .hero-capabilities {
+    gap: 13px 0;
+    margin-top: 0;
+    padding-top: 20px;
+  }
+
+  .hero-capabilities span {
+    padding-inline: 12px;
+    font-size: 10px;
+  }
+
+  .hero-capabilities span:nth-child(3) {
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-floor-glow {
+    animation: none;
+    opacity: 0.55;
+  }
+
+  .hero-pulse-canvas {
+    display: none;
+  }
+  .hero-visual-frame {
+    transition: none;
+  }
+
+  .hero-button {
+    transition: none;
+  }
+}

@@ -1,0 +1,8 @@
+ARCHIVED — Global Theme Consistency Fix
+
+This is the complete project based on the supplied latest archive. All legacy purple About, Contact and homepage CTA accents have been replaced with the shared ARCHIVED sage/graphite theme tokens. Existing pages/routes/assets are retained. The favicon remains the selected geometric A mark.
+
+Run: npm install && npm run dev
+Build check: npm run build
+
+Please review About, Contact, Home and BD Collection case study in both light and dark modes.

@@ -1,0 +1,32 @@
+ARCHIVED — GLOBAL CONSISTENCY AUDIT / FIX NOTES
+
+Source audited: ARCHIVED-consistent-theme-update(1).zip
+
+Confirmed defects corrected:
+1. src/index.css had a self-referencing token:
+   --color-text-primary: var(--color-text-primary)
+   This made the light-mode primary foreground invalid and caused text/background contrast failures.
+2. --color-text was referenced by About and Contact CSS but was not defined.
+3. Navbar CTA used the invalid primary token for its background, making the ivory CTA label/background effectively disappear in light mode.
+4. Contact submit CTA used the same foreground token for background and text.
+5. Contact form focus ring and success icon retained purple colors.
+6. About page decorative visual used purple-tinted shadows and surfaces; changed the shadow to the shared token.
+7. Homepage Contact CTA used invalid foreground token combinations and purple decorative rings.
+8. Footer still used the old S / STUDIO identity and “Studio.” copyright.
+9. BD Collection case study CSS contained purple accent (#7c3aed) and several fixed light surfaces, now mapped to theme tokens.
+10. Favicon replaced with the ARCHIVED geometric A mark.
+
+Shared theme tokens:
+- Light default: warm ivory, graphite, sage.
+- Dark: charcoal, soft white, sage.
+- Inverse surface/text tokens now support readable CTA surfaces in both modes.
+
+Not changed:
+- Site copy, page structure, route architecture, business functionality.
+- Contact form still demonstrates local validation only; it does not send or persist inquiries.
+- Contact email / WhatsApp values remain placeholders because business contact details have not been configured.
+- Hero artwork and pulse map are retained as supplied in the uploaded project.
+
+Build verification:
+- Static source audit completed.
+- A production build has not been run in this environment. Run npm install, npm run build and npm run dev locally.

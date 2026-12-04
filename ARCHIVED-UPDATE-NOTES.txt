@@ -1,0 +1,16 @@
+ARCHIVED — Global visual consistency update
+
+Included:
+- Higher-resolution, sharpened mechanical A asset (same source architecture, no generative redraw)
+- Hero now references /images/archived-mechanical-a-sharp.png
+- Contact page purple styling replaced with shared ARCHIVED theme tokens
+- About and homepage contact CTA legacy purple accents aligned to the same theme tokens
+- Footer branding changed from S / STUDIO to ARCHIVED.
+- Favicon replaced with an ARCHIVED architectural A mark in graphite and sage
+- index.html theme metadata updated
+
+Theme remains:
+Light default: warm ivory #f6f4ef, graphite #171817, sage #8ba394
+Dark: charcoal #111315, soft white, muted sage
+
+No contact credentials or form delivery provider have been configured. The current form remains a local validation/demo flow and must not be presented as delivering messages.

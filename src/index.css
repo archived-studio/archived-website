@@ -1,0 +1,213 @@
+
+@import "tailwindcss";
+
+/* ========================================
+   DESIGN TOKENS
+======================================== */
+
+@theme {
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* ========================================
+   LIGHT THEME — DEFAULT
+======================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --color-background: #f6f4ef;
+  --color-surface: #fffefa;
+  --color-surface-muted: #eeece6;
+
+  /* Typography */
+  --color-text-primary: #191b19;
+  --color-text-secondary: #62655f;
+  --color-text: #191b19;
+  --color-inverse-surface: #191b19;
+  --color-inverse-text: #f6f4ef;
+  --color-inverse-muted: #c8cbc5;
+  --color-text-muted: #999a94;
+
+  /* Brand */
+  --color-accent: #8ba394;
+  --color-accent-hover: #718a7a;
+
+  /* Structure */
+  --color-border: #e5e5e0;
+  --color-border-strong: #d5d5cf;
+
+  /* Effects */
+  --shadow-soft: 0 8px 30px rgb(25 25 20 / 5%);
+  --shadow-floating: 0 12px 40px rgb(25 25 20 / 8%);
+
+  /* Layout */
+  --container-width: 1240px;
+  --page-gutter: 6%;
+}
+
+/* ========================================
+   DARK THEME
+======================================== */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --color-background: #111315;
+  --color-surface: #191c1e;
+  --color-surface-muted: #25292a;
+
+  /* Typography */
+  --color-text-primary: #f0f0f2;
+  --color-text: #f0f0f2;
+  --color-inverse-surface: #f0f0f2;
+  --color-inverse-text: #111315;
+  --color-inverse-muted: #555b59;
+  --color-text-secondary: #b0b2bb;
+  --color-text-muted: #858893;
+
+  /* Brand */
+  --color-accent: #a7bcae;
+  --color-accent-hover: #c2d2c7;
+
+  /* Structure */
+  --color-border: #30333b;
+  --color-border-strong: #414550;
+
+  /* Effects */
+  --shadow-soft: 0 8px 30px rgb(0 0 0 / 18%);
+  --shadow-floating: 0 12px 40px rgb(0 0 0 / 28%);
+}
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-background);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+code,
+.mono {
+  font-family: var(--font-mono);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  color: #ffffff;
+  background: var(--color-accent);
+}
+
+/* ========================================
+   SHARED LAYOUT
+======================================== */
+
+.container {
+  width: min(
+    calc(100% - (var(--page-gutter) * 2)),
+    var(--container-width)
+  );
+  margin-inline: auto;
+}
+
+section {
+  position: relative;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ========================================
+   THEME TRANSITIONS
+======================================== */
+
+.site-header,
+.navbar,
+.navbar-link,
+.navbar-cta,
+.mobile-menu-button,
+body,
+footer,
+.project-card,
+.project-details,
+.case-study-page,
+.case-section,
+.case-hero,
+.case-ending,
+input,
+textarea,
+select {
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

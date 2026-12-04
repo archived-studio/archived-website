@@ -1,0 +1,245 @@
+
+.contact-cta-section {
+  padding: 110px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* LIGHT MODE — soft sage-stone */
+.contact-cta-card {
+  --cta-bg: #e9ece6;
+  --cta-text: #191b19;
+  --cta-muted: #62655f;
+  --cta-border: rgb(25 27 25 / 12%);
+  --cta-ring: rgb(113 138 122 / 17%);
+  --cta-button-bg: #191b19;
+  --cta-button-text: #f6f4ef;
+
+  position: relative;
+  overflow: hidden;
+  padding: 38px 48px;
+  border: 1px solid rgb(25 27 25 / 5%);
+  border-radius: 8px;
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  isolation: isolate;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+/* DARK MODE — elevated charcoal */
+:root[data-theme='dark'] .contact-cta-card {
+  --cta-bg: #1d2421;
+  --cta-text: #f0f0ed;
+  --cta-muted: #b7bdb8;
+  --cta-border: rgb(240 240 237 / 12%);
+  --cta-ring: rgb(167 188 174 / 13%);
+  --cta-button-bg: #eaece7;
+  --cta-button-text: #191b19;
+
+  border-color: rgb(255 255 255 / 5%);
+}
+
+.contact-cta-top,
+.contact-cta-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.contact-cta-top {
+  color: var(--cta-muted);
+}
+
+.contact-cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  padding: 95px 0 105px;
+}
+
+.contact-cta-content h2 {
+  margin: 0;
+  color: var(--cta-text);
+  font-family: var(--font-heading);
+  font-size: clamp(46px, 7vw, 88px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+
+.contact-cta-content h2 span {
+  color: var(--color-accent);
+}
+
+.contact-cta-content p {
+  max-width: 460px;
+  margin: 28px 0 32px;
+  color: var(--cta-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.contact-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 23px;
+  border: 1px solid var(--cta-button-bg);
+  border-radius: 100px;
+  background: var(--cta-button-bg);
+  color: var(--cta-button-text);
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms ease,
+    gap 220ms ease;
+}
+
+.contact-cta-button:hover {
+  gap: 20px;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #191b19;
+  transform: translateY(-3px);
+}
+
+.contact-cta-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.contact-cta-bottom {
+  position: relative;
+  z-index: 2;
+  padding-top: 23px;
+  border-top: 1px solid var(--cta-border);
+  color: var(--cta-muted);
+}
+
+.contact-cta-bottom span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Decorative rings */
+.contact-cta-decoration {
+  position: absolute;
+  top: 0;
+  right: -10%;
+  bottom: 0;
+  z-index: -1;
+  width: 60%;
+  pointer-events: none;
+}
+
+.cta-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  aspect-ratio: 1;
+  border: 1px solid var(--cta-ring);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: ring-rotate 35s linear infinite;
+}
+
+.ring-one {
+  width: 300px;
+}
+
+.ring-two {
+  width: 450px;
+  animation-duration: 45s;
+  animation-direction: reverse;
+}
+
+.ring-three {
+  width: 600px;
+  animation-duration: 55s;
+}
+
+@keyframes ring-rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .contact-cta-section {
+    padding: 70px 0;
+  }
+
+  .contact-cta-card {
+    padding: 26px 22px;
+  }
+
+  .contact-cta-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 9px;
+  }
+
+  .contact-cta-content {
+    padding: 75px 0;
+  }
+
+  .contact-cta-content h2 {
+    font-size: clamp(43px, 11vw, 65px);
+  }
+
+  .contact-cta-content p {
+    font-size: 14px;
+  }
+
+  .contact-cta-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    font-size: 9px;
+  }
+
+  .contact-cta-decoration {
+    right: -45%;
+    width: 100%;
+  }
+
+  .ring-one {
+    width: 220px;
+  }
+
+  .ring-two {
+    width: 340px;
+  }
+
+  .ring-three {
+    width: 460px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cta-ring {
+    animation: none;
+  }
+
+  .contact-cta-button {
+    transition: none;
+  }
+}

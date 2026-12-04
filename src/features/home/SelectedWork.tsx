@@ -1,0 +1,149 @@
+
+import { ArrowUpRight, ExternalLink } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
+import './SelectedWork.css'
+
+const technologies = [
+  'React',
+  'TypeScript',
+  'Supabase',
+  'PostgreSQL',
+  'Tailwind CSS',
+]
+
+const capabilities = [
+  'Product catalogue',
+  'Admin CMS',
+  'Customer inquiries',
+]
+
+function SelectedWork() {
+  const shouldReduceMotion = useReducedMotion()
+
+  return (
+    <section className="work-section" id="work">
+      <div className="container">
+
+        <motion.div
+          className="work-heading"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.7 }}
+        >
+          <div>
+            <span className="section-eyebrow">
+              SELECTED WORK <span>/</span> 02
+            </span>
+
+            <h2>
+              Built around
+              <br />
+              <span>real business needs.</span>
+            </h2>
+          </div>
+
+          <p>
+            Practical digital solutions shaped around real business
+            requirements, thoughtful design and purposeful engineering.
+          </p>
+        </motion.div>
+
+        <motion.article
+          className="project-card"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.8 }}
+        >
+          <a
+            href="https://www.bd-collection.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-visual"
+            aria-label="Visit the BD Collection website"
+          >
+            <div className="project-image-wrapper">
+              <img
+                src="/images/bd-collection-homepage.webp"
+                alt="BD Collection fashion e-commerce storefront"
+                className="project-image"
+                loading="lazy"
+              />
+
+              <div className="project-image-overlay">
+                <span>
+                  VIEW LIVE WEBSITE
+                  <ExternalLink size={15} />
+                </span>
+              </div>
+            </div>
+
+            <div className="project-image-caption">
+              <span>BD COLLECTION — STOREFRONT</span>
+              <span>2026</span>
+            </div>
+          </a>
+
+          <div className="project-details">
+            <div className="project-meta">
+              <span>01 / CLIENT PROJECT</span>
+              <span>FASHION & COMMERCE</span>
+            </div>
+
+            <div className="project-main-content">
+              <span className="project-kicker">
+                DIGITAL COMMERCE SYSTEM
+              </span>
+
+              <h3>BD Collection</h3>
+
+              <p>
+                A custom e-commerce platform built for a fashion
+                business. The experience brings together product
+                discovery, category navigation and customer inquiries,
+                supported by an integrated admin system for managing
+                products and storefront content.
+              </p>
+
+              <div className="project-capabilities">
+                {capabilities.map((capability) => (
+                  <span key={capability}>{capability}</span>
+                ))}
+              </div>
+
+              <div className="project-tags">
+                {technologies.map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="project-actions">
+              <a
+                href="https://www.bd-collection.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-link"
+              >
+                Visit live website
+                <ArrowUpRight size={17} />
+              </a>
+
+              <Link
+                to="/work/bd-collection"
+                className="project-secondary-link"
+              >
+                Explore case study
+              </Link>
+            </div>
+          </div>
+        </motion.article>
+      </div>
+    </section>
+  )
+}
+
+export default SelectedWork
+
