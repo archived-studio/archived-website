@@ -8,6 +8,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { supabase } from '../../lib/supabase'
 import './ContactPage.css'
 
 const serviceOptions = [
@@ -33,22 +34,64 @@ function ContactPage() {
 
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
     setSubmitting(true)
+    setErrorMessage('')
 
-    // Temporary local confirmation.
-    // Replace this with a Supabase request later.
-    window.setTimeout(() => {
-      setSubmitting(false)
+    const form = event.currentTarget
+    const formData = new FormData(form)
+
+    const inquiry = {
+      name: String(formData.get('name') ?? '').trim(),
+      email: String(formData.get('email') ?? '').trim(),
+      company: String(formData.get('company') ?? '').trim() || null,
+      website_type: String(formData.get('service') ?? ''),
+      budget: String(formData.get('budget') ?? ''),
+      timeline: String(formData.get('timeline') ?? ''),
+      message: String(formData.get('message') ?? '').trim(),
+    }
+
+    try {
+      const { error } = await supabase
+        .from('inquiries')
+        .insert(inquiry)
+
+      if (error) {
+        throw error
+      }
+
+      const { error: notificationError } = await supabase.functions.invoke(
+        'notify-inquiry',
+        {
+          body: inquiry,
+        },
+      )
+
+      if (notificationError) {
+        console.error('Email notification failed:', notificationError)
+      }
+
       setSubmitted(true)
-    }, 700)
+      form.reset()
+      setSelectedService('')
+    } catch (error) {
+      console.error('Inquiry submission failed:', error)
+
+      setErrorMessage(
+        'We could not send your inquiry right now. Please try again in a moment.',
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   function handleReset() {
     setSubmitted(false)
+    setErrorMessage('')
   }
 
   return (
@@ -127,15 +170,14 @@ function ContactPage() {
                 </div>
 
                 <span className="contact-page-label">
-                  FORM DEMONSTRATION COMPLETE
+                  INQUIRY RECEIVED
                 </span>
 
                 <h2>Thank you for your interest.</h2>
 
                 <p>
-                  Your form passed validation successfully. This is
-                  currently a local demonstration, so your information
-                  has not been sent or saved.
+                  Your project inquiry has been submitted successfully.
+                  We'll review your details and get back to you.
                 </p>
 
                 <button
@@ -311,20 +353,26 @@ function ContactPage() {
                     </div>
                   </div>
 
+                  {errorMessage && (
+                    <p role="alert" aria-live="polite">
+                      {errorMessage}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
                     className="contact-submit-button"
                     disabled={submitting}
                   >
                     {submitting
-                      ? 'Validating...'
+                      ? 'Sending inquiry...'
                       : 'Send project inquiry'}
                     {!submitting && <ArrowUpRight size={18} />}
                   </button>
 
                   <p className="contact-form-note">
-                    * Required fields. Your information is not transmitted
-                    or stored yet.
+                    * Required fields. Your information will be securely
+                    submitted for project review.
                   </p>
                 </form>
               </>
