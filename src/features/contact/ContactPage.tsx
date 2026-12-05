@@ -19,12 +19,28 @@ const serviceOptions = [
   'Not sure yet',
 ]
 
+type ProjectConfig = {
+  packageName?: string
+  packagePrice?: string
+  addOns?: string[]
+  additionalNotes?: string
+  estimateLabel?: string
+}
+
 function ContactPage() {
   const location = useLocation()
 
-  const requestedService = (
-    location.state as { service?: string } | null
-  )?.service
+  const locationState = location.state as {
+    service?: string
+    projectConfig?: ProjectConfig
+  } | null
+
+  const requestedService = locationState?.service
+  const projectConfig = locationState?.projectConfig
+
+  const [showProjectConfig, setShowProjectConfig] = useState(
+    Boolean(projectConfig),
+  )
 
   const [selectedService, setSelectedService] = useState(() =>
     serviceOptions.includes(requestedService ?? '')
@@ -35,6 +51,37 @@ function ContactPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const [formResetKey, setFormResetKey] = useState(0)
+
+  const projectSummary =
+    showProjectConfig && projectConfig
+      ? [
+        'PROJECT CONFIGURATION',
+        `Service: ${requestedService ?? 'Not specified'}`,
+        `Package: ${projectConfig.packageName ?? 'Not selected'}`,
+        `Starting price: ${projectConfig.packagePrice ?? 'To be discussed'}`,
+        `Additional requirements: ${projectConfig.addOns?.length
+          ? projectConfig.addOns.join(', ')
+          : 'None selected'
+        }`,
+        projectConfig.additionalNotes
+          ? `Other requirements: ${projectConfig.additionalNotes}`
+          : '',
+        '',
+        'Additional project details:',
+      ]
+        .filter(Boolean)
+        .join('\n')
+      : ''
+
+  const initialBudget =
+    showProjectConfig && projectConfig?.packagePrice === '৳30,000'
+      ? 'BDT 20,000–50,000'
+      : showProjectConfig && projectConfig?.packagePrice === '৳65,000'
+        ? 'BDT 50,000–100,000'
+        : showProjectConfig && projectConfig?.packagePrice === '৳100,000+'
+          ? 'BDT 100,000–250,000'
+          : ''
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -64,20 +111,19 @@ function ContactPage() {
         throw error
       }
 
-      const { error: notificationError } = await supabase.functions.invoke(
-        'notify-inquiry',
-        {
+      const { error: notificationError } =
+        await supabase.functions.invoke('notify-inquiry', {
           body: inquiry,
-        },
-      )
+        })
 
       if (notificationError) {
-        console.error('Email notification failed:', notificationError)
+        console.error(
+          'Email notification failed:',
+          notificationError,
+        )
       }
 
       setSubmitted(true)
-      form.reset()
-      setSelectedService('')
     } catch (error) {
       console.error('Inquiry submission failed:', error)
 
@@ -92,6 +138,9 @@ function ContactPage() {
   function handleReset() {
     setSubmitted(false)
     setErrorMessage('')
+    setSelectedService('')
+    setShowProjectConfig(false)
+    setFormResetKey((key) => key + 1)
   }
 
   return (
@@ -203,12 +252,54 @@ function ContactPage() {
                   </p>
                 </div>
 
-                <form className="contact-form" onSubmit={handleSubmit}>
+                {showProjectConfig && projectConfig && (
+                  <div className="contact-project-summary">
+                    <span className="contact-page-label">
+                      YOUR PROJECT SELECTION
+                    </span>
+
+                    <div>
+                      <span>Service</span>
+                      <strong>{requestedService}</strong>
+                    </div>
+
+                    <div>
+                      <span>Package</span>
+                      <strong>{projectConfig.packageName}</strong>
+                    </div>
+
+                    <div>
+                      <span>Starting price</span>
+                      <strong>{projectConfig.packagePrice}</strong>
+                    </div>
+
+                    <div>
+                      <span>Additional requirements</span>
+                      <strong>
+                        {projectConfig.addOns?.length
+                          ? projectConfig.addOns.join(', ')
+                          : 'None selected'}
+                      </strong>
+                    </div>
+
+                    <p>
+                      We'll review your selections and confirm the final
+                      scope and quotation with you.
+                    </p>
+                  </div>
+                )}
+
+                <form
+                  key={formResetKey}
+                  className="contact-form"
+                  onSubmit={handleSubmit}
+                >
                   <div className="contact-form-grid">
                     <div className="contact-field">
                       <label htmlFor="contact-name">
                         Full name *
                       </label>
+
                       <input
                         id="contact-name"
                         name="name"
@@ -224,6 +315,7 @@ function ContactPage() {
                       <label htmlFor="contact-email">
                         Email address *
                       </label>
+
                       <input
                         id="contact-email"
                         name="email"
@@ -239,6 +331,7 @@ function ContactPage() {
                         Company / business
                         <span>Optional</span>
                       </label>
+
                       <input
                         id="contact-company"
                         name="company"
@@ -252,6 +345,7 @@ function ContactPage() {
                       <label htmlFor="contact-service">
                         Service required *
                       </label>
+
                       <select
                         id="contact-service"
                         name="service"
@@ -277,30 +371,37 @@ function ContactPage() {
                       <label htmlFor="contact-budget">
                         Estimated budget *
                       </label>
+
                       <select
                         id="contact-budget"
                         name="budget"
-                        defaultValue=""
+                        defaultValue={initialBudget}
                         required
                       >
                         <option value="" disabled>
                           Select a budget
                         </option>
+
                         <option value="Under BDT 20,000">
                           Under ৳20,000
                         </option>
+
                         <option value="BDT 20,000–50,000">
                           ৳20,000 – ৳50,000
                         </option>
+
                         <option value="BDT 50,000–100,000">
                           ৳50,000 – ৳100,000
                         </option>
+
                         <option value="BDT 100,000–250,000">
                           ৳100,000 – ৳250,000
                         </option>
+
                         <option value="Above BDT 250,000">
                           Above ৳250,000
                         </option>
+
                         <option value="Not decided">
                           Not decided
                         </option>
@@ -311,6 +412,7 @@ function ContactPage() {
                       <label htmlFor="contact-timeline">
                         Expected timeline *
                       </label>
+
                       <select
                         id="contact-timeline"
                         name="timeline"
@@ -320,15 +422,19 @@ function ContactPage() {
                         <option value="" disabled>
                           When would you like to start?
                         </option>
+
                         <option value="As soon as possible">
                           As soon as possible
                         </option>
+
                         <option value="Within 2–4 weeks">
                           Within 2–4 weeks
                         </option>
+
                         <option value="Within 1–3 months">
                           Within 1–3 months
                         </option>
+
                         <option value="Flexible">
                           Flexible
                         </option>
@@ -339,14 +445,17 @@ function ContactPage() {
                       <label htmlFor="contact-message">
                         Tell us about your project *
                       </label>
+
                       <textarea
                         id="contact-message"
                         name="message"
                         rows={5}
                         placeholder="What are you planning to build? What problem are you trying to solve?"
+                        defaultValue={projectSummary}
                         required
                         minLength={20}
                       />
+
                       <span className="contact-field-hint">
                         Please provide at least 20 characters.
                       </span>
@@ -367,6 +476,7 @@ function ContactPage() {
                     {submitting
                       ? 'Sending inquiry...'
                       : 'Send project inquiry'}
+
                     {!submitting && <ArrowUpRight size={18} />}
                   </button>
 

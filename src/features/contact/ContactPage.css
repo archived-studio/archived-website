@@ -114,6 +114,44 @@
   line-height: 1.8;
 }
 
+/* Configurator handoff summary */
+
+.contact-project-summary {
+  display: grid;
+  gap: 13px;
+  margin: 0 0 30px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+}
+
+.contact-project-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact-project-summary > div span {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.contact-project-summary > div strong {
+  max-width: 65%;
+  color: var(--color-text-primary);
+  font-size: 11px;
+  text-align: right;
+}
+
+.contact-project-summary > p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
 /* Form fields */
 
 .contact-form-grid {

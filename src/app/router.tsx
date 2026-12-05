@@ -12,6 +12,7 @@ import ContactPage from '../features/contact/ContactPage'
 import AboutPage from '../features/about/AboutPage'
 import BDCollectionCaseStudy from '../features/work/BDCollectionCaseStudy'
 import ServicesPage from '../features/services/ServicesPage'
+import ProjectConfigurator from '../features/project/ProjectConfigurator'
 
 function HomePage() {
   return (
@@ -32,6 +33,7 @@ export const router = createBrowserRouter([
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/services', element: <ServicesPage /> },
+      { path: '/start-project', element: <ProjectConfigurator /> },
       { path: '/work', element: <SelectedWork /> },
       { path: '/work/bd-collection', element: <BDCollectionCaseStudy /> },
       { path: '/about', element: <AboutPage /> },
