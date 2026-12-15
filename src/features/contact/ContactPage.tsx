@@ -175,6 +175,36 @@ function ContactPage() {
         console.error(
           'Inquiry saved, but email notification was not delivered.',
         )
+      } try {
+        const { error } = await supabase
+          .from('inquiries')
+          .insert(inquiry)
+
+        if (error) {
+          throw error
+        }
+
+        const { error: notificationError } =
+          await supabase.functions.invoke('notify-inquiry', {
+            body: inquiry,
+          })
+
+        if (notificationError) {
+          console.error(
+            'Email notification failed:',
+            notificationError,
+          )
+        }
+
+        setSubmitted(true)
+      } catch (error) {
+        console.error('Inquiry submission failed:', error)
+
+        setErrorMessage(
+          'We could not send your inquiry right now. Please try again in a moment.',
+        )
+      } finally {
+        setSubmitting(false)
       }
 
       setSubmitted(true)
