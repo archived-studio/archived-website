@@ -1,6 +1,6 @@
-
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
+import { socialLinks } from '../../config/socialLinks'
 import './Footer.css'
 
 const footerLinks = [
@@ -9,13 +9,13 @@ const footerLinks = [
   { label: 'Services', path: '/services' },
   { label: 'About', path: '/about' },
   { label: 'Contact', path: '/contact' },
+  { label: 'Privacy Policy', path: '/privacy-policy' },
 ]
 
 function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-main container">
-
         <div className="footer-intro">
           <Link to="/" className="footer-brand" aria-label="ARCHIVED home">
             <span>ARCHIVED<span className="brand-period">.</span></span>
@@ -44,18 +44,27 @@ function Footer() {
           ))}
         </div>
 
-        <div className="footer-details">
-          <span className="footer-label">GET IN TOUCH</span>
+        <div className="footer-social">
+          <span className="footer-label">CONNECT WITH US</span>
 
-          <Link to="/contact">
-            Have a project in mind?
-          </Link>
-
-          <p>
-            Let's discuss how we can
-            build something meaningful.
-          </p>
+          <div className="footer-social-links">
+            {socialLinks.map(({ label, value, href, Icon, external }) => (
+              <a
+                key={label}
+                href={href}
+                {...(external
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+                aria-label={`${label}: ${value}`}
+              >
+                <Icon size={17} aria-hidden="true" />
+                <span>{value}</span>
+                <ArrowUpRight size={12} className="footer-social-arrow" />
+              </a>
+            ))}
+          </div>
         </div>
+
 
       </div>
 

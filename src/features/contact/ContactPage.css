@@ -69,21 +69,47 @@
 
 .contact-page-links {
   display: grid;
-  gap: 18px;
-  margin-top: 45px;
+  gap: 0;
+  margin-top: 35px;
+  border-top: 1px solid var(--color-border);
 }
 
-.contact-page-links div {
+.contact-page-links a {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
+  min-height: 52px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--color-border);
   color: var(--color-text);
   font-size: 13px;
+  transition: color 180ms ease, padding 180ms ease;
 }
 
-.contact-page-links svg {
-  color: var(--color-accent);
+.contact-page-links a > svg:first-child {
   flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.contact-page-links a:hover {
+  padding-left: 7px;
+  color: var(--color-accent);
+}
+
+.contact-page-links a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.contact-link-arrow {
+  margin-left: auto;
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-page-links a {
+    transition: none;
+  }
 }
 
 /* Form card */
@@ -376,4 +402,26 @@
   .contact-submit-button {
     transition: none;
   }
+}
+
+
+/* Privacy Policy link beneath the contact form */
+.contact-privacy-link {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.contact-privacy-link:hover {
+  color: var(--color-accent);
+}
+
+/* Spam protection: visually hidden honeypot field */
+.contact-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }

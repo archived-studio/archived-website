@@ -1,0 +1,137 @@
+.not-found-page {
+  display: flex;
+  align-items: center;
+  min-height: 68vh;
+  padding: 85px 0 65px;
+  background: var(--color-background);
+}
+
+.not-found-content {
+  max-width: 720px;
+  padding: 25px 0 75px;
+}
+
+.not-found-eyebrow {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+.not-found-number {
+  margin: 28px 0 5px;
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(110px, 22vw, 220px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+}
+
+.not-found-number span {
+  color: var(--color-accent);
+}
+
+.not-found-content h1 {
+  margin: 25px 0 15px;
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.not-found-content > p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.not-found-home,
+.not-found-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.not-found-home {
+  padding: 0 18px;
+  border: 1px solid var(--color-inverse-surface);
+  border-radius: 3px;
+  background: var(--color-inverse-surface);
+  color: var(--color-inverse-text);
+}
+
+.not-found-contact {
+  color: var(--color-text-primary);
+}
+
+.not-found-home:hover,
+.not-found-contact:hover {
+  transform: translateY(-2px);
+}
+
+.not-found-contact:hover {
+  color: var(--color-accent-hover);
+}
+
+.not-found-home:focus-visible,
+.not-found-contact:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.not-found-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 600px) {
+  .not-found-page {
+    min-height: 65vh;
+    padding: 65px 0 45px;
+  }
+
+  .not-found-content {
+    padding-bottom: 55px;
+  }
+
+  .not-found-actions {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .not-found-footer {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-home,
+  .not-found-contact {
+    transition: none;
+  }
+}

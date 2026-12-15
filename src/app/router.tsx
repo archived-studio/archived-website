@@ -13,6 +13,8 @@ import AboutPage from '../features/about/AboutPage'
 import BDCollectionCaseStudy from '../features/work/BDCollectionCaseStudy'
 import ServicesPage from '../features/services/ServicesPage'
 import ProjectConfigurator from '../features/project/ProjectConfigurator'
+import PrivacyPolicyPage from '../features/legal/PrivacyPolicyPage'
+import NotFoundPage from '../features/not-found/NotFoundPage'
 
 function HomePage() {
   return (
@@ -38,6 +40,8 @@ export const router = createBrowserRouter([
       { path: '/work/bd-collection', element: <BDCollectionCaseStudy /> },
       { path: '/about', element: <AboutPage /> },
       { path: '/contact', element: <ContactPage /> },
+      { path: '/privacy-policy', element: <PrivacyPolicyPage /> },
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
 ])
