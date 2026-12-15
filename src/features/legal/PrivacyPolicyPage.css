@@ -1,0 +1,115 @@
+.privacy-page {
+  padding: 95px 0 110px;
+  background: var(--color-background);
+}
+
+.privacy-header {
+  max-width: 800px;
+  padding-bottom: 55px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.privacy-eyebrow,
+.privacy-updated {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.privacy-header h1 {
+  margin: 28px 0 18px;
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(54px, 8vw, 88px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.privacy-header h1 span {
+  color: var(--color-accent);
+}
+
+.privacy-header > p {
+  max-width: 580px;
+  margin: 0 0 25px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.privacy-updated {
+  color: var(--color-text-muted);
+  font-size: 9px;
+}
+
+.privacy-content {
+  max-width: 800px;
+  padding-top: 25px;
+}
+
+.privacy-content section {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.privacy-content h2 {
+  margin: 0 0 15px;
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.privacy-content p,
+.privacy-content li {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.privacy-content p {
+  margin: 0 0 13px;
+}
+
+.privacy-content p:last-child {
+  margin-bottom: 0;
+}
+
+.privacy-content ul {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0 16px;
+  padding-left: 22px;
+}
+
+.privacy-content a {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy-content a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .privacy-page {
+    padding: 70px 0 80px;
+  }
+
+  .privacy-header {
+    padding-bottom: 38px;
+  }
+
+  .privacy-header h1 {
+    font-size: clamp(48px, 12vw, 68px);
+  }
+
+  .privacy-content section {
+    padding: 23px 0;
+  }
+}

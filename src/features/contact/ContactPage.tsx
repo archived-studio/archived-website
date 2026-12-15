@@ -1,14 +1,13 @@
 
 import { useState, type FormEvent } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
   ArrowUpRight,
-  Mail,
-  MessageCircle,
   CheckCircle2,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { supabase } from '../../lib/supabase'
+import { socialLinks } from '../../config/socialLinks'
 import './ContactPage.css'
 
 const serviceOptions = [
@@ -91,6 +90,15 @@ function ContactPage() {
 
     const form = event.currentTarget
     const formData = new FormData(form)
+    const honeypot = String(
+      formData.get('website_url') ?? '',
+    ).trim()
+
+    if (honeypot) {
+      setSubmitted(true)
+      setSubmitting(false)
+      return
+    }
 
     const inquiry = {
       name: String(formData.get('name') ?? '').trim(),
@@ -102,34 +110,124 @@ function ContactPage() {
       message: String(formData.get('message') ?? '').trim(),
     }
 
+    const emailPattern =
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (
+      inquiry.name.length < 2 ||
+      inquiry.name.length > 100 ||
+      inquiry.email.length > 254 ||
+      !emailPattern.test(inquiry.email) ||
+      (inquiry.company?.length ?? 0) > 120 ||
+      inquiry.website_type.trim().length < 1 ||
+      inquiry.website_type.length > 100 ||
+      inquiry.budget.trim().length < 1 ||
+      inquiry.budget.length > 50 ||
+      inquiry.timeline.trim().length < 1 ||
+      inquiry.timeline.length > 50 ||
+      inquiry.message.length < 20 ||
+      inquiry.message.length > 3000
+    ) {
+      setErrorMessage(
+        'Please check your details. Make sure all required fields are valid and within their character limits.',
+      )
+      setSubmitting(false)
+      return
+    }
+
     try {
-      const { error } = await supabase
-        .from('inquiries')
-        .insert(inquiry)
-
-      if (error) {
-        throw error
-      }
-
-      const { error: notificationError } =
+      const { data: notificationData, error: submissionError } =
         await supabase.functions.invoke('notify-inquiry', {
           body: inquiry,
         })
 
-      if (notificationError) {
+      if (submissionError) {
+        const context = (
+          submissionError as {
+            context?: { json?: () => Promise<{ error?: string }> }
+          }
+        ).context
+
+        let responseMessage = ''
+
+        try {
+          const responseBody = await context?.json?.()
+          responseMessage = responseBody?.error ?? ''
+        } catch {
+          // Use the generic error message if the response cannot be read.
+        }
+
+        if (responseMessage.includes('Too many inquiries')) {
+          setErrorMessage(
+            "You've recently submitted several inquiries using this email address. Please try again later.",
+          )
+          return
+        }
+
+        throw submissionError
+      }
+
+      if (!notificationData?.success || !notificationData?.saved) {
+        throw new Error('Inquiry submission was not confirmed.')
+      }
+
+      if (!notificationData.notificationSent) {
         console.error(
-          'Email notification failed:',
-          notificationError,
+          'Inquiry saved, but email notification was not delivered.',
         )
+      } try {
+        const { error } = await supabase
+          .from('inquiries')
+          .insert(inquiry)
+
+        if (error) {
+          throw error
+        }
+
+        const { error: notificationError } =
+          await supabase.functions.invoke('notify-inquiry', {
+            body: inquiry,
+          })
+
+        if (notificationError) {
+          console.error(
+            'Email notification failed:',
+            notificationError,
+          )
+        }
+
+        setSubmitted(true)
+      } catch (error) {
+        console.error('Inquiry submission failed:', error)
+
+        setErrorMessage(
+          'We could not send your inquiry right now. Please try again in a moment.',
+        )
+      } finally {
+        setSubmitting(false)
       }
 
       setSubmitted(true)
     } catch (error) {
       console.error('Inquiry submission failed:', error)
 
-      setErrorMessage(
-        'We could not send your inquiry right now. Please try again in a moment.',
-      )
+      const submissionError = error as {
+        code?: string
+        message?: string
+      }
+
+      if (
+        submissionError.code === 'P0001' &&
+        submissionError.message?.includes('Too many inquiries')
+      ) {
+        setErrorMessage(
+          "You've recently submitted several inquiries using this email address. Please try again later.",
+        )
+      } else {
+        setErrorMessage(
+          'We could not send your inquiry right now. Please try again in a moment.',
+        )
+      }
     } finally {
       setSubmitting(false)
     }
@@ -194,15 +292,24 @@ function ContactPage() {
             </p>
 
             <div className="contact-page-links">
-              <div>
-                <Mail size={18} />
-                <span>Email contact coming soon</span>
-              </div>
-
-              <div>
-                <MessageCircle size={18} />
-                <span>WhatsApp contact coming soon</span>
-              </div>
+              {socialLinks.map(({ label, value, href, Icon, external }) => (
+                <a
+                  key={label}
+                  href={href}
+                  {...(external
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                  aria-label={`Contact ARCHIVED via ${label}: ${value}`}
+                >
+                  <Icon size={18} aria-hidden="true" />
+                  <span>{value}</span>
+                  <ArrowUpRight
+                    size={14}
+                    className="contact-link-arrow"
+                    aria-hidden="true"
+                  />
+                </a>
+              ))}
             </div>
           </motion.div>
 
@@ -294,6 +401,14 @@ function ContactPage() {
                   className="contact-form"
                   onSubmit={handleSubmit}
                 >
+                  <div className="contact-honeypot" aria-hidden="true">
+                    <input
+                      type="text"
+                      name="website_url"
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
                   <div className="contact-form-grid">
                     <div className="contact-field">
                       <label htmlFor="contact-name">
@@ -308,6 +423,7 @@ function ContactPage() {
                         autoComplete="name"
                         required
                         minLength={2}
+                        maxLength={100}
                       />
                     </div>
 
@@ -323,6 +439,7 @@ function ContactPage() {
                         placeholder="you@example.com"
                         autoComplete="email"
                         required
+                        maxLength={254}
                       />
                     </div>
 
@@ -338,6 +455,7 @@ function ContactPage() {
                         type="text"
                         placeholder="Your company or business name"
                         autoComplete="organization"
+                        maxLength={120}
                       />
                     </div>
 
@@ -454,6 +572,7 @@ function ContactPage() {
                         defaultValue={projectSummary}
                         required
                         minLength={20}
+                        maxLength={3000}
                       />
 
                       <span className="contact-field-hint">
@@ -481,8 +600,14 @@ function ContactPage() {
                   </button>
 
                   <p className="contact-form-note">
-                    * Required fields. Your information will be securely
-                    submitted for project review.
+                    * Required fields. Please read our{' '}
+                    <Link
+                      to="/privacy-policy"
+                      className="contact-privacy-link"
+                    >
+                      Privacy Policy
+                    </Link>{' '}
+                    to understand how your inquiry information is handled.
                   </p>
                 </form>
               </>
