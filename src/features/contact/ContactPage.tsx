@@ -55,22 +55,23 @@ function ContactPage() {
   const projectSummary =
     showProjectConfig && projectConfig
       ? [
-        'PROJECT CONFIGURATION',
-        `Service: ${requestedService ?? 'Not specified'}`,
-        `Package: ${projectConfig.packageName ?? 'Not selected'}`,
-        `Starting price: ${projectConfig.packagePrice ?? 'To be discussed'}`,
-        `Additional requirements: ${projectConfig.addOns?.length
-          ? projectConfig.addOns.join(', ')
-          : 'None selected'
-        }`,
-        projectConfig.additionalNotes
-          ? `Other requirements: ${projectConfig.additionalNotes}`
-          : '',
-        '',
-        'Additional project details:',
-      ]
-        .filter(Boolean)
-        .join('\n')
+          'PROJECT CONFIGURATION',
+          `Service: ${requestedService ?? 'Not specified'}`,
+          `Package: ${projectConfig.packageName ?? 'Not selected'}`,
+          `Starting price: ${projectConfig.packagePrice ?? 'To be discussed'}`,
+          `Additional requirements: ${
+            projectConfig.addOns?.length
+              ? projectConfig.addOns.join(', ')
+              : 'None selected'
+          }`,
+          projectConfig.additionalNotes
+            ? `Other requirements: ${projectConfig.additionalNotes}`
+            : '',
+          '',
+          'Additional project details:',
+        ]
+          .filter(Boolean)
+          .join('\n')
       : ''
 
   const initialBudget =
@@ -90,6 +91,7 @@ function ContactPage() {
 
     const form = event.currentTarget
     const formData = new FormData(form)
+
     const honeypot = String(
       formData.get('website_url') ?? '',
     ).trim()
@@ -110,8 +112,7 @@ function ContactPage() {
       message: String(formData.get('message') ?? '').trim(),
     }
 
-    const emailPattern =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
     if (
       inquiry.name.length < 2 ||
@@ -136,98 +137,46 @@ function ContactPage() {
     }
 
     try {
-      const { data: notificationData, error: submissionError } =
-        await supabase.functions.invoke('notify-inquiry', {
-          body: inquiry,
-        })
+      // 1. Save the inquiry directly to Supabase.
+      const { error } = await supabase
+        .from('inquiries')
+        .insert(inquiry)
 
-      if (submissionError) {
-        const context = (
-          submissionError as {
-            context?: { json?: () => Promise<{ error?: string }> }
-          }
-        ).context
-
-        let responseMessage = ''
-
-        try {
-          const responseBody = await context?.json?.()
-          responseMessage = responseBody?.error ?? ''
-        } catch {
-          // Use the generic error message if the response cannot be read.
-        }
-
-        if (responseMessage.includes('Too many inquiries')) {
+      if (error) {
+        if (
+          error.code === 'P0001' &&
+          error.message.includes('Too many inquiries')
+        ) {
           setErrorMessage(
             "You've recently submitted several inquiries using this email address. Please try again later.",
           )
           return
         }
 
-        throw submissionError
+        throw error
       }
 
-      if (!notificationData?.success || !notificationData?.saved) {
-        throw new Error('Inquiry submission was not confirmed.')
-      }
+      // 2. Send the email notification separately.
+      const { error: notificationError } =
+        await supabase.functions.invoke('notify-inquiry', {
+          body: inquiry,
+        })
 
-      if (!notificationData.notificationSent) {
+      if (notificationError) {
         console.error(
-          'Inquiry saved, but email notification was not delivered.',
+          'Inquiry saved, but email notification failed:',
+          notificationError,
         )
-      } try {
-        const { error } = await supabase
-          .from('inquiries')
-          .insert(inquiry)
-
-        if (error) {
-          throw error
-        }
-
-        const { error: notificationError } =
-          await supabase.functions.invoke('notify-inquiry', {
-            body: inquiry,
-          })
-
-        if (notificationError) {
-          console.error(
-            'Email notification failed:',
-            notificationError,
-          )
-        }
-
-        setSubmitted(true)
-      } catch (error) {
-        console.error('Inquiry submission failed:', error)
-
-        setErrorMessage(
-          'We could not send your inquiry right now. Please try again in a moment.',
-        )
-      } finally {
-        setSubmitting(false)
       }
 
+      // 3. The inquiry is saved successfully.
       setSubmitted(true)
     } catch (error) {
       console.error('Inquiry submission failed:', error)
 
-      const submissionError = error as {
-        code?: string
-        message?: string
-      }
-
-      if (
-        submissionError.code === 'P0001' &&
-        submissionError.message?.includes('Too many inquiries')
-      ) {
-        setErrorMessage(
-          "You've recently submitted several inquiries using this email address. Please try again later.",
-        )
-      } else {
-        setErrorMessage(
-          'We could not send your inquiry right now. Please try again in a moment.',
-        )
-      }
+      setErrorMessage(
+        'We could not save your inquiry right now. Please try again in a moment.',
+      )
     } finally {
       setSubmitting(false)
     }
@@ -409,6 +358,7 @@ function ContactPage() {
                       autoComplete="off"
                     />
                   </div>
+
                   <div className="contact-form-grid">
                     <div className="contact-field">
                       <label htmlFor="contact-name">
