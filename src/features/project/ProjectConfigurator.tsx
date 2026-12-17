@@ -66,10 +66,12 @@ function ProjectConfigurator() {
   const incomingService = (location.state as { service?: string } | null)?.service
   const validIncomingService = serviceOptions.some((item) => item.name === incomingService)
   const [service, setService] = useState<ServiceName | ''>(validIncomingService ? incomingService as ServiceName : '')
-  const [packageId, setPackageId] = useState('')
+  const incomingPackage = (location.state as { packageId?: string } | null)?.packageId
+  const validIncomingPackage = validIncomingService && packageOptions.some((item) => item.id === incomingPackage)
+  const [packageId, setPackageId] = useState(validIncomingPackage ? (incomingPackage as string) : '')
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([])
   const [notes, setNotes] = useState('')
-  const [step, setStep] = useState(validIncomingService ? 1 : 0)
+  const [step, setStep] = useState(validIncomingPackage ? 2 : validIncomingService ? 1 : 0)
 
   const availablePackages = useMemo(
     () => packageOptions.filter((item) => !service || item.services.includes(service)),

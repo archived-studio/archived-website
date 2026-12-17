@@ -225,7 +225,7 @@ function ServicesPage() {
                 </ul>
                 <Link
                   to="/start-project"
-                  state={{ service: item.id === 'essential' ? 'Web Development' : item.id === 'commerce' ? 'E-commerce Solutions' : 'Custom Web Applications' }}
+                  state={{ service: item.id === 'essential' ? 'Web Development' : item.id === 'commerce' ? 'E-commerce Solutions' : 'Custom Web Applications', packageId: item.id }}
                   className="services-package-button"
                 >
                   Configure this package <ArrowUpRight size={15} />
