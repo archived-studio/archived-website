@@ -126,6 +126,8 @@ function ScreenshotGrid({
           >
             <img
               src={image.src}
+              width={1800}
+              height={897}
               alt={image.title}
               loading="lazy"
             />
@@ -216,6 +218,8 @@ function BDCollectionCaseStudy() {
           >
             <img
               src="/images/sharp/bd-collection-homepage.webp"
+              width={1900}
+              height={946}
               alt="BD Collection online fashion storefront"
             />
           </motion.div>

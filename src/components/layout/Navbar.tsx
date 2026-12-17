@@ -65,6 +65,10 @@ function Navbar() {
               {item.label}
             </NavLink>
           ))}
+
+          <Link to="/start-project" className="navbar-cta mobile-cta" onClick={closeMenu}>
+            Start a Project
+          </Link>
         </div>
 
         <div className="navbar-actions">

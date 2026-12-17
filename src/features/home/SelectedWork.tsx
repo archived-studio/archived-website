@@ -27,6 +27,7 @@ function SelectedWork({ variant = 'home' }: SelectedWorkProps) {
   const shouldReduceMotion = useReducedMotion()
   const isPage = variant === 'page'
   const Heading = isPage ? 'h1' : 'h2'
+  const TitleTag = isPage ? 'h2' : 'h3'
 
   return (
     <section className={isPage ? 'work-section work-section-page' : 'work-section'} id="work">
@@ -74,9 +75,11 @@ function SelectedWork({ variant = 'home' }: SelectedWorkProps) {
             <div className="project-image-wrapper">
               <img
                 src="/images/bd-collection-homepage.webp"
+                width={1900}
+                height={946}
                 alt="BD Collection fashion e-commerce storefront"
                 className="project-image"
-                loading="lazy"
+                loading={isPage ? 'eager' : 'lazy'}
               />
 
               <div className="project-image-overlay">
@@ -104,7 +107,7 @@ function SelectedWork({ variant = 'home' }: SelectedWorkProps) {
                 DIGITAL COMMERCE SYSTEM
               </span>
 
-              <h3>BD Collection</h3>
+              <TitleTag>BD Collection</TitleTag>
 
               <p>
                 A custom e-commerce platform built for a fashion

@@ -196,7 +196,7 @@ function ServicesPage() {
                 </Link>
               </div>
               <div className="services-feature-visual">
-                <img src={service.image} alt={service.imageAlt} loading="lazy" />
+                <img src={service.image} alt={service.imageAlt} width={825} height={459} loading="lazy" />
               </div>
             </motion.article>
           ))}
