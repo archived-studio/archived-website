@@ -192,7 +192,7 @@ function AboutPage() {
             to bring it to life.
           </p>
 
-          <Link to="/contact" className="about-cta-button">
+          <Link to="/start-project" className="about-cta-button">
             Start a Project
             <ArrowUpRight size={18} />
           </Link>

@@ -155,7 +155,7 @@ function BDCollectionCaseStudy() {
       <section className="case-hero">
         <div className="case-container">
 
-          <Link to="/#work" className="case-back-link">
+          <Link to="/work" className="case-back-link">
             <ArrowLeft size={16} />
             Back to selected work
           </Link>
@@ -268,7 +268,7 @@ function BDCollectionCaseStudy() {
             </p>
 
             <p>
-              I developed a full-stack e-commerce platform with a
+              We developed a full-stack e-commerce platform with a
               customer-facing website and a custom administration system.
               The business can manage products, categories, homepage
               content, store branding and customer inquiries through

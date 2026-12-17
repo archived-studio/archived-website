@@ -76,7 +76,7 @@ function Hero() {
           </motion.p>
 
           <motion.div className="hero-actions" variants={reveal}>
-            <Link to="/contact" className="hero-button hero-button-primary">
+            <Link to="/start-project" className="hero-button hero-button-primary">
               Start a Project
               <ArrowUpRight size={17} />
             </Link>

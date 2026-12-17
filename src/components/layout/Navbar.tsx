@@ -78,7 +78,7 @@ function Navbar() {
           >
             {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
           </button>
-          <Link to="/contact" className="navbar-cta desktop-cta">
+          <Link to="/start-project" className="navbar-cta desktop-cta">
             Start a Project <ArrowUpRight size={15} />
           </Link>
         </div>
