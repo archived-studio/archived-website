@@ -44,7 +44,7 @@ function ContactCTA() {
             </motion.p>
 
             <motion.div variants={reveal}>
-              <Link to="/contact" className="contact-cta-button">
+              <Link to="/start-project" className="contact-cta-button">
                 Start a Project
                 <ArrowUpRight size={18} />
               </Link>

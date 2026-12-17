@@ -126,6 +126,8 @@ function ScreenshotGrid({
           >
             <img
               src={image.src}
+              width={1800}
+              height={897}
               alt={image.title}
               loading="lazy"
             />
@@ -155,7 +157,7 @@ function BDCollectionCaseStudy() {
       <section className="case-hero">
         <div className="case-container">
 
-          <Link to="/#work" className="case-back-link">
+          <Link to="/work" className="case-back-link">
             <ArrowLeft size={16} />
             Back to selected work
           </Link>
@@ -216,6 +218,8 @@ function BDCollectionCaseStudy() {
           >
             <img
               src="/images/sharp/bd-collection-homepage.webp"
+              width={1900}
+              height={946}
               alt="BD Collection online fashion storefront"
             />
           </motion.div>
@@ -268,7 +272,7 @@ function BDCollectionCaseStudy() {
             </p>
 
             <p>
-              I developed a full-stack e-commerce platform with a
+              We developed a full-stack e-commerce platform with a
               customer-facing website and a custom administration system.
               The business can manage products, categories, homepage
               content, store branding and customer inquiries through

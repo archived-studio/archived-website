@@ -54,8 +54,8 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: 'LinkedIn',
-    value: 'Akib Al Imran · Founder',
-    href: 'https://www.linkedin.com/in/akib-al-imran-3595b4456/',
+    value: 'Archived Digital Solutions',
+    href: 'https://www.linkedin.com/company/144256644/',
     Icon: FaLinkedinIn,
     external: true,
   },
