@@ -211,3 +211,77 @@ select {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ==========================================================================
+   ARCHIVED — audit fixes (drop-in)
+   Paste this whole file at the very END of your main stylesheet
+   (the file that defines :root { --color-background: #f6f4ef; ... }).
+   Nothing else in your CSS needs to be edited or deleted.
+   Dark mode is not touched.
+   ========================================================================== */
+
+/* 1. Light theme: readable text ------------------------------------------- */
+:root:not([data-theme="dark"]) {
+  --color-text-secondary: #555852; /* was #62655f */
+  --color-text-muted: #5f625c;     /* was #999a94 (2.6:1, failed) */
+  --color-accent: #476351;         /* was #8ba394 (2.5:1, failed) */
+  --color-accent-hover: #3a5444;   /* was #718a7a (3.4:1, failed) */
+}
+
+/* The green is now dark, so buttons that turn green on hover need light text.
+   (They had near-black text, which would become unreadable.) */
+:root:not([data-theme="dark"]) .navbar-cta:hover,
+:root:not([data-theme="dark"]) .contact-cta-button:hover,
+:root:not([data-theme="dark"]) .about-cta-button:hover,
+:root:not([data-theme="dark"]) .contact-submit-button:hover:not(:disabled),
+:root:not([data-theme="dark"]) .configurator-addon.is-selected .configurator-addon-check {
+  color: #ffffff;
+}
+
+/* 2. "Start a Project" button inside the phone menu ------------------------ */
+.navbar-links .mobile-cta {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .navbar-links .mobile-cta {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  /* room for the extra button */
+  .navbar-links.is-open {
+    max-height: 460px;
+  }
+}
+
+/* 3. Case study: same side margins as every other page --------------------- */
+.case-study-page .case-container {
+  width: min(calc(100% - (var(--page-gutter) * 2)), var(--container-width));
+  margin-inline: auto;
+}
+
+/* 4. Case study: reserve space for the top image so the page doesn't jump -- */
+.case-study-page .case-hero-image {
+  aspect-ratio: 1900 / 946;
+}
+
+.case-study-page .case-hero-image img {
+  height: 100%;
+}
+
+/* 5. Work page: project title becomes an h2 there (see GUIDE, edit 8).
+      Same look as the existing h3. --------------------------------------- */
+.project-details h2 {
+  margin: 17px 0 15px;
+  font-size: clamp(30px, 3vw, 39px);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+@media (max-width: 600px) {
+  .project-details h2 {
+    font-size: 32px;
+  }
+}
