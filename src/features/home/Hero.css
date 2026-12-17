@@ -149,15 +149,6 @@
   user-select: none;
 }
 
-.hero-scene-poster-dark,
-:root[data-theme='dark'] .hero-scene-poster-light {
-  display: none;
-}
-
-:root[data-theme='dark'] .hero-scene-poster-dark {
-  display: block;
-}
-
 /* the live scene covers the poster once it has drawn */
 .hero-scene-canvas {
   background: var(--color-background);

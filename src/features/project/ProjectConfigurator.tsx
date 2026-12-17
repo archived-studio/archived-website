@@ -109,7 +109,7 @@ function ProjectConfigurator() {
   }
 
   return (
-    <main className="project-configurator">
+    <div className="project-configurator">
       <div className="container">
         <header className="configurator-header">
           <span className="section-eyebrow">BUILD YOUR PROJECT <span>/</span> 01—03</span>
@@ -210,7 +210,7 @@ function ProjectConfigurator() {
         )}
         <div className="configurator-footer-note">* Payment gateway integration is subject to provider eligibility, approval and third-party fees. Final scope and pricing are confirmed after discussion.</div>
       </div>
-    </main>
+    </div>
   )
 }
 

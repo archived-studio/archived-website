@@ -18,11 +18,18 @@ const capabilities = [
   'Customer inquiries',
 ]
 
-function SelectedWork() {
+type SelectedWorkProps = {
+  /** 'page' renders the standalone /work page heading (h1) instead of the homepage section heading. */
+  variant?: 'home' | 'page'
+}
+
+function SelectedWork({ variant = 'home' }: SelectedWorkProps) {
   const shouldReduceMotion = useReducedMotion()
+  const isPage = variant === 'page'
+  const Heading = isPage ? 'h1' : 'h2'
 
   return (
-    <section className="work-section" id="work">
+    <section className={isPage ? 'work-section work-section-page' : 'work-section'} id="work">
       <div className="container">
 
         <motion.div
@@ -34,14 +41,14 @@ function SelectedWork() {
         >
           <div>
             <span className="section-eyebrow">
-              SELECTED WORK <span>/</span> 02
+              SELECTED WORK <span>/</span> {isPage ? '01' : '02'}
             </span>
 
-            <h2>
+            <Heading>
               Built around
               <br />
               <span>real business needs.</span>
-            </h2>
+            </Heading>
           </div>
 
           <p>

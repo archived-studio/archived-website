@@ -40,7 +40,7 @@ const capabilities = [
 
 function AboutPage() {
   return (
-    <main className="about-page">
+    <div className="about-page">
       <div className="container">
 
         {/* Hero */}
@@ -199,7 +199,7 @@ function AboutPage() {
         </section>
 
       </div>
-    </main>
+    </div>
   )
 }
 

@@ -1,32 +1,47 @@
-# React + TypeScript + Vite
+# ARCHIVED — website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Studio website for ARCHIVED, an independent digital product and engineering studio.
 
-Currently, two official plugins are available:
+Built with React 19, TypeScript, Vite, Tailwind CSS, Framer Motion and Three.js (3D hero). Contact inquiries are stored in Supabase.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+npm run preview  # serve the production build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Create a `.env` file for the contact form:
+
+```
+VITE_SUPABASE_URL=...
+VITE_SUPABASE_ANON_KEY=...
+```
+
+If these are missing the site still works; only the contact form shows an "unavailable" message.
+
+## Pages, titles and search
+
+- Page titles, descriptions and the site address live in `src/seo/site.ts`.
+- At build time, `vite.config.ts` writes one HTML file per page (with its own title and social preview), plus `404.html`, `sitemap.xml` and `robots.txt`.
+- `vercel.json` uses `cleanUrls`, so `/services` serves `services.html` and unknown URLs return a real 404.
+
+**Adding a page:** add the route in `src/app/router.tsx` and an entry in `pages` in `src/seo/site.ts`.
+
+**Moving to a custom domain:** change `SITE_URL` in `src/seo/site.ts`, then redeploy.
+
+## Structure
+
+```
+src/
+  app/            router
+  components/     navbar, footer
+  features/       one folder per page (home, services, work, about, contact …)
+  seo/            page titles/descriptions + live title updates
+  lib/supabase.ts
+public/
+  images/         site images (WebP)
+  og-image.jpg    link preview image (1200×630)
+```

@@ -18,7 +18,7 @@ const services = [
     title: 'Web Development',
     description:
       'Build a professional online presence that helps customers discover your business, understand your value and take action.',
-    image: '/images/services/service-web.png',
+    image: '/images/services/service-web.webp',
     imageAlt: 'ARCHIVED business website displayed on a desktop monitor',
     deliverables: [
       'Business and company websites',
@@ -34,7 +34,7 @@ const services = [
     title: 'E-commerce Solutions',
     description:
       'Build a complete online store where customers can discover products, add items to a cart, check out securely and place orders.',
-    image: '/images/services/service-commerce.png',
+    image: '/images/services/service-commerce.webp',
     imageAlt: 'BD Collection online clothing storefront displayed on a laptop',
     deliverables: [
       'Online storefronts and product catalogues',
@@ -50,7 +50,7 @@ const services = [
     title: 'Custom Web Applications',
     description:
       'Turn complex business processes into practical web applications designed around the way your organization works.',
-    image: '/images/services/service-app.png',
+    image: '/images/services/service-app.webp',
     imageAlt: 'CareerOS web application dashboard with analytics and project data',
     deliverables: [
       'Custom dashboards',
@@ -66,7 +66,7 @@ const services = [
     title: 'Integrations & Automation',
     description:
       'Connect your digital tools and automate repetitive workflows to save time and keep business operations running smoothly.',
-    image: '/images/services/service-integration.png',
+    image: '/images/services/service-integration.webp',
     imageAlt: 'Diagram showing connected website, database, email and API systems',
     deliverables: [
       'Third-party API integrations',
@@ -122,7 +122,7 @@ function ServicesPage() {
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <main className="services-page">
+    <div className="services-page">
       <section className="services-page-hero">
         <div className="container">
           <div className="services-hero-layout">
@@ -236,7 +236,8 @@ function ServicesPage() {
 
           <div className="services-package-comparison">
             <h3>Package overview</h3>
-            <div className="services-comparison-wrap">
+            <p className="services-comparison-hint" aria-hidden="true">Swipe to compare all packages →</p>
+            <div className="services-comparison-wrap" tabIndex={0} role="region" aria-label="Package comparison table">
               <table className="services-comparison-table">
                 <thead><tr><th>Included</th><th>Essential</th><th>Commerce</th><th>Custom</th></tr></thead>
                 <tbody>
@@ -317,7 +318,7 @@ function ServicesPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
 

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -6,6 +6,20 @@ import './Hero.css'
 
 // Loaded separately so the 3D library doesn't slow down the first page load.
 const ConveyorScene = lazy(() => import('./ConveyorScene'))
+
+const readTheme = () =>
+  document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+
+/** Tracks the site theme so only the matching still image is downloaded. */
+function useSiteTheme() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(readTheme)
+  useEffect(() => {
+    const observer = new MutationObserver(() => setTheme(readTheme()))
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => observer.disconnect()
+  }, [])
+  return theme
+}
 
 const capabilities = [
   'Business Websites',
@@ -29,6 +43,7 @@ const reveal = {
 function Hero() {
   const shouldReduceMotion = useReducedMotion()
   const [sceneFailed, setSceneFailed] = useState(false)
+  const theme = useSiteTheme()
   const handleSceneFail = useCallback(() => setSceneFailed(true), [])
 
   return (
@@ -82,16 +97,12 @@ function Hero() {
           <div className="hero-visual-frame">
             {/* Still image shows instantly and stays if WebGL is unavailable. */}
             <img
-              src="/images/hero-conveyor-light.webp"
+              key={theme}
+              src={`/images/hero-conveyor-${theme}.webp`}
               alt=""
-              className="hero-scene-poster hero-scene-poster-light"
+              className="hero-scene-poster"
               draggable={false}
-            />
-            <img
-              src="/images/hero-conveyor-dark.webp"
-              alt=""
-              className="hero-scene-poster hero-scene-poster-dark"
-              draggable={false}
+              fetchPriority="high"
             />
             {!sceneFailed && (
               <Suspense fallback={null}>

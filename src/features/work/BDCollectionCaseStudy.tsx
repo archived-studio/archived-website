@@ -149,7 +149,7 @@ function BDCollectionCaseStudy() {
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <main className="case-study-page">
+    <div className="case-study-page">
       {/* Hero */}
 
       <section className="case-hero">
@@ -434,7 +434,7 @@ function BDCollectionCaseStudy() {
         </div>
       </section>
 
-    </main>
+    </div>
   )
 }
 
