@@ -4,7 +4,7 @@ import './NotFoundPage.css'
 
 function NotFoundPage() {
   return (
-    <main className="not-found-page">
+    <div className="not-found-page">
       <div className="container">
         <div className="not-found-content">
           <span className="not-found-eyebrow">ARCHIVED — PAGE NOT FOUND</span>
@@ -38,7 +38,7 @@ function NotFoundPage() {
           <span>ARCHIVED — ARCHIVED DIGITAL SOLUTIONS</span>
         </div>
       </div>
-    </main>
+    </div>
   )
 }
 

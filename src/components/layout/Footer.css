@@ -138,6 +138,16 @@
   transition: color 180ms ease, transform 180ms ease;
 }
 
+.footer-social-links a {
+  min-width: 0;
+}
+
+/* long handles (e.g. the Instagram one) wrap instead of pushing the page sideways on phones */
+.footer-social-links a > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .footer-social-links a > svg:first-child {
   flex-shrink: 0;
   color: var(--color-accent);

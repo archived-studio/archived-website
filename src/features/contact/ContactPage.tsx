@@ -1,5 +1,5 @@
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
   ArrowUpRight,
@@ -52,6 +52,12 @@ function ContactPage() {
   const [errorMessage, setErrorMessage] = useState('')
   const [formResetKey, setFormResetKey] = useState(0)
 
+  // Bots usually submit within a second of loading; people take longer.
+  const formOpenedAt = useRef(0)
+  useEffect(() => {
+    formOpenedAt.current = Date.now()
+  }, [formResetKey])
+
   const projectSummary =
     showProjectConfig && projectConfig
       ? [
@@ -96,8 +102,19 @@ function ContactPage() {
       formData.get('website_url') ?? '',
     ).trim()
 
-    if (honeypot) {
+    const tooFast = Date.now() - formOpenedAt.current < 3000
+
+    if (honeypot || tooFast) {
+      // Pretend it worked so bots don't learn to adapt.
       setSubmitted(true)
+      setSubmitting(false)
+      return
+    }
+
+    if (!supabase) {
+      setErrorMessage(
+        'The form is temporarily unavailable. Please email or WhatsApp us instead.',
+      )
       setSubmitting(false)
       return
     }
@@ -191,7 +208,7 @@ function ContactPage() {
   }
 
   return (
-    <main className="contact-page">
+    <div className="contact-page">
       <div className="container">
         <motion.div
           className="contact-page-header"
@@ -565,7 +582,7 @@ function ContactPage() {
           </motion.div>
         </div>
       </div>
-    </main>
+    </div>
   )
 }
 

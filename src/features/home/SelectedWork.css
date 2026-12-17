@@ -13,6 +13,7 @@
   margin-bottom: 60px;
 }
 
+.work-heading h1,
 .work-heading h2 {
   margin: 20px 0 0;
   font-size: clamp(42px, 5vw, 66px);
@@ -20,6 +21,7 @@
   letter-spacing: -0.065em;
 }
 
+.work-heading h1 span,
 .work-heading h2 span {
   color: var(--color-text-secondary);
 }
@@ -286,6 +288,7 @@
     margin-bottom: 38px;
   }
 
+  .work-heading h1,
   .work-heading h2 {
     font-size: clamp(40px, 10vw, 54px);
   }
@@ -327,5 +330,17 @@
   .project-image-overlay,
   .project-link svg {
     transition: none;
+  }
+}
+
+/* Standalone /work page: no divider above, same top spacing as the other pages */
+.work-section-page {
+  border-top: 0;
+  padding-top: 90px;
+}
+
+@media (max-width: 760px) {
+  .work-section-page {
+    padding-top: 75px;
   }
 }

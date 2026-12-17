@@ -3,6 +3,8 @@ import { ArrowUpRight } from 'lucide-react'
 import { socialLinks } from '../../config/socialLinks'
 import './Footer.css'
 
+const CURRENT_YEAR = new Date().getFullYear()
+
 const footerLinks = [
   { label: 'Home', path: '/' },
   { label: 'Work', path: '/work' },
@@ -69,7 +71,7 @@ function Footer() {
       </div>
 
       <div className="footer-bottom container">
-        <span>© {new Date().getFullYear()} ARCHIVED.</span>
+        <span>© {CURRENT_YEAR} ARCHIVED.</span>
         <span>Independent Digital Engineering Studio</span>
         <span>Designed with intention.</span>
       </div>

@@ -54,7 +54,7 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: 'LinkedIn',
-    value: 'Akib Al Imran',
+    value: 'Akib Al Imran · Founder',
     href: 'https://www.linkedin.com/in/akib-al-imran-3595b4456/',
     Icon: FaLinkedinIn,
     external: true,

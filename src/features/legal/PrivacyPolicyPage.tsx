@@ -2,7 +2,7 @@ import './PrivacyPolicyPage.css'
 
 function PrivacyPolicyPage() {
   return (
-    <main className="privacy-page">
+    <div className="privacy-page">
       <div className="container">
         <header className="privacy-header">
           <span className="privacy-eyebrow">ARCHIVED — BUSINESS INFORMATION</span>
@@ -141,7 +141,7 @@ function PrivacyPolicyPage() {
           </section>
         </div>
       </div>
-    </main>
+    </div>
   )
 }
 
