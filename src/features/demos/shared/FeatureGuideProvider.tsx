@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import type { ServiceKey } from '../../../config/demoStatus'
-import type { DemoFeaturePages } from './guide'
+import type { DemoFeature, DemoFeaturePages } from './guide'
 import { FeatureGuideContext } from './guide'
 
 type SessionGuide = { v: 1; show: boolean; seen: ServiceKey[] }
@@ -21,9 +21,17 @@ function readSession(): SessionGuide {
   return emptySession
 }
 
-function pageFromPath(pathname: string): string {
-  const parts = pathname.split('/').filter(Boolean)
-  return parts[2] ?? 'home'
+const EMPTY_FEATURES: DemoFeature[] = []
+
+function pageFromPath(pathname: string, serviceKey: ServiceKey | null): string {
+  const routeParts = pathname.split('/').filter(Boolean).slice(2)
+  if (!routeParts.length) return serviceKey === 'web' ? 'home' : serviceKey === 'commerce' ? 'shop' : serviceKey ?? 'home'
+
+  if (serviceKey === 'commerce' && routeParts[0] === 'admin' && routeParts[1]) {
+    return `admin-${routeParts[1]}`
+  }
+
+  return routeParts[0]
 }
 
 type Props = { serviceKey: ServiceKey | null; featurePages?: DemoFeaturePages; children: ReactNode }
@@ -36,8 +44,8 @@ function FeatureGuideProvider({ serviceKey, featurePages = {}, children }: Props
   })
   const [panelOpen, setPanelOpen] = useState(false)
   const [selectedFeatureId, setSelectedFeatureId] = useState<string | null>(null)
-  const pageId = pageFromPath(location.pathname)
-  const features = featurePages[pageId] ?? []
+  const pageId = pageFromPath(location.pathname, serviceKey)
+  const features = featurePages[pageId] ?? EMPTY_FEATURES
 
   useEffect(() => {
     if (!serviceKey || session.seen.includes(serviceKey)) return

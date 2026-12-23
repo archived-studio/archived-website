@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState, type CSSProperties } from 'react'
+import { Suspense, type CSSProperties } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { serviceByKey, type Service } from '../../../config/services'
 import type { ServiceKey } from '../../../config/demoStatus'
@@ -9,10 +9,14 @@ import FeatureGuideProvider from './FeatureGuideProvider'
 import FeatureHotspots from './FeatureHotspots'
 import FeaturePanel from './FeaturePanel'
 import webFeatures from '../web/features'
+import shopFeatures from '../shop/features'
+import appFeatures from '../app/features'
+import automationFeatures from '../automation/features'
 import { useDemoDevice } from './device'
 import DemoScrollToTop from './DemoScrollToTop'
 import type { DemoTab } from './DemoMenuSheet'
 import './demo.css'
+import './demo-polish.css'
 
 // Each later phase adds its demo here.
 const demos: Record<string, { service: Service; tabs: DemoTab[] }> = {
@@ -25,26 +29,34 @@ const demos: Record<string, { service: Service; tabs: DemoTab[] }> = {
       { label: 'Contact', to: '/demo/web/contact' },
     ],
   },
-}
-
-/** True after scrolling down, false again on scroll up or near the top. */
-function useTabsHidden(pathname: string) {
-  const [hiddenOn, setHiddenOn] = useState<string | null>(null)
-
-  useEffect(() => {
-    let last = window.scrollY
-    const onScroll = () => {
-      const y = window.scrollY
-      if (y <= 96) setHiddenOn(null)
-      else if (Math.abs(y - last) <= 8) return
-      else setHiddenOn(y > last ? pathname : null)
-      last = y
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [pathname])
-
-  return hiddenOn === pathname
+  shop: {
+    service: serviceByKey('commerce'),
+    tabs: [
+      { label: 'Shop', to: '/demo/shop' },
+      { label: 'Browse', to: '/demo/shop/category' },
+      { label: 'Product', to: '/demo/shop/product?id=1' },
+      { label: 'Cart', to: '/demo/shop/cart' },
+      { label: 'Admin', to: '/demo/shop/admin' },
+    ],
+  },
+  app: {
+    service: serviceByKey('app'),
+    tabs: [
+      { label: 'Sign in', to: '/demo/app' },
+      { label: 'Dashboard', to: '/demo/app/dashboard' },
+      { label: 'Records', to: '/demo/app/records' },
+      { label: 'Reports', to: '/demo/app/reports' },
+    ],
+  },
+  automation: {
+    service: serviceByKey('automation'),
+    tabs: [
+      { label: 'Workflows', to: '/demo/automation' },
+      { label: 'Run', to: '/demo/automation/run' },
+      { label: 'Connections', to: '/demo/automation/connections' },
+      { label: 'Activity', to: '/demo/automation/activity' },
+    ],
+  },
 }
 
 function DemoLayoutContent() {
@@ -52,18 +64,14 @@ function DemoLayoutContent() {
   const { frameMode } = useDemoDevice()
   const key = pathname.split('/')[2] ?? ''
   const demo = demos[key]
-  const tabsHidden = useTabsHidden(pathname)
-
-  // demo.css turns this into --demo-sticky-top, which depends on the screen size.
-  const state = !demo ? 'no-tabs' : tabsHidden ? 'tabs-hidden' : 'tabs'
 
   const frameWidth = frameMode === 'tablet' ? '768px' : frameMode === 'phone' ? '390px' : 'min(100%, 1240px)'
 
   return (
-      <div className="demo-root" data-demo={key || 'index'} data-tabs={state} data-frame-mode={frameMode} style={{ '--demo-bar-height': '48px', '--demo-frame-width': frameWidth } as CSSProperties}>
+      <div className="demo-root" data-demo={key || 'index'} data-frame-mode={frameMode} style={{ '--demo-bar-height': '48px', '--demo-frame-width': frameWidth } as CSSProperties}>
         <DemoScrollToTop />
         <RouteMeta />
-        <DemoBar service={demo?.service} tabs={demo?.tabs ?? []} tabsHidden={tabsHidden} />
+        <DemoBar service={demo?.service} tabs={demo?.tabs ?? []} />
         <FeatureHotspots />
         <FeaturePanel />
         <div className="demo-stage">
@@ -82,7 +90,7 @@ function DemoLayout() {
   const key = pathname.split('/')[2] ?? ''
   const serviceKey: ServiceKey | null =
     key === 'shop' ? 'commerce' : key === 'web' || key === 'app' || key === 'automation' ? key : null
-  const featurePages = serviceKey === 'web' ? webFeatures : {}
+  const featurePages = serviceKey === 'web' ? webFeatures : serviceKey === 'commerce' ? shopFeatures : serviceKey === 'app' ? appFeatures : serviceKey === 'automation' ? automationFeatures : {}
   return (
     <DemoDeviceProvider>
       <FeatureGuideProvider serviceKey={serviceKey} featurePages={featurePages}>

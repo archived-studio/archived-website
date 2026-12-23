@@ -26,6 +26,9 @@ export const WebHome = lazy(() => import('../features/demos/web').then((module) 
 export const WebServices = lazy(() => import('../features/demos/web').then((module) => ({ default: module.WebServices })))
 export const WebAbout = lazy(() => import('../features/demos/web').then((module) => ({ default: module.WebAbout })))
 export const WebContact = lazy(() => import('../features/demos/web').then((module) => ({ default: module.WebContact })))
+export const ShopDemo = lazy(() => import('../features/demos/shop').then((module) => ({ default: module.ShopDemo })))
+export const AppDemo = lazy(() => import('../features/demos/app').then((module) => ({ default: module.AppDemo })))
+export const AutomationDemo = lazy(() => import('../features/demos/automation').then((module) => ({ default: module.AutomationDemo })))
 
 export function HomePage() {
   return (

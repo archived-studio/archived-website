@@ -96,6 +96,26 @@ export const pages: PageMeta[] = [
     description: 'A sample contact page with a checked form and quick contact buttons.',
     index: false,
   },
+  {
+    path: '/demo/shop', title: 'E-commerce Demo — ARCHIVED', description: 'Explore a sample online store, catalogue, cart, checkout and store administration.', index: demoReady.commerce ? undefined : false,
+  },
+  { path: '/demo/shop/category', title: 'Browse · E-commerce Demo — ARCHIVED', description: 'Browse and filter a sample product catalogue.', index: false },
+  { path: '/demo/shop/product', title: 'Product · E-commerce Demo — ARCHIVED', description: 'Explore a sample product and its options.', index: false },
+  { path: '/demo/shop/cart', title: 'Cart · E-commerce Demo — ARCHIVED', description: 'Review a sample shopping cart.', index: false },
+  { path: '/demo/shop/checkout', title: 'Checkout · E-commerce Demo — ARCHIVED', description: 'Complete a sample checkout flow.', index: false },
+  { path: '/demo/shop/confirmation', title: 'Order confirmation · E-commerce Demo — ARCHIVED', description: 'Sample order confirmation.', index: false },
+  { path: '/demo/shop/admin', title: 'Store admin · E-commerce Demo — ARCHIVED', description: 'Manage a sample store.', index: false },
+  { path: '/demo/shop/admin/products', title: 'Products · Store admin — ARCHIVED', description: 'Manage sample products.', index: false },
+  { path: '/demo/shop/admin/orders', title: 'Orders · Store admin — ARCHIVED', description: 'Track sample orders.', index: false },
+  { path: '/demo/app', title: 'Web Application Demo — ARCHIVED', description: 'Explore a sample role-based workspace application.', index: demoReady.app ? undefined : false },
+  { path: '/demo/app/dashboard', title: 'Dashboard · Web Application Demo — ARCHIVED', description: 'A sample workspace dashboard.', index: false },
+  { path: '/demo/app/records', title: 'Records · Web Application Demo — ARCHIVED', description: 'Manage sample business records.', index: false },
+  { path: '/demo/app/record', title: 'Record · Web Application Demo — ARCHIVED', description: 'Review a sample business record.', index: false },
+  { path: '/demo/app/reports', title: 'Reports · Web Application Demo — ARCHIVED', description: 'Review sample workspace reports.', index: false },
+  { path: '/demo/automation', title: 'Automation Demo — ARCHIVED', description: 'Explore sample business workflows and integrations.', index: demoReady.automation ? undefined : false },
+  { path: '/demo/automation/run', title: 'Run · Automation Demo — ARCHIVED', description: 'Run a sample automated workflow.', index: false },
+  { path: '/demo/automation/connections', title: 'Connections · Automation Demo — ARCHIVED', description: 'Explore sample workflow connections.', index: false },
+  { path: '/demo/automation/activity', title: 'Activity · Automation Demo — ARCHIVED', description: 'Review sample automation activity.', index: false },
 ]
 
 export const notFoundMeta: PageMeta = {

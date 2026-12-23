@@ -3,6 +3,8 @@ import { createBrowserRouter } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
 import {
   AboutPage,
+  AppDemo,
+  AutomationDemo,
   BDCollectionCaseStudy,
   ContactPage,
   DemoIndexPage,
@@ -12,6 +14,7 @@ import {
   PrivacyPolicyPage,
   ProjectConfigurator,
   ServicesPage,
+  ShopDemo,
   WebAbout,
   WebContact,
   WebDemo,
@@ -45,6 +48,9 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <DemoIndexPage /> },
+      { path: 'shop/*', element: <ShopDemo /> },
+      { path: 'app/*', element: <AppDemo /> },
+      { path: 'automation/*', element: <AutomationDemo /> },
       {
         path: 'web',
         element: <WebDemo />,

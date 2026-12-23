@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowUpRight, Ellipsis, Moon, Sun } from 'lucide-react'
 import type { Service } from '../../../config/services'
 import { useTheme } from '../../../lib/theme'
@@ -9,33 +9,21 @@ import { useFeatureGuide } from './guide'
 type Props = {
   service?: Service
   tabs: DemoTab[]
-  tabsHidden: boolean
 }
 
-function DemoBar({ service, tabs, tabsHidden }: Props) {
+function DemoBar({ service, tabs }: Props) {
   const location = useLocation()
   const [theme, toggleTheme] = useTheme()
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
-  const strip = useRef<HTMLElement>(null)
   const { features, showFeatures, setShowFeatures, setPanelOpen } = useFeatureGuide()
 
   const backTo = service ? `/services#${service.anchor}` : '/services'
   const startState = service ? { service: service.title } : undefined
   const nextTheme = `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`
 
-  // Bring the active tab into view inside the strip without scrolling the page.
-  useEffect(() => {
-    const box = strip.current
-    const active = box?.querySelector<HTMLElement>('.active')
-    if (box && active) box.scrollLeft = active.offsetLeft - (box.clientWidth - active.offsetWidth) / 2
-  }, [location.pathname])
-
-  const links = tabs.map((tab) => (
-    <NavLink key={tab.to} to={tab.to} end className="demo-tab">{tab.label}</NavLink>
-  ))
 
   return (
-    <header className={`demo-bar ${tabsHidden ? 'is-tabs-hidden' : ''}`}>
+    <header className="demo-bar">
       <div className="demo-bar-row">
         <div className="demo-bar-title">
           <Link to="/" className="demo-bar-brand" aria-label="ARCHIVED home">
@@ -46,9 +34,8 @@ function DemoBar({ service, tabs, tabsHidden }: Props) {
           <span className="demo-bar-name demo-bar-name-short">{service?.demoShortName ?? 'Demos'}</span>
         </div>
 
-        {tabs.length > 0 && <nav className="demo-bar-tabs" aria-label="Demo pages">{links}</nav>}
-
         <div className="demo-bar-actions">
+          {tabs.length > 0 && <button type="button" className="demo-bar-pages" aria-haspopup="dialog" onClick={() => setMenuOpenedAt(location.key)}>Pages <span>{tabs.length}</span></button>}
           {service && <button type="button" className="demo-bar-features" aria-label={`Features (${features.length})`} aria-haspopup="dialog" onClick={() => setPanelOpen(true)}>Features <span>{features.length}</span></button>}
           {service && <label className="demo-bar-guide-toggle"><span>Show features</span><input type="checkbox" checked={showFeatures} onChange={(event) => setShowFeatures(event.target.checked)} /></label>}
           <button type="button" className="demo-bar-icon" onClick={toggleTheme} aria-label={nextTheme} title={nextTheme}>
@@ -65,17 +52,13 @@ function DemoBar({ service, tabs, tabsHidden }: Props) {
         <button
           type="button"
           className="demo-bar-icon demo-bar-more"
-          aria-label="More options"
+          aria-label="Open demo pages and options"
           aria-haspopup="dialog"
           onClick={() => setMenuOpenedAt(location.key)}
         >
           <Ellipsis size={20} />
         </button>
       </div>
-
-      {tabs.length > 0 && (
-        <nav className="demo-bar-strip" aria-label="Demo pages" ref={strip}>{links}</nav>
-      )}
 
       {menuOpenedAt === location.key && (
         <DemoMenuSheet
@@ -84,6 +67,7 @@ function DemoBar({ service, tabs, tabsHidden }: Props) {
           onToggleTheme={toggleTheme}
           backTo={backTo}
           startState={startState}
+          serviceKey={service?.key}
           onClose={() => setMenuOpenedAt(null)}
         />
       )}

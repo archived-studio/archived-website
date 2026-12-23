@@ -9,7 +9,7 @@ type PositionedFeature = { id: string; index: number; top: number; left: number;
 
 function FeatureHotspots() {
   const { guideRoot, viewportDevice } = useDemoDevice()
-  const { features, showFeatures, hintVisible, dismissHint, setPanelOpen } = useFeatureGuide()
+  const { features, showFeatures, hintVisible, dismissHint, setPanelOpen, selectedFeatureId, setSelectedFeatureId } = useFeatureGuide()
   const location = useLocation()
   const [positions, setPositions] = useState<PositionedFeature[]>([])
   const [active, setActive] = useState<PositionedFeature | null>(null)
@@ -116,6 +116,7 @@ function FeatureHotspots() {
     const next = features[activeIndex + direction]
     if (!next) return
     const nextFeature = { ...next, index: activeIndex + direction, top: active.top, left: active.left }
+    setSelectedFeatureId(next.id)
     setActive(nextFeature)
     const target = document.querySelector<HTMLElement>(`.demo-root [data-feature="${CSS.escape(next.id)}"]`)
     target?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -125,13 +126,13 @@ function FeatureHotspots() {
     <button
       key={item.id}
       type="button"
-      className={`demo-hotspot ${isPhone && (active || sheetVisible) ? 'is-suspended' : ''}`}
+      className={`demo-hotspot ${selectedFeatureId === item.id ? 'is-selected' : ''} ${isPhone && (active || sheetVisible) ? 'is-suspended' : ''}`}
       style={{ top: item.top, left: item.left }}
       aria-label={`Feature ${item.index + 1}: ${item.title}`}
       aria-expanded={active?.id === item.id}
-      onClick={(event) => { triggerRef.current = event.currentTarget; setActive(item) }}
+      onClick={(event) => { triggerRef.current = event.currentTarget; setSelectedFeatureId(item.id); setActive(item) }}
     ><span>{item.index + 1}</span></button>
-  )), [positions, active, isPhone])
+  )), [positions, active, isPhone, selectedFeatureId, setSelectedFeatureId])
 
   if (!guideRoot) return null
   return createPortal(
