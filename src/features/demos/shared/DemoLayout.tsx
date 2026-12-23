@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState, type CSSProperties } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { serviceByKey, type Service } from '../../../config/services'
+import type { ServiceKey } from '../../../config/demoStatus'
 import RouteMeta from '../../../seo/RouteMeta'
 import DemoBar from './DemoBar'
 import DemoDeviceProvider from './DemoDeviceProvider'
@@ -79,7 +80,8 @@ function DemoLayoutContent() {
 function DemoLayout() {
   const { pathname } = useLocation()
   const key = pathname.split('/')[2] ?? ''
-  const serviceKey = key === 'web' || key === 'shop' || key === 'app' || key === 'automation' ? key : null
+  const serviceKey: ServiceKey | null =
+    key === 'shop' ? 'commerce' : key === 'web' || key === 'app' || key === 'automation' ? key : null
   const featurePages = serviceKey === 'web' ? webFeatures : {}
   return (
     <DemoDeviceProvider>
