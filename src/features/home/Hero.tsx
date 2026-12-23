@@ -85,6 +85,11 @@ function Hero() {
               Explore Our Work
               <ArrowUpRight size={17} />
             </Link>
+
+            <Link to="/demo" className="hero-button hero-button-secondary">
+              Explore Demos
+              <ArrowUpRight size={17} />
+            </Link>
           </motion.div>
         </motion.div>
 

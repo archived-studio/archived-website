@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
+import { useTheme } from '../../lib/theme'
 import './Navbar.css'
-
-type Theme = 'light' | 'dark'
 
 const navigation = [
   { label: 'Home', path: '/' },
@@ -13,14 +12,6 @@ const navigation = [
   { label: 'Contact', path: '/contact' },
 ]
 
-function getInitialTheme(): Theme {
-  try {
-    return localStorage.getItem('archived-theme') === 'dark' ? 'dark' : 'light'
-  } catch {
-    return 'light'
-  }
-}
-
 function Navbar() {
   const location = useLocation()
   // The menu remembers the navigation it was opened on, so any navigation
@@ -28,18 +19,7 @@ function Navbar() {
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
   const menuOpen = menuOpenedAt === location.key
   const setMenuOpen = (open: boolean) => setMenuOpenedAt(open ? location.key : null)
-  const [theme, setTheme] = useState<Theme>(getInitialTheme)
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    document.documentElement.style.colorScheme = theme
-
-    try {
-      localStorage.setItem('archived-theme', theme)
-    } catch {
-      // Theme remains available for the current session.
-    }
-  }, [theme])
+  const [theme, toggleTheme] = useTheme()
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -80,7 +60,7 @@ function Navbar() {
           <button
             className="theme-toggle"
             type="button"
-            onClick={() => setTheme((current) => current === 'light' ? 'dark' : 'light')}
+            onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
             aria-pressed={theme === 'dark'}
             title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}

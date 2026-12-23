@@ -1321,3 +1321,13 @@
     transition: none;
   }
 }
+/* "View pricing" links land below the sticky navbar. */
+.services-packages {
+  scroll-margin-top: 96px;
+}
+
+@media (max-width: 820px) {
+  .services-packages {
+    scroll-margin-top: 76px;
+  }
+}

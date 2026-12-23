@@ -231,6 +231,7 @@ select {
 /* The green is now dark, so buttons that turn green on hover need light text.
    (They had near-black text, which would become unreadable.) */
 :root:not([data-theme="dark"]) .navbar-cta:hover,
+:root:not([data-theme="dark"]) .demo-button:hover,
 :root:not([data-theme="dark"]) .contact-cta-button:hover,
 :root:not([data-theme="dark"]) .about-cta-button:hover,
 :root:not([data-theme="dark"]) .contact-submit-button:hover:not(:disabled),

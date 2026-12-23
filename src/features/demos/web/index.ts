@@ -1,0 +1,5 @@
+export { default as WebDemo } from './WebDemo'
+export { default as WebHome } from './pages/WebHome'
+export { default as WebServices } from './pages/WebServices'
+export { default as WebAbout } from './pages/WebAbout'
+export { default as WebContact } from './pages/WebContact'

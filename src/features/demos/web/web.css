@@ -1,0 +1,95 @@
+.demo-web ul { margin: 0; padding: 0; list-style: none; }
+.demo-logo { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font: 600 16px var(--font-heading); white-space: nowrap; }
+.demo-logo span { width: 18px; height: 18px; border-radius: 3px; background: var(--color-accent); }
+
+.demo-web-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 6%; border-bottom: 1px solid var(--color-border); }
+.demo-web-nav { display: flex; gap: 24px; margin: 0 auto; }
+.demo-web-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: 13px; color: var(--color-text-secondary); }
+.demo-web-nav a.active { color: var(--color-text-primary); text-decoration: underline 1.5px; text-underline-offset: 8px; }
+.demo-web-menu { display: none; }
+
+.demo-web-sticky { position: sticky; top: var(--demo-sticky-top); z-index: 40; height: 0; transition: top 200ms ease; }
+.demo-web-sticky > div {
+  height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 6%;
+  background: var(--color-surface); border-bottom: 1px solid var(--color-border); visibility: hidden; opacity: 0;
+}
+.demo-web-sticky.is-visible > div { visibility: visible; opacity: 1; }
+/* Landscape phones: only the demo bar stays stuck. */
+@media (max-height: 500px) { .demo-web-sticky { display: none; } }
+
+.demo-web-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 40px; }
+.demo-web-art {
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 2fr 1fr; gap: 10px; aspect-ratio: 4 / 3; padding: 16px;
+  border: 1px solid var(--color-border); border-radius: 5px; background: var(--color-surface);
+}
+.demo-web-art i { border-radius: 4px; background: var(--color-surface-muted); }
+.demo-web-art i:first-child { grid-column: 1 / -1; background: linear-gradient(135deg, var(--color-accent), var(--color-surface-muted)); }
+.demo-web .demo-web-trust { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 18px 6%; border-block: 1px solid var(--color-border); font-size: 13px; }
+.demo-web-trust + .demo-section { padding-top: 56px; }
+.demo-web-trust li { display: inline-flex; align-items: center; gap: 8px; }
+.demo-web-heading { margin-bottom: 20px !important; }
+.demo-web .demo-web-spaced { margin-top: 32px; }
+.demo-web-quote { margin: 0; text-align: center; }
+.demo-web-quote blockquote { margin: 0 0 12px; font: 500 22px/1.4 var(--font-heading); }
+.demo-web-quote figcaption { color: var(--color-text-secondary); font-size: 13px; }
+.demo-web-band, .demo-web-footer > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.demo-web-footer { display: grid; gap: 32px; border-top: 1px solid var(--color-border); }
+
+.demo-web-faq { border-bottom: 1px solid var(--color-border); }
+.demo-web-faq h3 button {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 48px; padding: 8px 0;
+  border: 0; background: transparent; color: inherit; font: 500 15px var(--font-body); letter-spacing: normal; text-align: left;
+}
+.demo-web-faq p { padding-bottom: 16px; color: var(--color-text-secondary); }
+
+.demo-web-team li { display: grid; justify-items: center; text-align: center; }
+.demo-web-team span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--color-surface-muted); font: 500 13px var(--font-mono); }
+.demo-web-numbers { margin: 0; }
+.demo-web-numbers div { display: flex; flex-direction: column-reverse; }
+.demo-web-numbers dt { color: var(--color-text-secondary); font-size: 13px; }
+.demo-web-numbers dd { margin: 0; font: 600 32px var(--font-heading); }
+
+.demo-web-contact { display: grid; grid-template-columns: 1.2fr 1fr; align-items: start; gap: 24px; margin-top: 32px; }
+.demo-web-info { grid-column: 2; grid-row: 1; display: grid; gap: 12px; }
+.demo-web-contact > :last-child { grid-column: 1; grid-row: 1; }
+.demo-web-info dl, .demo-web-info dd { margin: 0; }
+.demo-web-info dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--color-border); font-size: 14px; }
+.demo-web-info .demo-actions { margin-top: 0; }
+.demo-web-note { min-height: 22px; }
+.demo-web-map {
+  display: grid; place-content: center; justify-items: center; gap: 8px; aspect-ratio: 16 / 10; border: 1px solid var(--color-border);
+  border-radius: 5px; font-size: 13px;
+  background: repeating-linear-gradient(0deg, transparent 0 31px, var(--color-border) 31px 32px),
+    repeating-linear-gradient(90deg, transparent 0 31px, var(--color-border) 31px 32px), var(--color-surface-muted);
+}
+.demo-web-form { display: grid; gap: 14px; }
+.demo-web-form label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+.demo-web-form input, .demo-web-form textarea {
+  width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--color-border-strong); border-radius: 5px;
+  background: var(--color-background); color: var(--color-text-primary); font-size: 14px;
+}
+.demo-web-form [aria-invalid='true'] { border-color: #b3261e; }
+.demo-web-form .demo-web-error { margin-top: 4px; color: #b3261e; font-size: 13px; }
+:root[data-theme='dark'] .demo-web-form .demo-web-error { color: #ffb4ab; }
+.demo-web-success p { font-size: 16px; }
+
+@container demo (max-width: 900px) {
+  .demo-web-nav { gap: 8px; }
+  .demo-web .demo-web-team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container demo (max-width: 650px) {
+  .demo-web-header { gap: 8px; padding: 10px 16px; }
+  .demo-web-book { margin-left: auto; padding: 0 12px; }
+  .demo-web-menu { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--color-border-strong); border-radius: 5px; background: transparent; color: inherit; }
+  .demo-web-nav { display: none; }
+  .demo-web-nav.is-open { display: grid; order: 4; width: 100%; gap: 8px; margin: 0; }
+  .demo-web-nav.is-open a { justify-content: flex-start; }
+  .demo-web-sticky > div { padding: 0 16px; }
+  .demo-web-hero, .demo-web-contact { grid-template-columns: minmax(0, 1fr); }
+  .demo-web-hero .demo-actions .demo-button, .demo-web-info .demo-button { width: 100%; }
+  .demo-web .demo-web-trust { flex-direction: column; padding-inline: 20px; }
+  .demo-web .demo-web-team, .demo-web .demo-web-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo-web-info, .demo-web-contact > :last-child { grid-column: 1; grid-row: auto; }
+  .demo-web-form input, .demo-web-form textarea { font-size: 16px; }
+}
