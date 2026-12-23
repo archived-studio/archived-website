@@ -10,7 +10,7 @@ function WebServices() {
     <>
       <section className="demo-section">
         <h1>Services <span>made easy to scan.</span></h1>
-        <ul className="demo-grid demo-grid-2 demo-web-spaced">
+        <ul className="demo-grid demo-grid-2 demo-web-spaced" data-feature="services-list">
           {services.map((service) => (
             <li key={service.title} className="demo-card">
               <h2>{service.title}</h2>
@@ -21,7 +21,7 @@ function WebServices() {
         </ul>
       </section>
 
-      <section className="demo-section">
+      <section className="demo-section" data-feature="services-faq">
         <h2 className="demo-web-heading">Common questions</h2>
         {faqs.map((faq, index) => (
           <div key={faq.question} className="demo-web-faq">

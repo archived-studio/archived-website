@@ -4,6 +4,11 @@ import { serviceByKey, type Service } from '../../../config/services'
 import RouteMeta from '../../../seo/RouteMeta'
 import DemoBar from './DemoBar'
 import DemoDeviceProvider from './DemoDeviceProvider'
+import FeatureGuideProvider from './FeatureGuideProvider'
+import FeatureHotspots from './FeatureHotspots'
+import FeaturePanel from './FeaturePanel'
+import webFeatures from '../web/features'
+import { useDemoDevice } from './device'
 import DemoScrollToTop from './DemoScrollToTop'
 import type { DemoTab } from './DemoMenuSheet'
 import './demo.css'
@@ -41,8 +46,9 @@ function useTabsHidden(pathname: string) {
   return hiddenOn === pathname
 }
 
-function DemoLayout() {
+function DemoLayoutContent() {
   const { pathname } = useLocation()
+  const { frameMode } = useDemoDevice()
   const key = pathname.split('/')[2] ?? ''
   const demo = demos[key]
   const tabsHidden = useTabsHidden(pathname)
@@ -50,20 +56,36 @@ function DemoLayout() {
   // demo.css turns this into --demo-sticky-top, which depends on the screen size.
   const state = !demo ? 'no-tabs' : tabsHidden ? 'tabs-hidden' : 'tabs'
 
+  const frameWidth = frameMode === 'tablet' ? '768px' : frameMode === 'phone' ? '390px' : 'min(100%, 1240px)'
+
   return (
-    <DemoDeviceProvider>
-      <div className="demo-root" data-demo={key || 'index'} data-tabs={state} style={{ '--demo-bar-height': '48px' } as CSSProperties}>
+      <div className="demo-root" data-demo={key || 'index'} data-tabs={state} data-frame-mode={frameMode} style={{ '--demo-bar-height': '48px', '--demo-frame-width': frameWidth } as CSSProperties}>
         <DemoScrollToTop />
         <RouteMeta />
         <DemoBar service={demo?.service} tabs={demo?.tabs ?? []} tabsHidden={tabsHidden} />
+        <FeatureHotspots />
+        <FeaturePanel />
         <div className="demo-stage">
-          <div className="demo-frame">
+          <div className="demo-frame" style={{ width: frameWidth }}>
             <Suspense fallback={<div className="demo-loading" aria-busy="true" />}>
               <Outlet />
             </Suspense>
           </div>
         </div>
       </div>
+  )
+}
+
+function DemoLayout() {
+  const { pathname } = useLocation()
+  const key = pathname.split('/')[2] ?? ''
+  const serviceKey = key === 'web' || key === 'shop' || key === 'app' || key === 'automation' ? key : null
+  const featurePages = serviceKey === 'web' ? webFeatures : {}
+  return (
+    <DemoDeviceProvider>
+      <FeatureGuideProvider serviceKey={serviceKey} featurePages={featurePages}>
+        <DemoLayoutContent />
+      </FeatureGuideProvider>
     </DemoDeviceProvider>
   )
 }

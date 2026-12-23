@@ -4,6 +4,7 @@ import { ArrowUpRight, Ellipsis, Moon, Sun } from 'lucide-react'
 import type { Service } from '../../../config/services'
 import { useTheme } from '../../../lib/theme'
 import DemoMenuSheet, { type DemoTab } from './DemoMenuSheet'
+import { useFeatureGuide } from './guide'
 
 type Props = {
   service?: Service
@@ -16,6 +17,7 @@ function DemoBar({ service, tabs, tabsHidden }: Props) {
   const [theme, toggleTheme] = useTheme()
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
   const strip = useRef<HTMLElement>(null)
+  const { features, showFeatures, setShowFeatures, setPanelOpen } = useFeatureGuide()
 
   const backTo = service ? `/services#${service.anchor}` : '/services'
   const startState = service ? { service: service.title } : undefined
@@ -47,6 +49,8 @@ function DemoBar({ service, tabs, tabsHidden }: Props) {
         {tabs.length > 0 && <nav className="demo-bar-tabs" aria-label="Demo pages">{links}</nav>}
 
         <div className="demo-bar-actions">
+          {service && <button type="button" className="demo-bar-features" aria-label={`Features (${features.length})`} aria-haspopup="dialog" onClick={() => setPanelOpen(true)}>Features <span>{features.length}</span></button>}
+          {service && <label className="demo-bar-guide-toggle"><span>Show features</span><input type="checkbox" checked={showFeatures} onChange={(event) => setShowFeatures(event.target.checked)} /></label>}
           <button type="button" className="demo-bar-icon" onClick={toggleTheme} aria-label={nextTheme} title={nextTheme}>
             {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
           </button>
@@ -55,6 +59,8 @@ function DemoBar({ service, tabs, tabsHidden }: Props) {
             Start a project <ArrowUpRight size={14} />
           </Link>
         </div>
+
+        {service && <button type="button" className="demo-bar-features-mobile" aria-label={`Features (${features.length})`} aria-haspopup="dialog" onClick={() => setPanelOpen(true)}>Features <span>{features.length}</span></button>}
 
         <button
           type="button"

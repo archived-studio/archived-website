@@ -62,7 +62,7 @@ function WebDemo() {
 
       {/* Takes no height, so showing it never shifts the page. */}
       <div className={`demo-web-sticky ${pastHeader ? 'is-visible' : ''}`}>
-        <div>
+        <div data-feature="sticky-cta">
           <Logo />
           <Link to="/demo/web/contact" className="demo-button">Book a call</Link>
         </div>

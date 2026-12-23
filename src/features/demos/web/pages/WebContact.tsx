@@ -45,7 +45,7 @@ function WebContact() {
     <section className="demo-section">
       <h1>Get in touch <span>in the way that suits you.</span></h1>
       <div className="demo-web-contact">
-        <div className="demo-web-info">
+        <div className="demo-web-info" data-feature="contact-info">
           <h2>Hours</h2>
           <dl>
             {contact.hours.map(([day, time]) => (
@@ -74,7 +74,7 @@ function WebContact() {
             <p>Demo only — nothing was sent.</p>
           </div>
         ) : (
-          <form className="demo-card demo-web-form" onSubmit={submit} noValidate>
+          <form data-feature="contact-form" className="demo-card demo-web-form" onSubmit={submit} noValidate>
             {fields.map(({ name, label, ...input }) => {
               const shared = {
                 id: `demo-${name}`,

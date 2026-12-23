@@ -1,11 +1,15 @@
 import { createContext, useContext } from 'react'
 
 export type Device = 'desktop' | 'tablet' | 'phone'
+export type FrameMode = 'auto' | Device
 
 export type DemoDeviceValue = {
-  /** Follows the real viewport for now; the device switcher arrives with the feature guide. */
+  /** The real viewport size, used by guide UI and responsive controls. */
+  viewportDevice: Device
+  /** The content portal follows the selected frame mode on wide screens. */
   device: Device
-  /** Portal roots. Sheets render into these, never inside .demo-frame. */
+  frameMode: FrameMode
+  setFrameMode: (mode: Exclude<FrameMode, 'auto'>) => void
   contentRoot: HTMLElement | null
   guideRoot: HTMLElement | null
 }
