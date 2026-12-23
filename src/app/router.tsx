@@ -1,14 +1,22 @@
+import { Suspense } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
 import {
   AboutPage,
   BDCollectionCaseStudy,
   ContactPage,
+  DemoIndexPage,
+  DemoLayout,
   HomePage,
   NotFoundPage,
   PrivacyPolicyPage,
   ProjectConfigurator,
   ServicesPage,
+  WebAbout,
+  WebContact,
+  WebDemo,
+  WebHome,
+  WebServices,
   WorkPage,
 } from './pages'
 
@@ -25,6 +33,28 @@ export const router = createBrowserRouter([
       { path: '/contact', element: <ContactPage /> },
       { path: '/privacy-policy', element: <PrivacyPolicyPage /> },
       { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+  {
+    path: '/demo',
+    element: (
+      // The shared demo CSS isn't loaded yet at this point, so the fallback is styled inline.
+      <Suspense fallback={<div className="demo-loading" style={{ minHeight: '100dvh' }} aria-busy="true" />}>
+        <DemoLayout />
+      </Suspense>
+    ),
+    children: [
+      { index: true, element: <DemoIndexPage /> },
+      {
+        path: 'web',
+        element: <WebDemo />,
+        children: [
+          { index: true, element: <WebHome /> },
+          { path: 'services', element: <WebServices /> },
+          { path: 'about', element: <WebAbout /> },
+          { path: 'contact', element: <WebContact /> },
+        ],
+      },
     ],
   },
 ])

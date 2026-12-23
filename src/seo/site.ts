@@ -3,6 +3,8 @@
  * When you move to a custom domain, change SITE_URL here only — the sitemap,
  * canonical links and social previews all follow it at build time.
  */
+import { anyDemoReady, demoReady } from '../config/demoStatus.ts'
+
 export const SITE_URL = 'https://archived-website-seven.vercel.app'
 export const SITE_NAME = 'ARCHIVED'
 export const DEFAULT_OG_IMAGE = '/og-image.jpg'
@@ -62,6 +64,37 @@ export const pages: PageMeta[] = [
     path: '/privacy-policy',
     title: 'Privacy Policy — ARCHIVED',
     description: 'How ARCHIVED collects, uses and protects the information you share with us.',
+  },
+  {
+    path: '/demo',
+    title: 'Service Demos — ARCHIVED',
+    description: 'Click through sample products and see what ARCHIVED builds before your project starts.',
+    index: anyDemoReady ? undefined : false,
+  },
+  {
+    path: '/demo/web',
+    title: 'Web Development Demo — ARCHIVED',
+    description:
+      'Click through a sample business website and see the features ARCHIVED builds into every site.',
+    index: demoReady.web ? undefined : false,
+  },
+  {
+    path: '/demo/web/services',
+    title: 'Services · Web Development Demo — ARCHIVED',
+    description: 'A sample services page with clear service blocks and answers to common questions.',
+    index: false,
+  },
+  {
+    path: '/demo/web/about',
+    title: 'About · Web Development Demo — ARCHIVED',
+    description: 'A sample about page that introduces a business, its team and its key numbers.',
+    index: false,
+  },
+  {
+    path: '/demo/web/contact',
+    title: 'Contact · Web Development Demo — ARCHIVED',
+    description: 'A sample contact page with a checked form and quick contact buttons.',
+    index: false,
   },
 ]
 

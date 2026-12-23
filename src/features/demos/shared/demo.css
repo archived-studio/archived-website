@@ -1,0 +1,134 @@
+/* ---------- Shell ---------- */
+.demo-root { --demo-sticky-top: var(--demo-bar-height); min-height: 100dvh; display: flex; flex-direction: column; }
+.demo-loading { min-height: 100dvh; background: var(--color-background); }
+.demo-stage { flex: 1; display: flex; justify-content: center; background: var(--color-surface-muted); }
+.demo-frame { container: demo / inline-size; width: min(100%, 1240px); background: var(--color-background); }
+
+/* ---------- Demo bar (viewport media queries, never accent) ---------- */
+.demo-bar { position: sticky; top: 0; z-index: 50; color: var(--color-inverse-text); pointer-events: none; }
+.demo-bar > * { pointer-events: auto; }
+.demo-bar-row {
+  position: relative; z-index: 1; height: 48px; display: flex; align-items: center;
+  justify-content: space-between; gap: 16px; padding: 0 16px; background: var(--color-inverse-surface);
+}
+.demo-bar-title, .demo-bar-actions, .demo-bar-tabs { display: flex; align-items: center; }
+.demo-bar-title { gap: 10px; min-width: 0; }
+.demo-bar-brand { display: inline-flex; align-items: center; min-height: 44px; font: 700 21px var(--font-heading); letter-spacing: -0.075em; }
+.demo-bar .brand-period { color: inherit; }
+.demo-bar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 10px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.demo-bar-name-short { display: none; }
+.demo-bar-tabs { gap: 8px; }
+.demo-tab {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: 44px; height: 44px;
+  padding: 0 6px; color: var(--color-inverse-muted); font-size: 13px;
+}
+.demo-tab.active { color: var(--color-inverse-text); text-decoration: underline 1.5px; text-underline-offset: 8px; }
+.demo-bar-actions { gap: 8px; }
+.demo-bar-icon {
+  display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 5px; background: transparent; color: inherit;
+}
+.demo-bar-back, .demo-bar-start { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 12px; white-space: nowrap; }
+.demo-bar-back { padding: 0 6px; }
+.demo-bar-start { padding: 0 13px; border-radius: 5px; background: var(--color-inverse-text); color: var(--color-inverse-surface); font-weight: 650; }
+.demo-bar a:focus-visible, .demo-bar button:focus-visible { outline: 2px solid var(--color-inverse-text); outline-offset: -2px; }
+.demo-bar-start:focus-visible { outline-offset: 2px !important; }
+.demo-bar-more, .demo-bar-strip { display: none; }
+
+@media (min-width: 821px) and (max-width: 1100px) {
+  .demo-bar-name-long { display: none; }
+  .demo-bar-name-short { display: inline; }
+}
+
+/* Compact bar: phones, narrow tablets and landscape phones. */
+@media (max-width: 820px), (max-height: 500px) {
+  .demo-bar-name-long, .demo-bar-tabs, .demo-bar-actions { display: none; }
+  .demo-bar-name-short { display: inline; }
+  .demo-bar-row { gap: 8px; padding: 0 8px 0 12px; }
+  .demo-bar-more { display: grid; }
+}
+
+@media (max-width: 820px) and (min-height: 501px) {
+  .demo-bar-strip {
+    display: flex; gap: 8px; height: 44px; margin-bottom: -4px; overflow-x: auto; overscroll-behavior-x: contain; padding: 0 16px 0 8px;
+    position: relative; scrollbar-width: none; background: linear-gradient(var(--color-inverse-surface) 40px, transparent 40px);
+    transition: transform 200ms ease, visibility 200ms;
+  }
+  /* Fades tabs under the trailing edge; invisible when nothing is under it. */
+  .demo-bar-strip::after {
+    content: ''; position: sticky; right: -16px; flex: none; width: 20px; height: 40px; margin-left: auto;
+    background: linear-gradient(90deg, transparent, var(--color-inverse-surface)); pointer-events: none;
+  }
+  .demo-bar-strip .demo-tab { height: 44px; padding: 0 10px 4px; }
+  .demo-bar.is-tabs-hidden .demo-bar-strip { transform: translateY(-100%); visibility: hidden; }
+  .demo-root[data-tabs='tabs'] { --demo-sticky-top: 88px; }
+}
+
+/* In landscape the menu carries the page links; elsewhere the bar already does. */
+.demo-menu-tabs { display: none; }
+@media (max-height: 500px) { .demo-menu-tabs { display: block; } }
+
+/* ---------- Sheet (portal: data-device selectors only) ---------- */
+.demo-backdrop { position: fixed; inset: 0; z-index: 79; display: flex; align-items: flex-end; justify-content: center; background: rgb(0 0 0 / 45%); }
+.demo-sheet {
+  z-index: 80; width: 100%; max-height: 80dvh; overflow-y: auto; overscroll-behavior: contain;
+  padding: 0 16px max(16px, env(safe-area-inset-bottom)); background: var(--color-surface); color: var(--color-text-primary);
+  border: 1px solid var(--color-border); border-radius: 12px 12px 0 0; box-shadow: var(--shadow-floating);
+}
+[data-device='desktop'] .demo-backdrop, [data-device='tablet'] .demo-backdrop { align-items: flex-start; justify-content: flex-end; }
+[data-device='desktop'] .demo-sheet, [data-device='tablet'] .demo-sheet { width: 320px; margin: 56px 8px; border-radius: 5px; }
+.demo-sheet-handle { height: 20px; touch-action: none; }
+.demo-sheet-handle::after { content: ''; display: block; width: 40px; height: 4px; margin: 8px auto 0; border-radius: 4px; background: var(--color-border-strong); }
+[data-device='desktop'] .demo-sheet-handle::after, [data-device='tablet'] .demo-sheet-handle::after { display: none; }
+.demo-sheet-head { display: flex; align-items: center; justify-content: space-between; font: 500 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.demo-menu-row {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; margin-top: 8px; padding: 0 12px;
+  border: 1px solid var(--color-border); border-radius: 5px; background: transparent; color: inherit; font-size: 14px;
+}
+.demo-menu-row.active { border-color: var(--color-text-primary); }
+
+/* ---------- Shared content pieces ---------- */
+.demo-section { width: 100%; padding: 56px 6%; }
+.demo-section + .demo-section { padding-top: 0; }
+.demo-root h1, .demo-root h2, .demo-root h3 { margin: 0; line-height: 1.1; }
+.demo-root h1 { font-size: clamp(34px, 6cqi, 58px); letter-spacing: -0.06em; }
+.demo-root h2 { font-size: 26px; }
+.demo-root h3 { font-size: 18px; }
+/* .demo-index sits outside any narrower frame, so cqi works there too. */
+.demo-root h1 span, .demo-root h2 span { display: block; color: var(--color-text-muted); }
+.demo-root p { margin: 0; line-height: 1.6; font-size: 14px; }
+.demo-root .demo-eyebrow { margin-bottom: 14px; color: var(--color-text-secondary); font: 500 10px var(--font-mono); letter-spacing: 0.11em; }
+.demo-root .demo-lead { max-width: 52ch; margin-top: 16px; color: var(--color-text-secondary); font-size: 16px; }
+.demo-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.demo-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--color-inverse-surface); border-radius: 5px; background: var(--color-inverse-surface);
+  color: var(--color-inverse-text); font-size: 13px; font-weight: 650;
+}
+.demo-button-quiet { background: transparent; border-color: var(--color-border-strong); color: var(--color-text-primary); }
+@media (hover: hover) {
+  .demo-button:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: #111315; }
+}
+.demo-text-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 13px; font-weight: 650; }
+.demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.demo-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.demo-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.demo-card { padding: 24px; border: 1px solid var(--color-border); border-radius: 5px; background: var(--color-surface); }
+.demo-card p { margin-top: 8px; color: var(--color-text-secondary); }
+.demo-index .demo-grid, .demo-empty { margin-top: 32px; }
+.demo-empty .demo-button { margin-top: 16px; }
+.demo-end {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 32px;
+  border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-surface-muted);
+}
+.demo-end .demo-actions { margin-top: 0; }
+
+@container demo (max-width: 900px) {
+  .demo-grid, .demo-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container demo (max-width: 650px) {
+  .demo-section { padding: 36px 20px; }
+  .demo-grid, .demo-grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .demo-end { padding: 24px 20px; }
+  .demo-end .demo-actions, .demo-end .demo-button { width: 100%; }
+}

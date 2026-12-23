@@ -18,6 +18,15 @@ export const ProjectConfigurator = lazy(() => import('../features/project/Projec
 export const PrivacyPolicyPage = lazy(() => import('../features/legal/PrivacyPolicyPage'))
 export const NotFoundPage = lazy(() => import('../features/not-found/NotFoundPage'))
 
+// Demos: every wrapper for one demo points at the same barrel, so each demo is one chunk.
+export const DemoLayout = lazy(() => import('../features/demos/shared').then((module) => ({ default: module.DemoLayout })))
+export const DemoIndexPage = lazy(() => import('../features/demos/shared').then((module) => ({ default: module.DemoIndexPage })))
+export const WebDemo = lazy(() => import('../features/demos/web').then((module) => ({ default: module.WebDemo })))
+export const WebHome = lazy(() => import('../features/demos/web').then((module) => ({ default: module.WebHome })))
+export const WebServices = lazy(() => import('../features/demos/web').then((module) => ({ default: module.WebServices })))
+export const WebAbout = lazy(() => import('../features/demos/web').then((module) => ({ default: module.WebAbout })))
+export const WebContact = lazy(() => import('../features/demos/web').then((module) => ({ default: module.WebContact })))
+
 export function HomePage() {
   return (
     <>
