@@ -1,8 +1,10 @@
 
-import { ArrowUpRight } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { services } from '../../config/services'
+import ServicePreview from './ServicePreview'
 import './ServicesOverview.css'
 
 
@@ -32,6 +34,7 @@ const cardVariants = {
 
 function ServicesOverview() {
   const shouldReduceMotion = useReducedMotion()
+  const [hovered, setHovered] = useState<string | null>(null)
   return (
     <section className="services-section">
       <div className="container">
@@ -78,11 +81,17 @@ function ServicesOverview() {
                 key={service.key}
                 variants={shouldReduceMotion ? undefined : cardVariants}
                 whileHover={shouldReduceMotion ? undefined : { y: -7 }}
+                onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(service.key)}
+                onPointerLeave={() => setHovered(null)}
               >
                 <div className="service-card-top">
                   <span className="service-number">
                     {service.number}
                   </span>
+
+                  {service.demoReady && (
+                    <span className="service-live">LIVE DEMO</span>
+                  )}
 
                   <span className="service-category">
                     {service.category}
@@ -93,19 +102,44 @@ function ServicesOverview() {
                   </div>
                 </div>
 
+                {service.demoReady ? (
+                  <Link to={service.demoUrl} tabIndex={-1} aria-hidden="true">
+                    <ServicePreview kind={service.key} fast={hovered === service.key} />
+                  </Link>
+                ) : (
+                  <ServicePreview kind={service.key} fast={hovered === service.key} />
+                )}
+
                 <div className="service-card-content">
                   <h3>{service.title}</h3>
                   <p>{service.summary}</p>
                 </div>
 
-                <Link
-                  to={`/services#${service.anchor}`}
-                  className="service-card-link"
-                  aria-label={`Explore ${service.title}`}
-                >
-                  <span>Explore service</span>
-                  <ArrowUpRight size={17} />
-                </Link>
+                <ul className="service-card-chips">
+                  {service.chips.map((chip) => <li key={chip}>{chip}</li>)}
+                </ul>
+
+                <div className="service-card-actions">
+                  {service.demoReady && (
+                    <Link
+                      to={service.demoUrl}
+                      className="service-card-link"
+                      aria-label={`View live demo of ${service.title}`}
+                    >
+                      <span>View live demo</span>
+                      <ArrowUpRight size={17} />
+                    </Link>
+                  )}
+
+                  <Link
+                    to={`/services#${service.anchor}`}
+                    className="service-card-explore"
+                    aria-label={`Explore service: ${service.title}`}
+                  >
+                    <span>Explore service</span>
+                    <ArrowRight size={16} />
+                  </Link>
+                </div>
 
                 <div className="service-card-accent" />
               </motion.article>
