@@ -1,50 +1,9 @@
 
-import {
-  ArrowUpRight,
-  Code2,
-  ShoppingBag,
-  Layers3,
-  Workflow,
-} from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
+import { services } from '../../config/services'
 import './ServicesOverview.css'
-
-
-const services = [
-  {
-    number: '01',
-    title: 'Web Development',
-    description:
-      'Build a professional online presence that helps customers discover your business, understand your value and take action.',
-    icon: Code2,
-    category: 'DIGITAL PRESENCE',
-  },
-  {
-    number: '02',
-    title: 'E-commerce Solutions',
-    description:
-      'Launch an online store that showcases your products, simplifies management and makes it easier for customers to place inquiries or orders.',
-    icon: ShoppingBag,
-    category: 'COMMERCE SYSTEMS',
-  },
-  {
-    number: '03',
-    title: 'Custom Web Applications',
-    description:
-      'Turn complex business processes into practical web applications designed around the way your organization works.',
-    icon: Layers3,
-    category: 'DIGITAL PRODUCTS',
-  },
-  {
-    number: '04',
-    title: 'Integrations & Automation',
-    description:
-      'Connect your digital tools and automate repetitive workflows to save time and keep business operations running smoothly.',
-    icon: Workflow,
-    category: 'CONNECTED SYSTEMS',
-  },
-]
 
 
 const containerVariants = {
@@ -116,7 +75,7 @@ function ServicesOverview() {
             return (
               <motion.article
                 className="service-card"
-                key={service.number}
+                key={service.key}
                 variants={shouldReduceMotion ? undefined : cardVariants}
                 whileHover={shouldReduceMotion ? undefined : { y: -7 }}
               >
@@ -136,11 +95,11 @@ function ServicesOverview() {
 
                 <div className="service-card-content">
                   <h3>{service.title}</h3>
-                  <p>{service.description}</p>
+                  <p>{service.summary}</p>
                 </div>
 
                 <Link
-                  to="/services"
+                  to={`/services#${service.anchor}`}
                   className="service-card-link"
                   aria-label={`Explore ${service.title}`}
                 >

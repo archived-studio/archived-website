@@ -23,6 +23,8 @@
 .services-hero-copy {
   position: relative;
   z-index: 1;
+  /* Keeps the phone jump-link strip from stretching the column. */
+  min-width: 0;
 }
 
 .services-page .section-eyebrow {
@@ -195,24 +197,83 @@
 }
 
 .services-feature {
+  position: relative;
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
+  /* Copy and buttons sit together, vertically centred beside the image. */
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    ". visual"
+    "copy visual"
+    "actions visual"
+    ". visual";
   align-items: center;
-  gap: 55px;
+  column-gap: 55px;
+  row-gap: 0;
   padding: 48px 0;
   border-bottom: 1px solid var(--color-border);
+  /* Lands below the sticky navbar when opened from a #link. */
+  scroll-margin-top: 96px;
 }
 
 .services-feature-reverse {
   grid-template-columns: 1.15fr 0.85fr;
+  grid-template-areas:
+    "visual ."
+    "visual copy"
+    "visual actions"
+    "visual .";
 }
 
-.services-feature-reverse .services-feature-copy {
-  order: 2;
+.services-feature-copy {
+  grid-area: copy;
 }
 
-.services-feature-reverse .services-feature-visual {
-  order: 1;
+.services-feature-visual {
+  grid-area: visual;
+}
+
+.services-feature-actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 25px;
+}
+
+.services-feature-actions .services-feature-link {
+  margin-top: 0;
+}
+
+/* Landing highlight (added for 1.6s by ServicesPage) */
+
+.services-feature::before {
+  content: '';
+  position: absolute;
+  inset: 14px -14px;
+  z-index: -1;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.services-feature.is-targeted::before {
+  animation: services-feature-target 1600ms ease forwards;
+}
+
+@keyframes services-feature-target {
+  0%,
+  55% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
 }
 
 .services-feature-label {
@@ -305,6 +366,48 @@
   color: var(--color-accent-hover);
 }
 
+.services-feature-demo-link {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Hero jump links */
+
+.services-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.services-jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--color-text-secondary);
+  transition: color 200ms ease;
+}
+
+.services-jump-link span {
+  color: var(--color-text-muted);
+}
+
+.services-jump-link + .services-jump-link::before {
+  content: '·';
+  margin: 0 12px;
+  color: var(--color-text-muted);
+}
+
+.services-jump-link:hover {
+  color: var(--color-accent-hover);
+}
+
 /* Service image */
 
 .services-feature-visual {
@@ -327,6 +430,73 @@
 
 .services-feature-visual:hover img {
   transform: scale(1.025);
+}
+
+/* Image as a link to the demo (only when the demo is ready) */
+
+.services-feature-visual-link {
+  display: block;
+}
+
+.services-feature-visual-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.services-feature-visual-link:focus-visible img {
+  transform: scale(1.025);
+}
+
+.services-feature-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--color-surface) 85%, transparent));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.services-feature-overlay-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.11em;
+}
+
+.services-feature-overlay-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.services-feature-visual-link:focus-visible .services-feature-overlay {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .services-feature-visual-link:hover .services-feature-overlay {
+    opacity: 1;
+  }
+}
+
+/* Touch screens: no hover, so the label is always shown (without the gradient). */
+@media (hover: none) {
+  .services-feature-overlay {
+    padding: 10px;
+    background: none;
+    opacity: 1;
+  }
 }
 
 /* ========================================
@@ -533,7 +703,7 @@
 
   .services-feature,
   .services-feature-reverse {
-    gap: 30px;
+    column-gap: 30px;
   }
 
   .services-deliverables ul {
@@ -581,13 +751,78 @@
   .services-feature,
   .services-feature-reverse {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    /* Phone order: copy, then the image, then the buttons. */
+    grid-template-areas:
+      "copy"
+      "visual"
+      "actions";
     gap: 25px;
     padding: 38px 0;
   }
 
-  .services-feature-reverse .services-feature-copy,
-  .services-feature-reverse .services-feature-visual {
-    order: initial;
+  .services-feature-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-top: 0;
+  }
+
+  .services-feature-actions .services-feature-link {
+    position: relative;
+  }
+
+  /* 44px touch area without changing how the underlined link looks. */
+  .services-feature-actions .services-feature-link::after {
+    content: '';
+    position: absolute;
+    inset: -14px 0;
+  }
+
+  .services-feature-demo-link {
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--color-accent);
+    border-radius: 3px;
+  }
+
+  .services-feature-demo-link::after {
+    display: none;
+  }
+
+  .services-feature-actions .services-feature-link:not(.services-feature-demo-link) {
+    align-self: flex-start;
+  }
+
+  .services-jump-links {
+    flex-wrap: nowrap;
+    gap: 8px;
+    /* Let the strip run to the screen edge (the page gutter is 6% of the viewport). */
+    margin-right: -6vw;
+    padding-right: 6vw;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, black 85%, transparent);
+  }
+
+  .services-jump-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .services-jump-link {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-surface);
+  }
+
+  .services-jump-link + .services-jump-link::before {
+    display: none;
   }
 
   .services-feature-copy h2 {
@@ -660,6 +895,13 @@
   }
 }
 
+@media (max-width: 820px) {
+  .services-feature {
+    /* The phone navbar is 58px tall. */
+    scroll-margin-top: 76px;
+  }
+}
+
 /* ========================================
    SMALL MOBILE
 ======================================== */
@@ -684,6 +926,8 @@
   .services-cta-button,
   .services-feature-link,
   .services-feature-visual img,
+  .services-feature-overlay,
+  .services-jump-link,
   .services-process-card {
     transition: none;
   }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 import './Navbar.css'
 
@@ -22,7 +22,12 @@ function getInitialTheme(): Theme {
 }
 
 function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
+  // The menu remembers the navigation it was opened on, so any navigation
+  // (including same-page #hash links) closes it without an extra effect.
+  const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
+  const menuOpen = menuOpenedAt === location.key
+  const setMenuOpen = (open: boolean) => setMenuOpenedAt(open ? location.key : null)
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
 
   useEffect(() => {
@@ -38,7 +43,7 @@ function Navbar() {
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false)
+      if (event.key === 'Escape') setMenuOpenedAt(null)
     }
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
@@ -93,7 +98,7 @@ function Navbar() {
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
