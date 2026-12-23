@@ -1,5 +1,6 @@
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUpRight,
   Check,
   Search,
@@ -7,76 +8,12 @@ import {
   Code2,
   Rocket,
 } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
+import { services } from '../../config/services'
+import { useHashScroll } from '../../hooks/useHashScroll'
 import './ServicesPage.css'
-
-const services = [
-  {
-    number: '01',
-    category: 'DIGITAL PRESENCE',
-    title: 'Web Development',
-    description:
-      'Build a professional online presence that helps customers discover your business, understand your value and take action.',
-    image: '/images/services/service-web.webp',
-    imageAlt: 'ARCHIVED business website displayed on a desktop monitor',
-    deliverables: [
-      'Business and company websites',
-      'Portfolio and personal websites',
-      'Landing pages',
-      'Responsive design',
-      'Performance and SEO foundations',
-    ],
-  },
-  {
-    number: '02',
-    category: 'COMMERCE SYSTEMS',
-    title: 'E-commerce Solutions',
-    description:
-      'Build a complete online store where customers can discover products, add items to a cart, check out securely and place orders.',
-    image: '/images/services/service-commerce.webp',
-    imageAlt: 'BD Collection online clothing storefront displayed on a laptop',
-    deliverables: [
-      'Online storefronts and product catalogues',
-      'Product and category management',
-      'Shopping cart and checkout',
-      'Payment gateway integration',
-      'Order management and administration',
-    ],
-  },
-  {
-    number: '03',
-    category: 'DIGITAL PRODUCTS',
-    title: 'Custom Web Applications',
-    description:
-      'Turn complex business processes into practical web applications designed around the way your organization works.',
-    image: '/images/services/service-app.webp',
-    imageAlt: 'CareerOS web application dashboard with analytics and project data',
-    deliverables: [
-      'Custom dashboards',
-      'Internal business tools',
-      'Client and user portals',
-      'Database-backed applications',
-      'Purpose-built workflows',
-    ],
-  },
-  {
-    number: '04',
-    category: 'CONNECTED SYSTEMS',
-    title: 'Integrations & Automation',
-    description:
-      'Connect your digital tools and automate repetitive workflows to save time and keep business operations running smoothly.',
-    image: '/images/services/service-integration.webp',
-    imageAlt: 'Diagram showing connected website, database, email and API systems',
-    deliverables: [
-      'Third-party API integrations',
-      'Workflow automation',
-      'Data synchronization',
-      'Form and notification integrations',
-      'Operational process improvements',
-    ],
-  },
-]
 
 const packages = [
   {
@@ -118,8 +55,24 @@ const maintenance = [
   { name: 'Priority Care', price: '৳8,000', description: 'Everything in Growth Care, plus up to 5 hours of updates and priority support.' },
 ]
 
+const HIGHLIGHT_MS = 1600
+
 function ServicesPage() {
   const shouldReduceMotion = useReducedMotion()
+  const [targetedId, setTargetedId] = useState<string | null>(null)
+  const highlightTimer = useRef(0)
+
+  // Briefly mark the service a visitor landed on from a #link (skipped with reduced motion).
+  const highlightService = useCallback((element: HTMLElement) => {
+    if (shouldReduceMotion || !element.classList.contains('services-feature')) return
+    window.clearTimeout(highlightTimer.current)
+    setTargetedId(element.id)
+    highlightTimer.current = window.setTimeout(() => setTargetedId(null), HIGHLIGHT_MS)
+  }, [shouldReduceMotion])
+
+  useEffect(() => () => window.clearTimeout(highlightTimer.current), [])
+
+  useHashScroll(highlightService)
 
   return (
     <div className="services-page">
@@ -141,6 +94,13 @@ function ServicesPage() {
                 </Link>
                 <a href="#services-list" className="services-text-link">Explore services <ArrowDown size={15} /></a>
               </div>
+              <nav className="services-jump-links" aria-label="Jump to a service">
+                {services.map((service) => (
+                  <Link key={service.key} to={{ hash: service.anchor }} className="services-jump-link">
+                    <span>{service.number}</span> {service.shortLabel}
+                  </Link>
+                ))}
+              </nav>
             </motion.div>
             <motion.div
               className="services-hero-visual"
@@ -172,8 +132,9 @@ function ServicesPage() {
           </div>
           {services.map((service, index) => (
             <motion.article
-              className={`services-feature ${index % 2 === 1 ? 'services-feature-reverse' : ''}`}
-              key={service.number}
+              id={service.anchor}
+              className={`services-feature ${index % 2 === 1 ? 'services-feature-reverse' : ''} ${targetedId === service.anchor ? 'is-targeted' : ''}`}
+              key={service.key}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
@@ -191,12 +152,37 @@ function ServicesPage() {
                     ))}
                   </ul>
                 </div>
+              </div>
+
+              {service.demoReady ? (
+                <Link
+                  to={service.demoUrl}
+                  className="services-feature-visual services-feature-visual-link"
+                  aria-label={`Open the ${service.demoName}`}
+                >
+                  <img src={service.image} alt={service.imageAlt} width={825} height={459} loading="lazy" />
+                  <span className="services-feature-overlay" aria-hidden="true">
+                    <span className="services-feature-overlay-label">
+                      <span className="services-feature-overlay-dot" />
+                      LIVE DEMO · Open preview <ArrowUpRight size={12} />
+                    </span>
+                  </span>
+                </Link>
+              ) : (
+                <div className="services-feature-visual">
+                  <img src={service.image} alt={service.imageAlt} width={825} height={459} loading="lazy" />
+                </div>
+              )}
+
+              <div className="services-feature-actions">
+                {service.demoReady && (
+                  <Link to={service.demoUrl} className="services-feature-link services-feature-demo-link">
+                    View live demo <ArrowRight size={17} />
+                  </Link>
+                )}
                 <Link to="/start-project" state={{ service: service.title }} className="services-feature-link">
                   Choose this service <ArrowUpRight size={17} />
                 </Link>
-              </div>
-              <div className="services-feature-visual">
-                <img src={service.image} alt={service.imageAlt} width={825} height={459} loading="lazy" />
               </div>
             </motion.article>
           ))}
