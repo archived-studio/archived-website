@@ -46,7 +46,13 @@
 
   /* Layout */
   --container-width: 1240px;
-  --page-gutter: 6%;
+  --page-gutter: clamp(20px, 6vw, 88px);
+  --section-space: clamp(72px, 9vw, 120px);
+  --page-top-space: clamp(72px, 8vw, 100px);
+  --section-heading-gap: clamp(36px, 5vw, 65px);
+  --page-title-size: clamp(48px, 7vw, 88px);
+  --section-title-size: clamp(40px, 5vw, 66px);
+  --label-tracking: 0.12em;
 }
 
 /* ========================================

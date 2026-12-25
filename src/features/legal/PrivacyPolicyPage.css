@@ -1,5 +1,5 @@
 .privacy-page {
-  padding: 95px 0 110px;
+  padding: var(--page-top-space) 0 var(--section-space);
   background: var(--color-background);
 }
 
@@ -21,7 +21,7 @@
   margin: 28px 0 18px;
   color: var(--color-text-primary);
   font-family: var(--font-heading);
-  font-size: clamp(54px, 8vw, 88px);
+  font-size: var(--page-title-size);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.07em;

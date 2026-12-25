@@ -14,7 +14,7 @@
   --about-card-button-bg: #191b19;
   --about-card-button-text: #f6f4ef;
 
-  padding: 90px 0 110px;
+  padding: var(--page-top-space) 0 var(--section-space);
 }
 
 :root[data-theme='dark'] .about-page {
@@ -49,7 +49,7 @@
   margin: 35px 0 30px;
   color: var(--color-text-primary);
   font-family: var(--font-heading);
-  font-size: clamp(64px, 10vw, 120px);
+  font-size: var(--page-title-size);
   font-weight: 500;
   line-height: 0.96;
   letter-spacing: -0.075em;

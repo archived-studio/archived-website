@@ -1,6 +1,6 @@
 
 .contact-page {
-  padding: 100px 0 120px;
+  padding: var(--page-top-space) 0 var(--section-space);
 }
 
 .contact-page-header {
@@ -20,7 +20,7 @@
 .contact-page-header h1 {
   margin: 30px 0 24px;
   font-family: var(--font-heading);
-  font-size: clamp(58px, 9vw, 112px);
+  font-size: var(--page-title-size);
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.07em;
@@ -33,7 +33,7 @@
 
 .contact-page-header p {
   max-width: 510px;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: 16px;
   line-height: 1.8;
 }
@@ -62,7 +62,7 @@
 
 .contact-page-info > p {
   max-width: 390px;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: 14px;
   line-height: 1.9;
 }
@@ -103,7 +103,7 @@
 
 .contact-link-arrow {
   margin-left: auto;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -135,7 +135,7 @@
 
 .contact-form-heading p,
 .contact-success p {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -160,7 +160,7 @@
 }
 
 .contact-project-summary > div span {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: 11px;
 }
 
@@ -207,7 +207,7 @@
 }
 
 .contact-field label span {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: 10px;
   font-weight: 400;
 }
@@ -243,12 +243,12 @@
 
 .contact-field input::placeholder,
 .contact-field textarea::placeholder {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   opacity: 0.75;
 }
 
 .contact-field select:invalid {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .contact-field input:focus,
@@ -270,7 +270,7 @@
 }
 
 .contact-field-hint {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: 10px;
 }
 
@@ -317,7 +317,7 @@
 
 .contact-form-note {
   margin-top: 18px;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: 10px;
   line-height: 1.6;
 }

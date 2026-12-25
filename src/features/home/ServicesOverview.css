@@ -1,7 +1,7 @@
 
 .services-section {
   position: relative;
-  padding: 120px 0;
+  padding: var(--section-space) 0;
   border-top: 1px solid var(--color-border);
   background: var(--color-background);
 }
@@ -11,7 +11,7 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 50px;
-  margin-bottom: 65px;
+  margin-bottom: var(--section-heading-gap);
 }
 
 .section-eyebrow {
