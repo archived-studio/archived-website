@@ -2,7 +2,6 @@ import { useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { useDemoDevice } from './device'
 import { useFeatureGuide } from './guide'
-import DeviceSwitcher from './DeviceSwitcher'
 import Sheet from './Sheet'
 
 function FeaturePanel() {
@@ -36,12 +35,10 @@ function FeaturePanel() {
 
   return (
     <Sheet title={`Features in this page / ${String(features.length).padStart(2, '0')}`} root={guideRoot} onClose={() => setPanelOpen(false)}>
-      {viewportDevice === 'phone' && (
-        <label className="demo-guide-switch">
-          <span>Show features</span>
-          <input type="checkbox" checked={showFeatures} onChange={(event) => setShowFeatures(event.target.checked)} />
-        </label>
-      )}
+      <label className="demo-guide-switch">
+        <span>Show numbered markers on the page</span>
+        <input type="checkbox" checked={showFeatures} onChange={(event) => setShowFeatures(event.target.checked)} />
+      </label>
       <div className="demo-feature-list">
         {features.map((feature, index) => (
           <button
@@ -66,9 +63,8 @@ function FeaturePanel() {
           </div>
         </div>
       )}
-      {serviceKey === 'commerce' && <div className="demo-guide-tools"><p className="demo-guide-tools-label">STORE VIEW</p><div><Link to="/demo/shop" onClick={() => setPanelOpen(false)}>Storefront</Link><Link to="/demo/shop/admin" onClick={() => setPanelOpen(false)}>Admin</Link></div><button type="button" onClick={() => { try { localStorage.removeItem('archived-demo-shop') } catch { /* Storage is optional. */ } window.location.reload() }}>Reset demo</button></div>}
+      {serviceKey === 'commerce' && <div className="demo-guide-tools"><p className="demo-guide-tools-label">STORE VIEW</p><div><Link to="/demo/shop" onClick={() => setPanelOpen(false)}>Storefront</Link><Link to="/demo/shop/admin" onClick={() => setPanelOpen(false)}>Admin</Link></div></div>}
       {serviceKey === 'automation' && <div className="demo-guide-tools"><p className="demo-guide-tools-label">TIME SAVED CALCULATOR</p><Link to="/demo/automation" onClick={() => setPanelOpen(false)}>Open calculator</Link></div>}
-      {viewportDevice === 'desktop' && <DeviceSwitcher />}
     </Sheet>
   )
 }

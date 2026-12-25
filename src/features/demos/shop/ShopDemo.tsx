@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
 import { seedOrders, seedProducts, type ShopOrder, type ShopProduct } from './data'
 import DemoEndCTA from '../shared/DemoEndCTA'
+import DemoMenuButton from '../shared/DemoMenuButton'
 import './shop.css'
 
 type CartLine = { productId: number; qty: number; size: string; colour: string }
@@ -21,6 +22,8 @@ const money = (value: number) => `৳${value.toLocaleString('en-US')}`
 
 function ShopDemo() {
   const location = useLocation()
+  const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
+  const menuOpen = menuOpenedAt === location.key
   const navigate = useNavigate()
   const [shop, setShop] = useState<PersistedShop>(readShop)
   const [search, setSearch] = useState('')
@@ -72,7 +75,7 @@ function ShopDemo() {
     navigate(`/demo/shop/confirmation?id=${order.id}`)
   }
 
-  const header = <header className="shop-header"><Link to="/demo/shop" className="shop-brand"><span className="shop-mark" />Store</Link><nav><Link to="/demo/shop/category">Shop</Link><Link to="/demo/shop/admin">Admin</Link></nav><Link to="/demo/shop/cart" className="shop-cart"><ShoppingBag size={17} /> Cart <b>{cartCount}</b></Link></header>
+  const header = <header className="shop-header demo-site-header"><Link to="/demo/shop" className="shop-brand"><span className="shop-mark" />Store</Link><nav id="shop-nav" className={menuOpen ? 'is-open' : ''} aria-label="Store"><NavLink to="/demo/shop/category">Shop</NavLink><NavLink to="/demo/shop/admin">Admin</NavLink></nav><Link to="/demo/shop/cart" className="shop-cart"><ShoppingBag size={17} /> Cart <b>{cartCount}</b></Link><DemoMenuButton open={menuOpen} controls="shop-nav" onClick={() => setMenuOpenedAt(menuOpen ? null : location.key)} /></header>
   const footer = <footer className="shop-footer"><span>STORE / SAMPLE COMMERCE EXPERIENCE</span><Link to="/demo/shop">Back to store <ArrowRight size={14} /></Link></footer>
 
   return <main className="shop-demo">
