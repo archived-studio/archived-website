@@ -8,7 +8,7 @@
 ======================================== */
 
 .services-page-hero {
-  padding: 100px 0 65px;
+  padding: var(--page-top-space) 0 var(--section-heading-gap);
   border-bottom: 1px solid var(--color-border);
 }
 
