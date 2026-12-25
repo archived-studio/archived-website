@@ -48,11 +48,6 @@ function FeatureGuideProvider({ serviceKey, featurePages = {}, children }: Props
   const features = featurePages[pageId] ?? EMPTY_FEATURES
 
   useEffect(() => {
-    if (!serviceKey || session.seen.includes(serviceKey)) return
-    setSession((current) => ({ ...current, show: true, seen: [...current.seen, serviceKey] }))
-  }, [serviceKey, session.seen])
-
-  useEffect(() => {
     try {
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session))
     } catch {

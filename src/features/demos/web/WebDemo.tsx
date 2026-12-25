@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import DemoMenuButton from '../shared/DemoMenuButton'
 import DemoEndCTA from '../shared/DemoEndCTA'
 import { contact } from './data'
 import './web.css'
@@ -40,7 +40,7 @@ function WebDemo() {
 
   return (
     <div className="demo-web">
-      <header className="demo-web-header" ref={header}>
+      <header className="demo-web-header demo-site-header" ref={header}>
         <Logo />
         <nav id="demo-web-nav" className={`demo-web-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Sample site">
           {nav.map((item) => (
@@ -48,16 +48,7 @@ function WebDemo() {
           ))}
         </nav>
         <Link to="/demo/web/contact" className="demo-button demo-web-book">Book a call</Link>
-        <button
-          type="button"
-          className="demo-web-menu"
-          aria-label={menuOpen ? 'Close site menu' : 'Open site menu'}
-          aria-expanded={menuOpen}
-          aria-controls="demo-web-nav"
-          onClick={() => setMenuOpenedAt(menuOpen ? null : location.key)}
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <DemoMenuButton open={menuOpen} controls="demo-web-nav" onClick={() => setMenuOpenedAt(menuOpen ? null : location.key)} />
       </header>
 
       {/* Takes no height, so showing it never shifts the page. */}

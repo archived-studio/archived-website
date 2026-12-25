@@ -7,7 +7,7 @@ function DemoIndexPage() {
 
   return (
     <main className="demo-section demo-index">
-      <p className="demo-eyebrow">SERVICE DEMOS / 01</p>
+      <p className="demo-eyebrow">SERVICE DEMOS <span>/ 01</span></p>
       <h1>Click through it. <span>Before you build it.</span></h1>
       <p className="demo-lead">Sample products that show how each service works before your project starts.</p>
 

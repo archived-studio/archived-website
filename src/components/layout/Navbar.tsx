@@ -1,85 +1,122 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react'
 import { useTheme } from '../../lib/theme'
 import './Navbar.css'
 
 const navigation = [
-  { label: 'Home', path: '/' },
   { label: 'Services', path: '/services' },
+  { label: 'Demos', path: '/demo' },
   { label: 'Work', path: '/work' },
   { label: 'About', path: '/about' },
   { label: 'Contact', path: '/contact' },
 ]
 
+const demoLinks = [
+  { label: 'Web Development', path: '/demo/web' },
+  { label: 'E-commerce', path: '/demo/shop' },
+  { label: 'Web Applications', path: '/demo/app' },
+  { label: 'Automation', path: '/demo/automation' },
+]
+
 function Navbar() {
   const location = useLocation()
-  // The menu remembers the navigation it was opened on, so any navigation
-  // (including same-page #hash links) closes it without an extra effect.
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
+  const [demosOpenedAt, setDemosOpenedAt] = useState<string | null>(null)
   const menuOpen = menuOpenedAt === location.key
-  const setMenuOpen = (open: boolean) => setMenuOpenedAt(open ? location.key : null)
+  const demosOpen = demosOpenedAt === location.key
+  const demoMenuRef = useRef<HTMLDivElement>(null)
+  const demoToggleRef = useRef<HTMLButtonElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
   const [theme, toggleTheme] = useTheme()
+  const closeDemos = () => setDemosOpenedAt(null)
+  const closeMenu = () => { setMenuOpenedAt(null); closeDemos() }
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpenedAt(null)
+      if (event.key !== 'Escape') return
+      if (demosOpen) {
+        setDemosOpenedAt(null)
+        demoToggleRef.current?.focus()
+      } else if (menuOpen) {
+        setMenuOpenedAt(null)
+        headerRef.current?.querySelector<HTMLButtonElement>('.mobile-menu-button')?.focus()
+      }
+    }
+    const closeOutside = (event: PointerEvent) => {
+      if (!(event.target instanceof Node)) return
+      if (!demoMenuRef.current?.contains(event.target)) setDemosOpenedAt(null)
+      if (!headerRef.current?.contains(event.target)) setMenuOpenedAt(null)
     }
     window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [])
-
-  const closeMenu = () => setMenuOpen(false)
+    window.addEventListener('pointerdown', closeOutside)
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape)
+      window.removeEventListener('pointerdown', closeOutside)
+    }
+  }, [demosOpen, menuOpen])
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <nav className="navbar container" aria-label="Main navigation">
         <Link to="/" className="navbar-brand" onClick={closeMenu} aria-label="ARCHIVED home">
           <span>ARCHIVED<span className="brand-period">.</span></span>
         </Link>
-
         <div id="mobile-navigation" className={`navbar-links ${menuOpen ? 'is-open' : ''}`}>
-          {navigation.map((item) => (
-            <NavLink
+          {navigation.map((item) => item.path === '/demo' ? (
+            <div
               key={item.path}
-              to={item.path}
-              end={item.path === '/'}
-              onClick={closeMenu}
-              className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
+              ref={demoMenuRef}
+              className="navbar-demo-menu"
+              onPointerEnter={(event) => {
+                if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 821px) and (hover: hover)').matches) setDemosOpenedAt(location.key)
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 821px) and (hover: hover)').matches && !demoMenuRef.current?.contains(document.activeElement)) closeDemos()
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) closeDemos()
+              }}
             >
+              <div className="navbar-demo-trigger">
+                <NavLink to="/demo" onClick={closeMenu} className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}>Demos</NavLink>
+                <button
+                  ref={demoToggleRef}
+                  className="navbar-demo-toggle"
+                  type="button"
+                  aria-label="Toggle demo links"
+                  aria-expanded={demosOpen}
+                  aria-controls="navbar-demo-links"
+                  onClick={() => setDemosOpenedAt(demosOpen ? null : location.key)}
+                ><ChevronDown size={14} /></button>
+              </div>
+              <div id="navbar-demo-links" className="navbar-demo-dropdown" hidden={!demosOpen}>
+                <span className="navbar-demo-label">Interactive demos</span>
+                {demoLinks.map((demo) => (
+                  <NavLink key={demo.path} to={demo.path} onClick={closeMenu} className={({ isActive }) => `navbar-demo-item ${isActive ? 'active' : ''}`}>
+                    {demo.label}<ArrowUpRight size={14} />
+                  </NavLink>
+                ))}
+                <Link to="/demo" className="navbar-demo-all" onClick={closeMenu}>Explore all demos <span aria-hidden="true">→</span></Link>
+              </div>
+            </div>
+          ) : (
+            <NavLink key={item.path} to={item.path} onClick={closeMenu} className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}>
               {item.label}
             </NavLink>
           ))}
-
-          <Link to="/start-project" className="navbar-cta mobile-cta" onClick={closeMenu}>
-            Start a Project
-          </Link>
+          <Link to="/start-project" className="navbar-cta mobile-cta" onClick={closeMenu}>Start a Project</Link>
         </div>
-
         <div className="navbar-actions">
-          <button
-            className="theme-toggle"
-            type="button"
-            onClick={toggleTheme}
+          <button className="theme-toggle" type="button" onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-            aria-pressed={theme === 'dark'}
-            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-          >
+            aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
             {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
           </button>
-          <Link to="/start-project" className="navbar-cta desktop-cta">
-            Start a Project <ArrowUpRight size={15} />
-          </Link>
+          <Link to="/start-project" className="navbar-cta desktop-cta">Start a Project <ArrowUpRight size={15} /></Link>
         </div>
-
-        <button
-          className="mobile-menu-button"
-          type="button"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
+        <button className="mobile-menu-button" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => { closeDemos(); setMenuOpenedAt(menuOpen ? null : location.key) }}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
       </nav>

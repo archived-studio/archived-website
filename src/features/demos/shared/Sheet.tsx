@@ -74,7 +74,7 @@ function Sheet({ title, onClose, root, children }: SheetProps) {
         />
         <div className="demo-sheet-head">
           <p>{title}</p>
-          <button type="button" className="demo-bar-icon" onClick={onClose} aria-label="Close">
+          <button type="button" className="demo-icon-button" onClick={onClose} aria-label="Close">
             <X size={18} />
           </button>
         </div>
