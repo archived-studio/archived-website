@@ -74,7 +74,9 @@ function SelectedWork({ variant = 'home' }: SelectedWorkProps) {
           >
             <div className="project-image-wrapper">
               <img
-                src="/images/bd-collection-homepage.webp"
+                src="/images/bd-collection-homepage-1200w.webp"
+                srcSet="/images/bd-collection-homepage-640w.webp 640w, /images/bd-collection-homepage-1200w.webp 1200w"
+                sizes="(max-width: 800px) 100vw, 772px"
                 width={1900}
                 height={946}
                 alt="BD Collection fashion e-commerce storefront"

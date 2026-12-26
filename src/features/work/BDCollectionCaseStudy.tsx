@@ -125,7 +125,9 @@ function ScreenshotGrid({
             aria-label={`Open screenshot: ${image.title}`}
           >
             <img
-              src={image.src}
+              src={image.src.replace('.webp', '-1200w.webp')}
+              srcSet={`${image.src.replace('.webp', '-640w.webp')} 640w, ${image.src.replace('.webp', '-1200w.webp')} 1200w`}
+              sizes="(max-width: 800px) 100vw, 600px"
               width={1800}
               height={897}
               alt={image.title}
@@ -217,7 +219,9 @@ function BDCollectionCaseStudy() {
             }}
           >
             <img
-              src="/images/sharp/bd-collection-homepage.webp"
+              src="/images/sharp/bd-collection-homepage-1200w.webp"
+              srcSet="/images/sharp/bd-collection-homepage-640w.webp 640w, /images/sharp/bd-collection-homepage-1200w.webp 1200w"
+              sizes="(max-width: 800px) 100vw, 772px"
               width={1900}
               height={946}
               alt="BD Collection online fashion storefront"
