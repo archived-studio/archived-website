@@ -5,7 +5,7 @@
  */
 import { anyDemoReady, demoReady } from '../config/demoStatus.ts'
 
-export const SITE_URL = 'https://archived-website-seven.vercel.app'
+export const SITE_URL = 'https://archived-digital-solutions.vercel.app'
 export const SITE_NAME = 'ARCHIVED'
 export const DEFAULT_OG_IMAGE = '/og-image.jpg'
 
