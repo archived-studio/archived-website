@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import './Hero.css'
 
 // Loaded separately so the 3D library doesn't slow down the first page load.
@@ -49,7 +49,7 @@ function Hero() {
   return (
     <section className="hero-section">
       <div className="hero-container container">
-        <motion.div
+        <m.div
           className="hero-content"
           initial={shouldReduceMotion ? false : 'hidden'}
           animate="visible"
@@ -59,23 +59,23 @@ function Hero() {
             },
           }}
         >
-          <motion.div className="hero-eyebrow" variants={reveal}>
+          <m.div className="hero-eyebrow" variants={reveal}>
             <span className="hero-eyebrow-line" />
             <span>DIGITAL PRODUCT &amp; ENGINEERING STUDIO</span>
-          </motion.div>
+          </m.div>
 
-          <motion.h1 variants={reveal}>
+          <m.h1 variants={reveal}>
             Building digital
             <br />
             foundations<span>.</span>
-          </motion.h1>
+          </m.h1>
 
-          <motion.p className="hero-description" variants={reveal}>
+          <m.p className="hero-description" variants={reveal}>
             We design and engineer digital experiences, products, and
             systems that help businesses move forward.
-          </motion.p>
+          </m.p>
 
-          <motion.div className="hero-actions" variants={reveal}>
+          <m.div className="hero-actions" variants={reveal}>
             <Link to="/start-project" className="hero-button hero-button-primary">
               Start a Project
               <ArrowUpRight size={17} />
@@ -90,10 +90,10 @@ function Hero() {
               Explore Demos
               <ArrowUpRight size={17} />
             </Link>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="hero-visual"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -115,9 +115,9 @@ function Hero() {
               </Suspense>
             )}
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="hero-capabilities"
           initial={shouldReduceMotion ? false : 'hidden'}
           animate="visible"
@@ -133,7 +133,7 @@ function Hero() {
           {capabilities.map((capability) => (
             <span key={capability}>{capability}</span>
           ))}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

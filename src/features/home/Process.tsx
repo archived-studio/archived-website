@@ -1,7 +1,7 @@
 
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import './Process.css'
 
 const steps = [
@@ -65,7 +65,7 @@ function Process() {
     <section className="process-section">
       <div className="container">
 
-        <motion.div
+        <m.div
           className="process-heading"
           variants={headingVariants}
           initial="hidden"
@@ -86,9 +86,9 @@ function Process() {
             Every project follows a clear process, from
             understanding the problem to delivering the solution.
           </p>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="process-list"
           variants={listVariants}
           initial="hidden"
@@ -96,7 +96,7 @@ function Process() {
           viewport={{ once: true, amount: 0.15 }}
         >
           {steps.map((step) => (
-            <motion.article
+            <m.article
               className="process-step"
               key={step.number}
               variants={stepVariants}
@@ -114,11 +114,11 @@ function Process() {
               </div>
 
               <ArrowUpRight className="process-arrow" size={20} />
-            </motion.article>
+            </m.article>
           ))}
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="process-bottom"
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -130,7 +130,7 @@ function Process() {
           <Link to="/contact">
             Start a conversation <ArrowUpRight size={16} />
           </Link>
-        </motion.div>
+        </m.div>
 
       </div>
     </section>

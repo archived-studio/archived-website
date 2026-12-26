@@ -5,7 +5,7 @@ import {
   ExternalLink,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import './BDCollectionCaseStudy.css'
 
 const storefrontImages = [
@@ -103,7 +103,7 @@ function ScreenshotGrid({
   return (
     <div className="case-screenshot-grid">
       {images.map((image, index) => (
-        <motion.figure
+        <m.figure
           className="case-screenshot"
           key={image.src}
           initial={
@@ -141,7 +141,7 @@ function ScreenshotGrid({
             <h3>{image.title}</h3>
             <p>{image.description}</p>
           </figcaption>
-        </motion.figure>
+        </m.figure>
       ))}
     </div>
   )
@@ -162,7 +162,7 @@ function BDCollectionCaseStudy() {
             Back to selected work
           </Link>
 
-          <motion.div
+          <m.div
             className="case-hero-content"
             initial={
               shouldReduceMotion
@@ -201,9 +201,9 @@ function BDCollectionCaseStudy() {
                 FASHION E-COMMERCE
               </span>
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             className="case-hero-image"
             initial={
               shouldReduceMotion
@@ -222,7 +222,7 @@ function BDCollectionCaseStudy() {
               height={946}
               alt="BD Collection online fashion storefront"
             />
-          </motion.div>
+          </m.div>
 
           <div className="case-project-overview">
             <div>

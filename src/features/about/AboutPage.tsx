@@ -1,7 +1,7 @@
 
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import './AboutPage.css'
 
 const principles = [
@@ -44,7 +44,7 @@ function AboutPage() {
       <div className="container">
 
         {/* Hero */}
-        <motion.section
+        <m.section
           className="about-hero"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
@@ -88,7 +88,7 @@ function AboutPage() {
               FORM FOLLOWS FUNCTION — 001
             </span>
           </div>
-        </motion.section>
+        </m.section>
 
         {/* Philosophy */}
         <section className="about-philosophy" id="philosophy">
@@ -131,7 +131,7 @@ function AboutPage() {
 
           <div className="about-principles-list">
             {principles.map((principle, index) => (
-              <motion.article
+              <m.article
                 className="about-principle"
                 key={principle.number}
                 initial={{ opacity: 0, y: 20 }}
@@ -148,7 +148,7 @@ function AboutPage() {
                 <p>{principle.description}</p>
 
                 <ArrowUpRight size={19} />
-              </motion.article>
+              </m.article>
             ))}
           </div>
         </section>

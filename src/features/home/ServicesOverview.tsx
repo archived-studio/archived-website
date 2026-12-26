@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { services } from '../../config/services'
 import ServicePreview from './ServicePreview'
 import './ServicesOverview.css'
@@ -39,7 +39,7 @@ function ServicesOverview() {
     <section className="services-section">
       <div className="container">
 
-        <motion.div
+        <m.div
           className="services-heading"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -63,9 +63,9 @@ function ServicesOverview() {
             we engineer digital solutions with a clear
             purpose and measurable value.
           </p>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="services-grid"
           variants={shouldReduceMotion ? undefined : containerVariants}
           initial={shouldReduceMotion ? false : 'hidden'}
@@ -76,7 +76,7 @@ function ServicesOverview() {
             const Icon = service.icon
 
             return (
-              <motion.article
+              <m.article
                 className="service-card"
                 key={service.key}
                 variants={shouldReduceMotion ? undefined : cardVariants}
@@ -142,10 +142,10 @@ function ServicesOverview() {
                 </div>
 
                 <div className="service-card-accent" />
-              </motion.article>
+              </m.article>
             )
           })}
-        </motion.div>
+        </m.div>
 
         <div className="services-bottom">
           <span>FOUR CAPABILITIES. ONE CONNECTED APPROACH.</span>

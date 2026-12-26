@@ -212,7 +212,7 @@ function buildScene(canvasHost: HTMLDivElement, theme: Theme, reducedMotion: boo
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1
   renderer.shadowMap.enabled = true
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.localClippingEnabled = true
   renderer.setClearColor(0x000000, 0)
   canvasHost.appendChild(renderer.domElement)

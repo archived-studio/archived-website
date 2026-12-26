@@ -1,7 +1,7 @@
 
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import './SelectedWork.css'
 
 const technologies = [
@@ -33,7 +33,7 @@ function SelectedWork({ variant = 'home' }: SelectedWorkProps) {
     <section className={isPage ? 'work-section work-section-page' : 'work-section'} id="work">
       <div className="container">
 
-        <motion.div
+        <m.div
           className="work-heading"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -56,9 +56,9 @@ function SelectedWork({ variant = 'home' }: SelectedWorkProps) {
             Practical digital solutions shaped around real business
             requirements, thoughtful design and purposeful engineering.
           </p>
-        </motion.div>
+        </m.div>
 
-        <motion.article
+        <m.article
           className="project-card"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -149,7 +149,7 @@ function SelectedWork({ variant = 'home' }: SelectedWorkProps) {
               </Link>
             </div>
           </div>
-        </motion.article>
+        </m.article>
       </div>
     </section>
   )

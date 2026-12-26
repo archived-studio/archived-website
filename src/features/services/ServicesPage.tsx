@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { services } from '../../config/services'
 import { useHashScroll } from '../../hooks/useHashScroll'
 import './ServicesPage.css'
@@ -79,7 +79,7 @@ function ServicesPage() {
       <section className="services-page-hero">
         <div className="container">
           <div className="services-hero-layout">
-            <motion.div
+            <m.div
               className="services-hero-copy"
               initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -101,8 +101,8 @@ function ServicesPage() {
                   </Link>
                 ))}
               </nav>
-            </motion.div>
-            <motion.div
+            </m.div>
+            <m.div
               className="services-hero-visual"
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -116,7 +116,7 @@ function ServicesPage() {
               <span className="services-hero-cross cross-one">+</span>
               <span className="services-hero-cross cross-two">+</span>
               <span className="services-hero-cross cross-three">+</span>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -131,7 +131,7 @@ function ServicesPage() {
             <p>From a clear business website to connected software systems, our services cover the digital foundations businesses need to operate and grow.</p>
           </div>
           {services.map((service, index) => (
-            <motion.article
+            <m.article
               id={service.anchor}
               className={`services-feature ${index % 2 === 1 ? 'services-feature-reverse' : ''} ${targetedId === service.anchor ? 'is-targeted' : ''}`}
               key={service.key}
@@ -184,7 +184,7 @@ function ServicesPage() {
                   Choose this service <ArrowUpRight size={17} />
                 </Link>
               </div>
-            </motion.article>
+            </m.article>
           ))}
         </div>
       </section>

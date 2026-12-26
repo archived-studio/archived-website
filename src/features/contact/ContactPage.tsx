@@ -5,7 +5,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
 } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { supabase } from '../../lib/supabase'
 import { socialLinks } from '../../config/socialLinks'
 import './ContactPage.css'
@@ -210,7 +210,7 @@ function ContactPage() {
   return (
     <div className="contact-page">
       <div className="container">
-        <motion.div
+        <m.div
           className="contact-page-header"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -230,10 +230,10 @@ function ContactPage() {
             Tell us about your idea, your business, or the challenge
             you're trying to solve. Let's explore what we can build together.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="contact-page-layout">
-          <motion.div
+          <m.div
             className="contact-page-info"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -277,9 +277,9 @@ function ContactPage() {
                 </a>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             className="contact-form-card"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -579,7 +579,7 @@ function ContactPage() {
                 </form>
               </>
             )}
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </div>
