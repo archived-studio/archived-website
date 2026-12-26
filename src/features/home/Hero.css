@@ -279,3 +279,10 @@
     transition: none;
   }
 }
+
+/* Desktop: the top bar already has "Start a Project". */
+@media (min-width: 821px) {
+  .hero-actions .hero-button-primary { display: none; }
+  .hero-button-lead { background: var(--color-text-primary); border-color: var(--color-text-primary); color: var(--color-background); }
+  .hero-button-lead:hover { background: var(--color-surface-muted); border-color: var(--color-border-strong); color: var(--color-text-primary); }
+}

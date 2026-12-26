@@ -68,7 +68,7 @@ function Hero() {
               <ArrowUpRight size={17} />
             </Link>
 
-            <Link to="/work" className="hero-button hero-button-secondary">
+            <Link to="/work" className="hero-button hero-button-secondary hero-button-lead">
               Explore Our Work
               <ArrowUpRight size={17} />
             </Link>
