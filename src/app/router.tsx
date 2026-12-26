@@ -29,13 +29,13 @@ export const router = createBrowserRouter([
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/services', element: <ServicesPage /> },
-      { path: '/start-project', element: <ProjectConfigurator /> },
+      { path: '/start-project', element: <div className="page-enter"><ProjectConfigurator /></div> },
       { path: '/work', element: <WorkPage /> },
       { path: '/work/bd-collection', element: <BDCollectionCaseStudy /> },
       { path: '/about', element: <AboutPage /> },
       { path: '/contact', element: <ContactPage /> },
-      { path: '/privacy-policy', element: <PrivacyPolicyPage /> },
-      { path: '*', element: <NotFoundPage /> },
+      { path: '/privacy-policy', element: <div className="page-enter"><PrivacyPolicyPage /></div> },
+      { path: '*', element: <div className="page-enter"><NotFoundPage /></div> },
     ],
   },
   {

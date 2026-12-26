@@ -40,7 +40,7 @@ function DemoLayoutContent() {
           {serviceKey && <DemoRail key={key} serviceKey={serviceKey} />}
           <div className="demo-frame" style={{ width: frameWidth }}>
             <Suspense fallback={<div className="demo-loading" aria-busy="true" />}>
-              <Outlet />
+              <div className="page-enter" key={serviceKey ?? 'index'}><Outlet /></div>
             </Suspense>
           </div>
         </div>
