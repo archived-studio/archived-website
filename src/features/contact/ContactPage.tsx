@@ -5,7 +5,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
 } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { supabase } from '../../lib/supabase'
 import { socialLinks } from '../../config/socialLinks'
 import './ContactPage.css'
@@ -82,9 +82,9 @@ function ContactPage() {
 
   const initialBudget =
     showProjectConfig && projectConfig?.packagePrice === '৳30,000'
-      ? 'BDT 20,000–50,000'
+      ? 'BDT 30,000–65,000'
       : showProjectConfig && projectConfig?.packagePrice === '৳65,000'
-        ? 'BDT 50,000–100,000'
+        ? 'BDT 65,000–100,000'
         : showProjectConfig && projectConfig?.packagePrice === '৳100,000+'
           ? 'BDT 100,000–250,000'
           : ''
@@ -210,7 +210,7 @@ function ContactPage() {
   return (
     <div className="contact-page">
       <div className="container">
-        <motion.div
+        <m.div
           className="contact-page-header"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -230,10 +230,10 @@ function ContactPage() {
             Tell us about your idea, your business, or the challenge
             you're trying to solve. Let's explore what we can build together.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="contact-page-layout">
-          <motion.div
+          <m.div
             className="contact-page-info"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -277,9 +277,9 @@ function ContactPage() {
                 </a>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             className="contact-form-card"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -467,16 +467,16 @@ function ContactPage() {
                           Select a budget
                         </option>
 
-                        <option value="Under BDT 20,000">
-                          Under ৳20,000
+                        <option value="Under BDT 30,000">
+                          Under ৳30,000
                         </option>
 
-                        <option value="BDT 20,000–50,000">
-                          ৳20,000 – ৳50,000
+                        <option value="BDT 30,000–65,000">
+                          ৳30,000 – ৳65,000
                         </option>
 
-                        <option value="BDT 50,000–100,000">
-                          ৳50,000 – ৳100,000
+                        <option value="BDT 65,000–100,000">
+                          ৳65,000 – ৳100,000
                         </option>
 
                         <option value="BDT 100,000–250,000">
@@ -579,7 +579,7 @@ function ContactPage() {
                 </form>
               </>
             )}
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </div>

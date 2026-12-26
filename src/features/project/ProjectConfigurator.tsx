@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, CheckCircle2 } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import './ProjectConfigurator.css'
 
 type ServiceName =
@@ -119,7 +119,7 @@ function ProjectConfigurator() {
           <p>Choose a direction, select a starting package and tell us what else you need. We'll review the details before confirming a final quote.</p>
           <div className="configurator-progress" aria-label={`Step ${step + 1} of 3`}>
             {['Service', 'Package', 'Add-ons'].map((label, index) => (
-              <div className={`configurator-progress-step ${step >= index ? 'is-active' : ''}`} key={label}>
+              <div className={`configurator-progress-step ${step >= index ? 'is-active' : ''}`} key={label} aria-current={step === index ? 'step' : undefined}>
                 <span>{`0${index + 1}`}</span>{label}
               </div>
             ))}
@@ -127,7 +127,7 @@ function ProjectConfigurator() {
         </header>
 
         {step === 0 && (
-          <motion.section className="configurator-section" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+          <m.section className="configurator-section" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
             <div className="configurator-section-heading">
               <span className="section-eyebrow">STEP 01 / SERVICE</span>
               <h2>What do you want to build?</h2>
@@ -143,11 +143,11 @@ function ProjectConfigurator() {
                 </button>
               ))}
             </div>
-          </motion.section>
+          </m.section>
         )}
 
         {step === 1 && (
-          <motion.section className="configurator-section" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+          <m.section className="configurator-section" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
             <div className="configurator-section-heading">
               <span className="section-eyebrow">STEP 02 / PACKAGE</span>
               <h2>Choose your starting point.</h2>
@@ -169,11 +169,11 @@ function ProjectConfigurator() {
               <button className="configurator-back-button" type="button" onClick={() => setStep(0)}><ArrowLeft size={16} /> Change service</button>
               <button className="configurator-next-button" type="button" disabled={!packageId} onClick={() => setStep(2)}>Continue to add-ons <ArrowRight size={16} /></button>
             </div>
-          </motion.section>
+          </m.section>
         )}
 
         {step === 2 && selectedPackage && (
-          <motion.section className="configurator-section" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+          <m.section className="configurator-section" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
             <div className="configurator-section-heading">
               <span className="section-eyebrow">STEP 03 / CUSTOMIZE</span>
               <h2>Anything else to include?</h2>
@@ -208,7 +208,7 @@ function ProjectConfigurator() {
             <div className="configurator-actions configurator-actions-back">
               <button className="configurator-back-button" type="button" onClick={() => setStep(1)}><ArrowLeft size={16} /> Change package</button>
             </div>
-          </motion.section>
+          </m.section>
         )}
         <div className="configurator-footer-note">* Payment gateway integration is subject to provider eligibility, approval and third-party fees. Final scope and pricing are confirmed after discussion.</div>
       </div>

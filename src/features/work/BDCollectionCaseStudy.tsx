@@ -5,7 +5,7 @@ import {
   ExternalLink,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import './BDCollectionCaseStudy.css'
 
 const storefrontImages = [
@@ -103,7 +103,7 @@ function ScreenshotGrid({
   return (
     <div className="case-screenshot-grid">
       {images.map((image, index) => (
-        <motion.figure
+        <m.figure
           className="case-screenshot"
           key={image.src}
           initial={
@@ -125,7 +125,9 @@ function ScreenshotGrid({
             aria-label={`Open screenshot: ${image.title}`}
           >
             <img
-              src={image.src}
+              src={image.src.replace('.webp', '-1200w.webp')}
+              srcSet={`${image.src.replace('.webp', '-640w.webp')} 640w, ${image.src.replace('.webp', '-1200w.webp')} 1200w`}
+              sizes="(max-width: 800px) 100vw, 600px"
               width={1800}
               height={897}
               alt={image.title}
@@ -141,7 +143,7 @@ function ScreenshotGrid({
             <h3>{image.title}</h3>
             <p>{image.description}</p>
           </figcaption>
-        </motion.figure>
+        </m.figure>
       ))}
     </div>
   )
@@ -162,7 +164,7 @@ function BDCollectionCaseStudy() {
             Back to selected work
           </Link>
 
-          <motion.div
+          <m.div
             className="case-hero-content"
             initial={
               shouldReduceMotion
@@ -201,9 +203,9 @@ function BDCollectionCaseStudy() {
                 FASHION E-COMMERCE
               </span>
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             className="case-hero-image"
             initial={
               shouldReduceMotion
@@ -217,12 +219,14 @@ function BDCollectionCaseStudy() {
             }}
           >
             <img
-              src="/images/sharp/bd-collection-homepage.webp"
+              src="/images/sharp/bd-collection-homepage-1200w.webp"
+              srcSet="/images/sharp/bd-collection-homepage-640w.webp 640w, /images/sharp/bd-collection-homepage-1200w.webp 1200w"
+              sizes="(max-width: 800px) 100vw, 772px"
               width={1900}
               height={946}
               alt="BD Collection online fashion storefront"
             />
-          </motion.div>
+          </m.div>
 
           <div className="case-project-overview">
             <div>

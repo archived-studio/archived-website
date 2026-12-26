@@ -1,7 +1,7 @@
 
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import './StudioIntro.css'
 
 const containerVariants = {
@@ -30,36 +30,36 @@ function StudioIntro() {
     <section className="studio-intro-section">
       <div className="container">
 
-        <motion.div
+        <m.div
           className="studio-intro-top"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.4 }}
         >
-          <motion.span
+          <m.span
             className="section-eyebrow"
             variants={itemVariants}
           >
             ABOUT THE STUDIO / 04
-          </motion.span>
+          </m.span>
 
-          <motion.span
+          <m.span
             className="studio-intro-location"
             variants={itemVariants}
           >
             INDEPENDENT BY DESIGN
-          </motion.span>
-        </motion.div>
+          </m.span>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="studio-intro-content"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
         >
-          <motion.div
+          <m.div
             className="studio-intro-statement"
             variants={itemVariants}
           >
@@ -78,9 +78,9 @@ function StudioIntro() {
               <div className="intro-decoration-square" />
               <div className="intro-decoration-line intro-decoration-line-short" />
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             className="studio-intro-description"
             variants={itemVariants}
           >
@@ -100,28 +100,28 @@ function StudioIntro() {
               Discover our approach
               <ArrowUpRight size={17} />
             </Link>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="studio-intro-bottom"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.5 }}
         >
-          <motion.span variants={itemVariants}>
+          <m.span variants={itemVariants}>
             THOUGHTFUL DESIGN
-          </motion.span>
+          </m.span>
 
-          <motion.span variants={itemVariants}>
+          <m.span variants={itemVariants}>
             PURPOSEFUL ENGINEERING
-          </motion.span>
+          </m.span>
 
-          <motion.span variants={itemVariants}>
+          <m.span variants={itemVariants}>
             MEANINGFUL DIGITAL PRODUCTS
-          </motion.span>
-        </motion.div>
+          </m.span>
+        </m.div>
 
       </div>
     </section>

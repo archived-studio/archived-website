@@ -5,14 +5,6 @@
 .demo-web-nav { display: flex; gap: 24px; margin: 0 auto; }
 .demo-web-nav a { justify-content: center; min-width: 44px; }
 
-.demo-web-sticky { position: sticky; top: var(--demo-sticky-top); z-index: 40; height: 0; transition: top 200ms ease; }
-.demo-web-sticky > div {
-  height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 var(--demo-gutter);
-  background: var(--color-surface); border-bottom: 1px solid var(--color-border); visibility: hidden; opacity: 0;
-}
-.demo-web-sticky.is-visible > div { visibility: visible; opacity: 1; }
-/* Landscape phones: only the demo bar stays stuck. */
-@media (max-height: 500px) { .demo-web-sticky { display: none; } }
 
 .demo-web-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 40px; }
 .demo-web-art {
@@ -76,7 +68,6 @@
 
 @container demo (max-width: 650px) {
   .demo-web-book { margin-left: auto; padding: 0 12px; }
-  .demo-web-sticky > div { padding: 0 16px; }
   .demo-web-hero, .demo-web-contact { grid-template-columns: minmax(0, 1fr); }
   .demo-web-hero .demo-actions .demo-button, .demo-web-info .demo-button { width: 100%; }
   .demo-web .demo-web-trust { flex-direction: column; padding-inline: 20px; }

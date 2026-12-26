@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { createBrowserRouter } from 'react-router-dom'
+import { type RouteObject } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
 import {
   AboutPage,
@@ -23,19 +23,19 @@ import {
   WorkPage,
 } from './pages'
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     element: <MainLayout />,
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/services', element: <ServicesPage /> },
-      { path: '/start-project', element: <ProjectConfigurator /> },
+      { path: '/start-project', element: <div className="page-enter"><ProjectConfigurator /></div> },
       { path: '/work', element: <WorkPage /> },
       { path: '/work/bd-collection', element: <BDCollectionCaseStudy /> },
       { path: '/about', element: <AboutPage /> },
       { path: '/contact', element: <ContactPage /> },
-      { path: '/privacy-policy', element: <PrivacyPolicyPage /> },
-      { path: '*', element: <NotFoundPage /> },
+      { path: '/privacy-policy', element: <div className="page-enter"><PrivacyPolicyPage /></div> },
+      { path: '*', element: <div className="page-enter"><NotFoundPage /></div> },
     ],
   },
   {
@@ -63,4 +63,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-])
+]

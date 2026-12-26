@@ -1,28 +1,37 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 export type Theme = 'light' | 'dark'
 
-function getInitialTheme(): Theme {
-  try {
-    return localStorage.getItem('archived-theme') === 'dark' ? 'dark' : 'light'
-  } catch {
-    return 'light'
-  }
+const readTheme = (): Theme =>
+  document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  return () => observer.disconnect()
 }
 
-/** Used by Navbar and DemoBar. They never mount together, so reading on mount keeps them in sync. */
+/** Current site theme. Pre-rendered HTML is always light, then this updates. */
+export function useSiteTheme(): Theme {
+  return useSyncExternalStore(subscribe, readTheme, () => 'light')
+}
+
 export function useTheme(): [Theme, () => void] {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme)
+  const theme = useSiteTheme()
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
+  }, [theme])
+
+  const toggle = () => {
+    const next: Theme = readTheme() === 'light' ? 'dark' : 'light'
+    document.documentElement.dataset.theme = next
     try {
-      localStorage.setItem('archived-theme', theme)
+      localStorage.setItem('archived-theme', next)
     } catch {
       // Theme remains available for the current session.
     }
-  }, [theme])
+  }
 
-  return [theme, () => setTheme((current) => (current === 'light' ? 'dark' : 'light'))]
+  return [theme, toggle]
 }

@@ -1,10 +1,15 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { DemoDeviceContext, type Device, type FrameMode } from './device'
 
 function viewportDevice(): Device {
   if (window.matchMedia('(max-width: 650px)').matches) return 'phone'
   if (window.matchMedia('(max-width: 900px)').matches) return 'tablet'
   return 'desktop'
+}
+
+function subscribeToResize(onChange: () => void) {
+  window.addEventListener('resize', onChange)
+  return () => window.removeEventListener('resize', onChange)
 }
 
 function readFrameMode(): FrameMode {
@@ -17,15 +22,13 @@ function readFrameMode(): FrameMode {
 }
 
 function DemoDeviceProvider({ children }: { children: ReactNode }) {
-  const [viewport, setViewport] = useState<Device>(viewportDevice)
-  const [frameMode, setFrameModeState] = useState<FrameMode>(readFrameMode)
+  const viewport = useSyncExternalStore<Device>(subscribeToResize, viewportDevice, () => 'desktop')
+  const [frameMode, setFrameModeState] = useState<FrameMode>('auto')
   const [contentRoot, setContentRoot] = useState<HTMLElement | null>(null)
   const [guideRoot, setGuideRoot] = useState<HTMLElement | null>(null)
 
   useEffect(() => {
-    const update = () => setViewport(viewportDevice())
-    window.addEventListener('resize', update)
-    return () => window.removeEventListener('resize', update)
+    setFrameModeState(readFrameMode())
   }, [])
 
   useEffect(() => {

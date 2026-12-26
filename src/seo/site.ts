@@ -5,7 +5,7 @@
  */
 import { anyDemoReady, demoReady } from '../config/demoStatus.ts'
 
-export const SITE_URL = 'https://archived-website-seven.vercel.app'
+export const SITE_URL = 'https://archived-digital-solutions.vercel.app'
 export const SITE_NAME = 'ARCHIVED'
 export const DEFAULT_OG_IMAGE = '/og-image.jpg'
 
@@ -107,12 +107,12 @@ export const pages: PageMeta[] = [
   { path: '/demo/shop/admin', title: 'Store admin · E-commerce Demo — ARCHIVED', description: 'Manage a sample store.', index: false },
   { path: '/demo/shop/admin/products', title: 'Products · Store admin — ARCHIVED', description: 'Manage sample products.', index: false },
   { path: '/demo/shop/admin/orders', title: 'Orders · Store admin — ARCHIVED', description: 'Track sample orders.', index: false },
-  { path: '/demo/app', title: 'Web Application Demo — ARCHIVED', description: 'Explore a sample role-based workspace application.', index: demoReady.app ? undefined : false },
+  { path: '/demo/app', title: 'Web Application Demo — ARCHIVED', description: 'Sign in to a sample role-based workspace with dashboards, records and reports, the kind of tool ARCHIVED builds for teams.', index: demoReady.app ? undefined : false },
   { path: '/demo/app/dashboard', title: 'Dashboard · Web Application Demo — ARCHIVED', description: 'A sample workspace dashboard.', index: false },
   { path: '/demo/app/records', title: 'Records · Web Application Demo — ARCHIVED', description: 'Manage sample business records.', index: false },
   { path: '/demo/app/record', title: 'Record · Web Application Demo — ARCHIVED', description: 'Review a sample business record.', index: false },
   { path: '/demo/app/reports', title: 'Reports · Web Application Demo — ARCHIVED', description: 'Review sample workspace reports.', index: false },
-  { path: '/demo/automation', title: 'Automation Demo — ARCHIVED', description: 'Explore sample business workflows and integrations.', index: demoReady.automation ? undefined : false },
+  { path: '/demo/automation', title: 'Automation Demo — ARCHIVED', description: 'Watch sample workflows run: new inquiries, orders and daily summaries passed automatically between your tools.', index: demoReady.automation ? undefined : false },
   { path: '/demo/automation/run', title: 'Run · Automation Demo — ARCHIVED', description: 'Run a sample automated workflow.', index: false },
   { path: '/demo/automation/connections', title: 'Connections · Automation Demo — ARCHIVED', description: 'Explore sample workflow connections.', index: false },
   { path: '/demo/automation/activity', title: 'Activity · Automation Demo — ARCHIVED', description: 'Review sample automation activity.', index: false },

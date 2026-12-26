@@ -30,3 +30,4 @@ dist-ssr
 
 # Deployment and local tooling
 .vercel
+dist-ssr
