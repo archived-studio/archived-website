@@ -1,25 +1,12 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { m, useReducedMotion } from 'framer-motion'
+import { useSiteTheme } from '../../lib/theme'
 import './Hero.css'
 
 // Loaded separately so the 3D library doesn't slow down the first page load.
 const ConveyorScene = lazy(() => import('./ConveyorScene'))
-
-const readTheme = () =>
-  document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
-
-/** Tracks the site theme so only the matching still image is downloaded. */
-function useSiteTheme() {
-  const [theme, setTheme] = useState<'light' | 'dark'>(readTheme)
-  useEffect(() => {
-    const observer = new MutationObserver(() => setTheme(readTheme()))
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-    return () => observer.disconnect()
-  }, [])
-  return theme
-}
 
 const capabilities = [
   'Business Websites',

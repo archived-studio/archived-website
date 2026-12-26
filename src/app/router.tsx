@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { createBrowserRouter } from 'react-router-dom'
+import { type RouteObject } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
 import {
   AboutPage,
@@ -23,7 +23,7 @@ import {
   WorkPage,
 } from './pages'
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     element: <MainLayout />,
     children: [
@@ -63,4 +63,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-])
+]

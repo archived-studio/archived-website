@@ -32,6 +32,23 @@ function withMeta(html: string, meta: PageMeta): string {
   return html
 }
 
+// Business details for search engines (homepage only).
+const businessJsonLd = `    <script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Archived Digital Solutions',
+  alternateName: 'ARCHIVED',
+  url: SITE_URL,
+  email: 'archived.digital@gmail.com',
+  telephone: '+8801619375433',
+  sameAs: [
+    'https://www.facebook.com/profile.php?id=61597328348942',
+    'https://www.instagram.com/archived.digital.solutions/',
+    'https://x.com/archiveddigital',
+    'https://www.linkedin.com/company/144256644/',
+  ],
+})}</script>`
+
 /**
  * Writes one HTML file per page (services.html, work/bd-collection.html …) with its own
  * title, description and social tags, plus 404.html, sitemap.xml and robots.txt.
@@ -42,7 +59,7 @@ function staticPages(): Plugin {
   let outDir = 'dist'
   return {
     name: 'archived-static-pages',
-    apply: 'build',
+    apply: (_config, env) => env.command === 'build' && !env.isSsrBuild,
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir)
     },
@@ -55,7 +72,11 @@ function staticPages(): Plugin {
       }
 
       for (const page of pages) {
-        write(page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`, withMeta(template, page))
+        const html = withMeta(template, page)
+        write(
+          page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`,
+          page.path === '/' ? html.replace('</head>', () => `${businessJsonLd}\n  </head>`) : html,
+        )
       }
       write('404.html', withMeta(template, notFoundMeta))
 
@@ -72,4 +93,5 @@ function staticPages(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), staticPages()],
+  build: { manifest: true },
 })

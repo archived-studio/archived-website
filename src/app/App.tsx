@@ -1,10 +1,9 @@
 import { LazyMotion } from 'framer-motion'
-import { RouterProvider } from 'react-router-dom'
-import { router } from './router'
+import { RouterProvider, type createBrowserRouter } from 'react-router-dom'
 
 const loadMotion = () => import('./motionFeatures').then((mod) => mod.default)
 
-function App() {
+function App({ router }: { router: ReturnType<typeof createBrowserRouter> }) {
   return (
     <LazyMotion features={loadMotion} strict>
       <RouterProvider router={router} />
