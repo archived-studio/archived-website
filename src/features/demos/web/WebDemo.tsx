@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { Suspense, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import DemoMenuButton from '../shared/DemoMenuButton'
 import DemoEndCTA from '../shared/DemoEndCTA'
@@ -23,24 +23,11 @@ function Logo() {
 function WebDemo() {
   const location = useLocation()
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
-  const [pastHeader, setPastHeader] = useState(false)
-  const header = useRef<HTMLDivElement>(null)
   const menuOpen = menuOpenedAt === location.key
-
-  useEffect(() => {
-    const element = header.current
-    if (!element) return
-    const observer = new IntersectionObserver(
-      ([entry]) => setPastHeader(!entry.isIntersecting && entry.boundingClientRect.top < 0),
-      { rootMargin: '-48px 0px 0px 0px' },
-    )
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
 
   return (
     <div className="demo-web">
-      <div className="demo-web-header demo-site-header" ref={header}>
+      <div className="demo-web-header demo-site-header">
         <Logo />
         <nav id="demo-web-nav" className={`demo-web-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Sample site">
           {nav.map((item) => (
@@ -49,14 +36,6 @@ function WebDemo() {
         </nav>
         <Link to="/demo/web/contact" className="demo-button demo-web-book">Book a call</Link>
         <DemoMenuButton open={menuOpen} controls="demo-web-nav" onClick={() => setMenuOpenedAt(menuOpen ? null : location.key)} />
-      </div>
-
-      {/* Takes no height, so showing it never shifts the page. */}
-      <div className={`demo-web-sticky ${pastHeader ? 'is-visible' : ''}`}>
-        <div data-feature="sticky-cta">
-          <Logo />
-          <Link to="/demo/web/contact" className="demo-button">Book a call</Link>
-        </div>
       </div>
 
       <main>
