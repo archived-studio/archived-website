@@ -119,7 +119,7 @@ function ProjectConfigurator() {
           <p>Choose a direction, select a starting package and tell us what else you need. We'll review the details before confirming a final quote.</p>
           <div className="configurator-progress" aria-label={`Step ${step + 1} of 3`}>
             {['Service', 'Package', 'Add-ons'].map((label, index) => (
-              <div className={`configurator-progress-step ${step >= index ? 'is-active' : ''}`} key={label}>
+              <div className={`configurator-progress-step ${step >= index ? 'is-active' : ''}`} key={label} aria-current={step === index ? 'step' : undefined}>
                 <span>{`0${index + 1}`}</span>{label}
               </div>
             ))}

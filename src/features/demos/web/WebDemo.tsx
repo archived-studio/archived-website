@@ -24,7 +24,7 @@ function WebDemo() {
   const location = useLocation()
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
   const [pastHeader, setPastHeader] = useState(false)
-  const header = useRef<HTMLElement>(null)
+  const header = useRef<HTMLDivElement>(null)
   const menuOpen = menuOpenedAt === location.key
 
   useEffect(() => {
@@ -40,7 +40,7 @@ function WebDemo() {
 
   return (
     <div className="demo-web">
-      <header className="demo-web-header demo-site-header" ref={header}>
+      <div className="demo-web-header demo-site-header" ref={header}>
         <Logo />
         <nav id="demo-web-nav" className={`demo-web-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Sample site">
           {nav.map((item) => (
@@ -49,7 +49,7 @@ function WebDemo() {
         </nav>
         <Link to="/demo/web/contact" className="demo-button demo-web-book">Book a call</Link>
         <DemoMenuButton open={menuOpen} controls="demo-web-nav" onClick={() => setMenuOpenedAt(menuOpen ? null : location.key)} />
-      </header>
+      </div>
 
       {/* Takes no height, so showing it never shifts the page. */}
       <div className={`demo-web-sticky ${pastHeader ? 'is-visible' : ''}`}>
@@ -65,13 +65,13 @@ function WebDemo() {
         </Suspense>
       </main>
 
-      <footer className="demo-section demo-web-footer">
+      <div className="demo-section demo-web-footer">
         <DemoEndCTA service="web" />
         <div>
           <Logo />
           <p>{contact.address} · {contact.email}</p>
         </div>
-      </footer>
+      </div>
     </div>
   )
 }
