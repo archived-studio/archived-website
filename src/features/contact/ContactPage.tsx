@@ -82,9 +82,9 @@ function ContactPage() {
 
   const initialBudget =
     showProjectConfig && projectConfig?.packagePrice === '৳30,000'
-      ? 'BDT 20,000–50,000'
+      ? 'BDT 30,000–65,000'
       : showProjectConfig && projectConfig?.packagePrice === '৳65,000'
-        ? 'BDT 50,000–100,000'
+        ? 'BDT 65,000–100,000'
         : showProjectConfig && projectConfig?.packagePrice === '৳100,000+'
           ? 'BDT 100,000–250,000'
           : ''
@@ -467,16 +467,16 @@ function ContactPage() {
                           Select a budget
                         </option>
 
-                        <option value="Under BDT 20,000">
-                          Under ৳20,000
+                        <option value="Under BDT 30,000">
+                          Under ৳30,000
                         </option>
 
-                        <option value="BDT 20,000–50,000">
-                          ৳20,000 – ৳50,000
+                        <option value="BDT 30,000–65,000">
+                          ৳30,000 – ৳65,000
                         </option>
 
-                        <option value="BDT 50,000–100,000">
-                          ৳50,000 – ৳100,000
+                        <option value="BDT 65,000–100,000">
+                          ৳65,000 – ৳100,000
                         </option>
 
                         <option value="BDT 100,000–250,000">

@@ -38,7 +38,7 @@ const packages = [
     price: '৳100,000+',
     service: 'CUSTOM APPLICATIONS & SYSTEMS',
     description: 'Purpose-built applications and connected systems shaped around your requirements.',
-    highlights: ['Discovery-led scope', 'Custom workflows and dashboards', 'Integrations and automation', 'Timeline based on project scope'],
+    highlights: ['Discovery-led scope', 'Custom workflows and dashboards', 'Integrations and automation', '4–10+ weeks (based on scope)'],
   },
 ]
 
@@ -233,7 +233,7 @@ function ServicesPage() {
                   <tr><td>Shopping cart & checkout</td><td>—</td><td>Included</td><td>As scoped</td></tr>
                   <tr><td>Payment gateway</td><td>—</td><td>One integration*</td><td>As scoped</td></tr>
                   <tr><td>Admin management</td><td>Content basics</td><td>Products & orders</td><td>Custom tools</td></tr>
-                  <tr><td>Estimated delivery</td><td>1–2 weeks</td><td>3–5 weeks</td><td>4–10+ weeks</td></tr>
+                  <tr><td>Estimated delivery</td><td>1–2 weeks</td><td>3–5 weeks</td><td>4–10+ weeks (based on scope)</td></tr>
                   <tr><td>Bug support</td><td>14 days</td><td>30 days</td><td>30 days</td></tr>
                 </tbody>
               </table>

@@ -25,7 +25,7 @@ const capabilities = [
   'Business Websites',
   'E-commerce',
   'Custom Applications',
-  'SaaS & Digital Products',
+  'Digital Products',
 ]
 
 const reveal = {

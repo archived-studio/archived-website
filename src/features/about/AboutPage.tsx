@@ -68,7 +68,7 @@ function AboutPage() {
             </p>
 
             <a href="#philosophy" className="about-scroll-link">
-              EXPLORE OUR APPROACH
+              Explore our approach
               <ArrowDown size={15} />
             </a>
           </div>
