@@ -1,47 +1,149 @@
-# ARCHIVED — website
+<div align="center">
 
-Studio website for ARCHIVED, an independent digital product and engineering studio.
+# ARCHIVED — Studio Website
 
-Built with React 19, TypeScript, Vite, Tailwind CSS, Framer Motion and Three.js (3D hero). Contact inquiries are stored in Supabase.
+[![Live Site](https://img.shields.io/badge/Live_Site-archived--digital--solutions.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://archived-digital-solutions.vercel.app)
+[![React 19](https://img.shields.io/badge/React-19.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-7.3-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Three.js](https://img.shields.io/badge/Three.js-3D_Canvas-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org)
 
-## Run locally
+<br />
 
-```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
-npm run preview  # serve the production build
-```
+<p align="center">
+  <strong>Independent digital product & engineering studio building high-performance websites, e-commerce platforms, and custom digital systems for service businesses.</strong>
+</p>
 
-Create a `.env` file for the contact form:
+<p align="center">
+  <a href="https://archived-digital-solutions.vercel.app">Explore Live Site</a> •
+  <a href="#-interactive-live-demos">Live Demos</a> •
+  <a href="#-service-packages--pricing">Pricing & Packages</a> •
+  <a href="https://archived-digital-solutions.vercel.app/work/bd-collection">Case Study</a> •
+  <a href="https://archived-digital-solutions.vercel.app/start-project">Project Configurator</a>
+</p>
 
-```
-VITE_SUPABASE_URL=...
-VITE_SUPABASE_ANON_KEY=...
-```
+</div>
 
-If these are missing the site still works; only the contact form shows an "unavailable" message.
+---
 
-## Pages, titles and search
+## 🌟 Overview
 
-- Page titles, descriptions and the site address live in `src/seo/site.ts`.
-- At build time, `vite.config.ts` writes one HTML file per page (with its own title and social preview), plus `404.html`, `sitemap.xml` and `robots.txt`.
-- `vercel.json` uses `cleanUrls`, so `/services` serves `services.html` and unknown URLs return a real 404.
+<div align="center">
+  <img src="./public/og-image.jpg" alt="ARCHIVED Studio Preview" width="100%" style="border-radius: 8px;" />
+</div>
 
-**Adding a page:** add the route in `src/app/router.tsx` and an entry in `pages` in `src/seo/site.ts`.
+<br />
 
-**Moving to a custom domain:** change `SITE_URL` in `src/seo/site.ts`, then redeploy.
+**ARCHIVED** is the flagship web presence for our independent studio. Engineered for performance, clarity, and client conversion, the platform pairs an interactive 3D hero canvas with zero-latency pre-rendered static routing, interactive engineering sandboxes, and integrated inquiry workflows.
 
-## Structure
+---
 
-```
-src/
-  app/            router
-  components/     navbar, footer
-  features/       one folder per page (home, services, work, about, contact …)
-  seo/            page titles/descriptions + live title updates
-  lib/supabase.ts
-public/
-  images/         site images (WebP)
-  og-image.jpg    link preview image (1200×630)
-```
+## 🎮 Interactive Live Demos
+
+Visitors can test real working prototypes of our core service capabilities before committing to a project:
+
+| Demo | Capabilities Highlighted | Live Experience |
+| :--- | :--- | :---: |
+| **01. Web Development** | Responsive layout systems, typography hierarchy, performance optimization, SEO structure | [**Launch Web Demo →**](https://archived-digital-solutions.vercel.app/demo/web) |
+| **02. E-Commerce Storefront** | Product catalog filtering, cart state management, checkout pipeline, order handling | [**Launch Shop Demo →**](https://archived-digital-solutions.vercel.app/demo/shop) |
+| **03. Custom Web Application** | Interactive business dashboard, operational workflows, authenticated client portal views | [**Launch App Demo →**](https://archived-digital-solutions.vercel.app/demo/app) |
+| **04. Workflow & Automation** | Multi-step webhook pipelines, automated notifications, status synchronization | [**Launch Flow Demo →**](https://archived-digital-solutions.vercel.app/demo/automation) |
+
+<br />
+
+### Service Visuals
+
+| Web Development | E-Commerce Solutions | Custom Web Apps | Integrations & Automation |
+| :---: | :---: | :---: | :---: |
+| <img src="./public/images/services/service-web.webp" alt="Web Development" width="100%" /> | <img src="./public/images/services/service-commerce.webp" alt="E-commerce" width="100%" /> | <img src="./public/images/services/service-app.webp" alt="Web Applications" width="100%" /> | <img src="./public/images/services/service-integration.webp" alt="Automation" width="100%" /> |
+
+---
+
+## 💰 Service Packages & Pricing
+
+We maintain transparent, fixed-scope investment tiers tailored for Bangladesh service companies and growing businesses:
+
+### Core Project Packages
+
+| Tier | Investment | Typical Timeline | Scope & Deliverables |
+| :--- | :---: | :---: | :--- |
+| **Essential Website** | **৳30,000** | 1–2 Weeks | • Up to 5 custom pages<br>• Fully responsive mobile & desktop design<br>• Technical SEO & OpenGraph foundations<br>• Direct inquiry / contact form pipeline |
+| **Commerce Website** | **৳65,000** | 3–5 Weeks | • Up to 8 pages & 30 catalog products<br>• Shopping cart & streamlined checkout flow<br>• Payment gateway integration (e.g., bKash / SSLCOMMERZ)<br>• Product, category, and order administration |
+| **Custom Solutions** | **৳100,000+** | 4–10+ Weeks | • Discovery-led architecture & UX design<br>• Purpose-built dashboards and internal portals<br>• Third-party API integrations & automated notifications<br>• Tailored database schema and administrative controls |
+
+> **Interactive Budget Calculator:** Prospects can customize features and estimate project scopes live via the [Project Configurator](https://archived-digital-solutions.vercel.app/start-project).
+
+<br />
+
+### Monthly Website Care & Maintenance
+
+Ongoing care plans keeping business platforms secure, updated, and fast:
+
+| Plan | Monthly Rate | Inclusions |
+| :--- | :---: | :--- |
+| **Basic Care** | **৳2,000 / mo** | Automated uptime monitoring, off-site backups, framework updates, security checks, and minor bug fixes. |
+| **Growth Care** | **৳4,000 / mo** | Everything in Basic Care, plus up to **2 hours** of minor content additions, page adjustments, or asset updates each month. |
+| **Priority Care** | **৳8,000 / mo** | Everything in Growth Care, plus up to **5 hours** of dedicated technical updates, rapid turnaround, and priority support. |
+
+---
+
+## 📸 Featured Case Study: BD Collection
+
+> Bilingual fashion e-commerce storefront and administrative retail dashboard built for a premier Bangladesh brand.
+
+| Storefront Homepage | Admin Operations Dashboard |
+| :---: | :---: |
+| <img src="./public/images/sharp/bd-collection-homepage.webp" alt="BD Collection Storefront" width="100%" /> | <img src="./public/images/sharp/bd-collection-admin-dashboard.webp" alt="Admin Dashboard" width="100%" /> |
+
+| Category Hierarchy & Catalog | Inquiry & Order Management |
+| :---: | :---: |
+| <img src="./public/images/sharp/bd-collection-storefront-categories.webp" alt="Storefront Categories" width="100%" /> | <img src="./public/images/sharp/bd-collection-inquiry-management.webp" alt="Inquiry Management" width="100%" /> |
+
+---
+
+## 🛠️ Core Capabilities & Architecture
+
+- **Interactive 3D Hero Canvas:** Built with Three.js for fluid visual identity with automatic performance throttling on low-power devices.
+- **Hybrid SSR Pre-rendering:** Vite-powered SSR build step (`scripts/prerender.mjs`) generating static HTML for every route for zero-JS first paint and search indexing.
+- **Client Inquiry Pipeline:** Real-time inquiry handling backed by Supabase with automated client-side validation and graceful fallback states.
+- **Self-Guided Project Configurator:** Interactive multi-step project scope and budget calculator at `/start-project`.
+- **Live Tech Demos:** Standalone, interactive engineering sandboxes at `/demo` (E-Commerce, Web Apps, Workflow Automation).
+- **Strict Security Headers:** Fully configured Content Security Policy (CSP), anti-clickjacking frame restrictions, and strict referrer policy in `vercel.json`.
+
+---
+
+## 📊 Lighthouse Performance Metrics
+
+Audit results under simulated mobile network conditions:
+
+| Metric | Score | Status |
+| :--- | :---: | :--- |
+| **Accessibility (A11y)** | **100 / 100** | Full ARIA landmark compliance, keyboard navigability |
+| **Best Practices** | **100 / 100** | Strict CSP, clean console, secure asset delivery |
+| **Search Engine Optimization (SEO)** | **100 / 100** | Canonical tags, structured meta, prerendered text |
+| **Cumulative Layout Shift (CLS)** | **0.00** | Stable visual loading |
+
+---
+
+## 📂 Project Directory Structure
+
+```text
+archived-website/
+├── public/
+│   ├── images/
+│   │   ├── services/          # Service area icons & illustrations
+│   │   └── sharp/             # High-resolution case study screenshots
+│   ├── favicon.svg            # Vector studio mark
+│   └── og-image.jpg           # OpenGraph social preview (1200×630)
+├── scripts/
+│   └── prerender.mjs          # Static site generator for pre-rendered pages
+├── src/
+│   ├── app/                   # Root router and layout shell
+│   ├── components/            # Global UI primitives (Navbar, Footer, Modals)
+│   ├── config/                # Service catalog, pricing, & demo flag states
+│   ├── features/              # Feature modules (home, work, services, demos)
+│   ├── lib/                   # Supabase client and utility helpers
+│   └── seo/                   # Route metadata registry & OpenGraph sync
+├── vercel.json                # Security headers and clean URL routing
+└── vite.config.ts             # Vite build pipeline with Tailwind v4
