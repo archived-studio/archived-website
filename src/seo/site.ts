@@ -18,6 +18,7 @@ export type PageMeta = {
 }
 
 export const pages: PageMeta[] = [
+  ...['', '/login', '/forgot-password', '/reset-password', '/inquiries', '/clients', '/projects', '/settings'].map((p) => ({ path: '/admin' + p, title: 'ARCHIVED admin', description: 'Private administration area.', index: false })),
   {
     path: '/',
     title: 'ARCHIVED — Building Digital Foundations',
