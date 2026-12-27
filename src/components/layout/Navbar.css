@@ -233,3 +233,10 @@
 @media (prefers-reduced-motion: reduce) {
   .navbar-demo-toggle svg { transition: none; }
 }
+
+.admin-link { color: inherit; }
+@media (max-width: 820px) {
+  .navbar { grid-template-columns: 1fr auto auto auto; }
+  .theme-toggle.admin-link { grid-column: 3; }
+  .mobile-menu-button { grid-column: 4; }
+}

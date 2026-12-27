@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import { type RouteObject } from 'react-router-dom'
+import { adminRoutes } from '../features/admin/routes'
 import MainLayout from '../layouts/MainLayout'
 import {
   AboutPage,
@@ -24,6 +25,7 @@ import {
 } from './pages'
 
 export const routes: RouteObject[] = [
+  ...adminRoutes,
   {
     element: <MainLayout />,
     children: [

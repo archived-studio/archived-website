@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, UserRound, X } from 'lucide-react'
 import { useTheme } from '../../lib/theme'
 import './Navbar.css'
+
+const LoginDialog = lazy(() => import('../../features/admin/components/LoginDialog'))
 
 const navigation = [
   { label: 'Services', path: '/services' },
@@ -29,6 +31,10 @@ function Navbar() {
   const demoToggleRef = useRef<HTMLButtonElement>(null)
   const headerRef = useRef<HTMLElement>(null)
   const [theme, toggleTheme] = useTheme()
+  const [loginAt, setLoginAt] = useState<string | null>(null)
+  const [dismissedAt, setDismissedAt] = useState<string | null>(null)
+  const requested = (location.state as { login?: string } | null)?.login
+  const loginOpen = loginAt === location.key || (!!requested && dismissedAt !== location.key)
   const closeDemos = () => setDemosOpenedAt(null)
   const closeMenu = () => { setMenuOpenedAt(null); closeDemos() }
 
@@ -57,6 +63,7 @@ function Navbar() {
   }, [demosOpen, menuOpen])
 
   return (
+    <>
     <header className="site-header" ref={headerRef}>
       <nav className="navbar container" aria-label="Main navigation">
         <Link to="/" className="navbar-brand" onClick={closeMenu} aria-label="ARCHIVED home">
@@ -113,6 +120,7 @@ function Navbar() {
             aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
             {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
           </button>
+          <button type="button" className="theme-toggle admin-link" onClick={() => { closeMenu(); setLoginAt(location.key) }} aria-label="Admin login" title="Admin login" aria-haspopup="dialog"><UserRound size={17} /></button>
           <Link to="/start-project" className="navbar-cta desktop-cta">Start a Project <ArrowUpRight size={15} /></Link>
         </div>
         <button className="mobile-menu-button" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -121,6 +129,8 @@ function Navbar() {
         </button>
       </nav>
     </header>
+    {loginOpen && <Suspense fallback={null}><LoginDialog forgot={requested === 'forgot'} onClose={() => { setLoginAt(null); setDismissedAt(location.key) }} /></Suspense>}
+    </>
   )
 }
 

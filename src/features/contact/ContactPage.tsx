@@ -173,19 +173,6 @@ function ContactPage() {
         throw error
       }
 
-      // 2. Send the email notification separately.
-      const { error: notificationError } =
-        await supabase.functions.invoke('notify-inquiry', {
-          body: inquiry,
-        })
-
-      if (notificationError) {
-        console.error(
-          'Inquiry saved, but email notification failed:',
-          notificationError,
-        )
-      }
-
       // 3. The inquiry is saved successfully.
       setSubmitted(true)
     } catch (error) {
