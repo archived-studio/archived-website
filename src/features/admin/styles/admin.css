@@ -55,7 +55,9 @@
 .adm-table tbody tr:hover { background: var(--color-surface-muted); }
 .adm-details { display: grid; margin: 0; overflow-wrap: anywhere; }
 .adm-details div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--color-border); } .adm-details dd { margin: 0; }
-dialog.adm-panel { color: var(--color-text-primary); max-width: min(92vw, 400px); }
+dialog.adm-panel { margin: auto; width: min(92vw, 400px); padding: 24px; border-radius: 12px; color: var(--color-text-primary); }
+dialog.adm-panel p { margin: 0 0 20px; }
+dialog.adm-panel .adm-tools { justify-content: flex-end; }
 dialog.adm-panel::backdrop { background: rgb(0 0 0 / 45%); }
 .adm-toast { position: fixed; right: 16px; bottom: 16px; z-index: 40; } .adm-toast .adm-button { border-color: var(--color-inverse-surface); }
 .adm-auth { display: grid; place-items: center; padding: 20px; }

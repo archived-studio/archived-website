@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Button, EmptyState, PageHeader, Panel } from '../components/ui'
 import { modules } from '../data/modules'
 import { today, useAdminData, type Kind, type Row } from '../services/store'
-import { deleteInquiry, persist } from '../services/db'
+import { deleteClient, deleteRecord, persist } from '../services/db'
 import { display } from './display'
 
 export default function Record({ kind }: { kind: Kind }) {
@@ -62,9 +62,12 @@ export default function Record({ kind }: { kind: Kind }) {
     if (!error && thenProject) navigate(`/admin/projects/new?inquiry=${record.id}`)
   }
   const remove = async () => {
-    const error = await deleteInquiry(record.id)
+    if (busy) return
+    setBusy(true)
+    const error = await (kind === 'clients' ? deleteClient(record.id) : deleteRecord(kind, record.id))
+    setBusy(false)
     if (error) return setToast(error)
-    navigate('/admin/inquiries', { replace: true })
+    navigate(`/admin/${kind}`, { replace: true })
   }
   const ask = (what: 'archive' | 'delete') => { setAsking(what); dialog.current?.showModal() }
   const editable = (key: string) => creating ? !['created_at', 'starred', 'budget', 'timeline'].includes(key) : ['notes', 'status', 'phone', 'source', 'follow_up_on'].includes(key)
@@ -128,6 +131,7 @@ export default function Record({ kind }: { kind: Kind }) {
           <Button onClick={() => ask('delete')}>Delete</Button>
         </>}
         {inquiry && record.status === 'archived' && <Button onClick={() => save({ status: 'new' }, 'Restored inquiry')}>Restore</Button>}
+        {!inquiry && <Button disabled={busy} onClick={() => ask('delete')}>Delete {module.one}</Button>}
       </div>}
       {kind === 'clients' && !creating && <Panel title="Related projects"><Link className="adm-button" to={`/admin/projects/new?client=${id}`}>Add project</Link>{!data.projects.some((p) => p.clientId === id) && <p>No projects yet.</p>}{data.projects.filter((p) => p.clientId === id).map((p) => <Link key={p.id} className="adm-row" to={`/admin/projects/${p.id}`}>{p.name}</Link>)}<p className="adm-muted">Added {display('created_at', record.created_at, data)}</p></Panel>}
       {kind === 'clients' && !creating && data.inquiries.filter((i) => i.clientId === id).map((i) => <Panel key={i.id} title={`Inquiry from ${i.created_at.slice(0, 10)}`}>
@@ -137,8 +141,8 @@ export default function Record({ kind }: { kind: Kind }) {
       </Panel>)}
       {!creating && <Panel title="Activity">{data.activity.filter((a) => a.ref === id).map((a) => <p key={a.id} className="adm-row">{a.text}<small>{a.date}</small></p>)}</Panel>}
       <dialog ref={dialog} className="adm-panel" aria-labelledby="adm-confirm">
-        <h2 id="adm-confirm">{asking === 'delete' ? 'Delete this inquiry?' : 'Archive this inquiry?'}</h2>
-        <p>{asking === 'delete' ? 'This is permanent.' : 'You can undo this later.'}</p>
+        <h2 id="adm-confirm">{asking === 'delete' ? `Delete this ${module.one}?` : 'Archive this inquiry?'}</h2>
+        <p>{asking === 'delete' ? kind === 'clients' ? 'This is permanent. Their inquiries and leads are kept.' : 'This is permanent.' : 'You can undo this later.'}</p>
         <form method="dialog" className="adm-tools">
           <Button type="submit">Cancel</Button>
           <Button type="submit" onClick={() => void (asking === 'delete' ? remove() : save({ status: 'archived' }, 'Archived inquiry'))}>Confirm</Button>

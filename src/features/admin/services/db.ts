@@ -52,9 +52,29 @@ export async function persist(kind: Kind, row: Row, changes: Partial<Row>, note:
   return ''
 }
 
-export async function deleteInquiry(id: string) {
-  const result = await getClient()?.from('inquiries').delete().eq('id', id).select('id').single()
+/** Each returns an error message, or an empty string on success. */
+export async function deleteRecord(kind: Kind, id: string) {
+  const result = await getClient()?.from(kind).delete().eq('id', id).select('id').single()
   if (!result || result.error) return 'Not deleted. Try again.'
-  updateAdminData((d) => ({ ...d, inquiries: d.inquiries.filter((i) => i.id !== id) }))
+  updateAdminData((d) => ({ ...d, [kind]: (d[kind] as { id: string }[]).filter((r) => r.id !== id) }))
   return ''
+}
+
+export const deleteInquiry = (id: string) => deleteRecord('inquiries', id)
+
+/** Refuses while the client has projects, so sales and cost records are not lost. */
+export async function deleteClient(id: string) {
+  const db = getClient()
+  if (!db) return 'Not deleted. Try again.'
+  const projects = await db.from('projects').select('id').eq('clientId', id)
+  if (projects.error) return 'Not deleted. Try again.'
+  if (projects.data.length) return "Delete this client's projects first."
+  // Keep their inquiries and leads, and allow converting them again.
+  for (const [isLead, status] of [[false, 'contacted'], [true, 'interested']] as const) {
+    const query = db.from('inquiries').update({ clientId: null, status }).eq('clientId', id)
+    const result = await (isLead ? query.neq('source', 'website') : query.eq('source', 'website'))
+    if (result.error) return 'Not deleted. Try again.'
+  }
+  updateAdminData((d) => ({ ...d, inquiries: d.inquiries.map((i) => (i.clientId === id ? { ...i, clientId: null, status: i.source === 'website' ? 'contacted' : 'interested' } : i)) }))
+  return deleteRecord('clients', id)
 }
