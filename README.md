@@ -107,9 +107,52 @@ Ongoing care plans keeping business platforms secure, updated, and fast:
 - **Interactive 3D Hero Canvas:** Built with Three.js for fluid visual identity with automatic performance throttling on low-power devices.
 - **Hybrid SSR Pre-rendering:** Vite-powered SSR build step (`scripts/prerender.mjs`) generating static HTML for every route for zero-JS first paint and search indexing.
 - **Client Inquiry Pipeline:** Real-time inquiry handling backed by Supabase with automated client-side validation and graceful fallback states.
+- **Admin Panel:** Inquiry, client and project management with Supabase Auth.
 - **Self-Guided Project Configurator:** Interactive multi-step project scope and budget calculator at `/start-project`.
 - **Live Tech Demos:** Standalone, interactive engineering sandboxes at `/demo` (E-Commerce, Web Apps, Workflow Automation).
 - **Strict Security Headers:** Fully configured Content Security Policy (CSP), anti-clickjacking frame restrictions, and strict referrer policy in `vercel.json`.
+
+---
+
+## 🔐 Admin Panel
+
+A private, single-administrator workspace for running the studio, built into the same app and backed by Supabase.
+
+| Area | What it does |
+| :--- | :--- |
+| **Dashboard** | Inquiry, client and project counts, project values in BDT, status charts and recent activity |
+| **Inquiries** | Search and filter, statuses, internal notes, save, archive, delete, reply by email, convert to client |
+| **Clients** | Contact details, notes, linked inquiries and projects |
+| **Projects** | Value, status, progress and delivery dates; can be created from an inquiry |
+| **Settings** | Display name, theme, password change and email recovery |
+
+**How the work flows:** `Contact form → Inquiry → Client → Project`
+
+**Notifications:** each new inquiry is emailed to the studio through Resend by a database trigger. The database also rate-limits submissions.
+
+**Access:** open the person icon in the site header. Row-level security restricts admin data to one designated account.
+
+### Environment Variables
+
+Create `.env.local` (never commit it):
+
+```bash
+VITE_SUPABASE_URL=https://YOUR-REF.supabase.co
+VITE_SUPABASE_ANON_KEY=sb_publishable_...
+VITE_ADMIN_SUPABASE_URL=https://YOUR-REF.supabase.co
+VITE_ADMIN_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+VITE_ADMIN_USER_ID=your-admin-user-id
+```
+
+Use publishable keys only. Secret keys, `service_role` keys and the Resend key never belong in frontend variables.
+
+### Local Development
+
+```bash
+npm install
+npm run dev      # development server
+npm run build    # type check, build and pre-render
+```
 
 ---
 
@@ -143,6 +186,7 @@ archived-website/
 │   ├── components/            # Global UI primitives (Navbar, Footer, Modals)
 │   ├── config/                # Service catalog, pricing, & demo flag states
 │   ├── features/              # Feature modules (home, work, services, demos)
+│   │   └── admin/             # Admin panel: pages, layout, auth and data services
 │   ├── lib/                   # Supabase client and utility helpers
 │   └── seo/                   # Route metadata registry & OpenGraph sync
 ├── vercel.json                # Security headers and clean URL routing
