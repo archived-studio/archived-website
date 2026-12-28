@@ -37,8 +37,12 @@ export async function persist(kind: Kind, row: Row, changes: Partial<Row>, note:
   const db = getClient()
   if (!db) return failed
   const columns = ['id', 'created_at', ...modules[kind].fields.map((f) => f.key)]
-  const result = kind === 'inquiries'
-    ? await db.from(kind).update(changes).eq('id', row.id).select('id').single()
+  const values = Object.fromEntries(Object.entries(changes).map(([k, v]) => [k, k === 'follow_up_on' && !v ? null : v]))
+  const added = kind === 'inquiries' && note.startsWith('Created')
+  const result = added
+    ? await db.from(kind).insert({ ...values, id: row.id } as never).select('id').single()
+    : kind === 'inquiries'
+    ? await db.from(kind).update(values).eq('id', row.id).select('id').single()
     : await db.from(kind).upsert(Object.fromEntries(columns.map((c) => [c, row[c]])) as never).select('id').single()
   if (result.error) return failed
   const item = saveRecord(kind, row, note)
