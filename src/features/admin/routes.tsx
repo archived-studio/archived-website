@@ -6,6 +6,7 @@ const AdminLayout = lazy(() => import('./layouts/AdminLayout'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const List = lazy(() => import('./pages/List'))
 const Record = lazy(() => import('./pages/Record'))
+const Leads = lazy(() => import('./pages/Leads'))
 const Settings = lazy(() => import('./pages/Settings'))
 const wait = (node: ReactNode) => <Suspense fallback={<p aria-busy="true">Loading…</p>}>{node}</Suspense>
 
@@ -20,6 +21,8 @@ export const adminRoutes: RouteObject[] = [
         { path: kind, element: wait(<List key={kind} kind={kind} />) },
         { path: `${kind}/:id`, element: wait(<Record key={kind} kind={kind} />) },
       ]),
+      { path: 'leads', element: wait(<Leads key="list" />) },
+      { path: 'leads/:id', element: wait(<Leads key="record" />) },
       { path: 'settings', element: wait(<Settings />) },
     ],
   },

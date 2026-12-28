@@ -14,7 +14,7 @@ export default function List({ kind }: { kind: Kind }) {
   const [picked, setPicked] = useState<Record<string, string>>({})
   const [oldest, setOldest] = useState(false)
   const [page, setPage] = useState(0)
-  const all = data[kind] as unknown as Row[]
+  const all = (kind === 'inquiries' ? data.inquiries.filter((i) => !i.source || i.source === 'website') : data[kind]) as unknown as Row[]
   const label = (key: string) => module.fields.find((f) => f.key === key)?.label ?? key
   const rows = all
     .filter((r) => module.search.some((k) => String(r[k] ?? '').toLowerCase().includes(query.trim().toLowerCase())))

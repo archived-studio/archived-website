@@ -8,7 +8,8 @@ export function display(key: string, value: unknown, data: AdminData) {
   if (key === 'starred') return String(value) === 'true' ? 'Saved' : 'Not saved'
   if (key === 'clientId') return data.clients.find((c) => c.id === value)?.name ?? 'Unknown client'
   if (key === 'active') return String(value) === 'true' ? 'Active' : 'Inactive'
-  if (key === 'value') return bdt(value)
+  if (key === 'follow_up_on') return value ? String(value) : '—'
+  if (key === 'value' || key.startsWith('cost_')) return bdt(value)
   if (key === 'progress') return `${value}%`
   return String(value ?? '') || 'None'
 }
