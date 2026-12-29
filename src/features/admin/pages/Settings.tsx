@@ -30,6 +30,7 @@ export default function Settings() {
   }
   return (
     <>
+      <div className="adm-page">
       <PageHeader title="Settings" note="Your profile, appearance and account access." />
       <p role="status">{message}</p>
       <Panel title="Profile"><form className="adm-form" onSubmit={profile}>
@@ -37,14 +38,17 @@ export default function Settings() {
         <Field label="Email" value={email} readOnly />
         <Button type="submit" disabled={busy}>Save profile</Button>
       </form></Panel>
-      <Panel title="Theme"><Button onClick={toggle}>Use {theme === 'light' ? 'dark' : 'light'} theme</Button></Panel>
-      <Panel title="Change password"><form className="adm-form" onSubmit={password}>
+      <Panel title="Appearance"><Button onClick={toggle}>Use {theme === 'light' ? 'dark' : 'light'} theme</Button></Panel>
+      <Panel title="Security"><form className="adm-form" onSubmit={password}>
         <Field label="Current password" name="current" type="password" required autoComplete="current-password" />
         <Field label="New password" name="password" type="password" required autoComplete="new-password" />
         <Field label="Repeat new password" name="repeat" type="password" required autoComplete="new-password" />
         <Button type="submit" disabled={busy}>Change password</Button>
-      </form></Panel>
-      <Panel title="Recovery"><Button disabled={busy} onClick={() => void run(() => sendReset(email), 'Recovery email sent.')}>Send recovery email</Button></Panel>
-    </>
+      </form>
+      <div className="adm-recovery">
+        <p className="adm-muted">Forgot your current password?</p>
+        <Button className="adm-light" disabled={busy} onClick={() => void run(() => sendReset(email), 'Recovery email sent.')}>Send recovery email</Button>
+      </div></Panel>
+    </div></>
   )
 }
