@@ -14,12 +14,12 @@ export function ContactLinks({ phone, email }: { phone?: string; email?: string 
 
 export const Details = ({ items }: { items: [string, unknown][] }) => <dl className="adm-details">{items.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{String(value || '—')}</dd></div>)}</dl>
 
-export function DeleteButton({ what, note, busy, onConfirm }: { what: string; note?: string; busy: boolean; onConfirm: () => void }) {
+export function DeleteButton({ what, note, busy, onConfirm, title, label = 'Delete' }: { what: string; note?: string; busy: boolean; onConfirm: () => void; title?: string; label?: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
   return <>
-    <Button className="adm-danger" disabled={busy} onClick={() => dialog.current?.showModal()}>Delete {what}</Button>
+    <Button className="adm-danger" disabled={busy} onClick={() => dialog.current?.showModal()}>{label}</Button>
     <dialog ref={dialog} className="adm-panel" aria-label={`Delete ${what}`}>
-      <h2>Delete this {what}?</h2>
+      <h2>{title ?? `Delete this ${what}?`}</h2>
       <p>This is permanent. {note}</p>
       <form method="dialog" className="adm-tools">
         <Button type="submit">Cancel</Button>
