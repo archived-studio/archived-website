@@ -5,7 +5,8 @@
 .adm-shell aside > .adm-brand { display: flex; align-items: center; flex: none; height: 76px; margin: 0 -16px; padding: 0 28px; border-bottom: 1px solid var(--color-border); }
 .adm-brand { font: 700 19px var(--font-heading); } .adm-brand span { color: var(--color-accent); }
 .adm-shell nav { display: grid; gap: 20px; padding: 20px 0; }
-.adm-shell nav p { margin: 0 0 6px; padding: 0 12px; font-size: 12px; color: var(--color-text-secondary); }
+.adm-shell aside nav > div { display: grid; gap: 4px; }
+.adm-shell nav p { margin: 0 0 2px; padding: 0 12px; font-size: 12px; color: var(--color-text-secondary); }
 .adm-shell nav a, .adm-text { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 6px; }
 .adm-shell nav a:hover { background: var(--color-surface-muted); }
 .adm-shell nav a.active { background: var(--color-surface-muted); font-weight: 600; box-shadow: inset 3px 0 var(--color-accent); }
