@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react'
 import { modules } from '../data/modules'
-import type { AdminData } from '../types'
+import type { AdminData, Inquiry } from '../types'
 import { getClient } from './auth'
-import { saveRecord, updateAdminData, type Kind, type Row } from './store'
+import { saveRecord, today, updateAdminData, type Kind, type Row } from './store'
 
 type Status = 'loading' | 'ready' | 'error'
 const failed = 'Not saved. Check your connection and try again.'
@@ -48,6 +48,20 @@ export async function persist(kind: Kind, row: Row, changes: Partial<Row>, note:
   const item = saveRecord(kind, row, note)
   // History is secondary: the record is already saved.
   const log = await db.from('activity').insert(item)
+  if (log.error) console.error('Activity not saved', log.error)
+  return ''
+}
+
+/** Adds all the leads in one request, so either all are saved or none. */
+export async function importLeads(leads: Inquiry[]) {
+  const db = getClient()
+  if (!db) return failed
+  const columns = ['id', 'name', 'company', 'phone', 'email', 'source', 'notes', 'follow_up_on', 'message', 'website_type', 'budget', 'timeline', 'status'] as const
+  const result = await db.from('inquiries').insert(leads.map((l) => Object.fromEntries(columns.map((c) => [c, l[c]]))) as never).select('id')
+  if (result.error) return `Nothing was imported. ${result.error.message}`
+  const items = leads.map((l) => ({ id: crypto.randomUUID(), text: `Imported lead: ${l.name}`, date: today(), ref: l.id }))
+  updateAdminData((d) => ({ ...d, inquiries: [...leads, ...d.inquiries], activity: [...items, ...d.activity] }))
+  const log = await db.from('activity').insert(items)
   if (log.error) console.error('Activity not saved', log.error)
   return ''
 }
