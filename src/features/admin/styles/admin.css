@@ -196,3 +196,12 @@ html:has(.adm-modal[open]) { overflow: hidden; }
 .adm-progress meter::-webkit-meter-optimum-value { background: var(--color-accent); }
 .adm-progress meter::-moz-meter-bar { background: var(--color-accent); }
 .adm-recovery { display: grid; justify-items: start; gap: 8px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-border); } .adm-recovery p { margin: 0; }
+.adm-select { min-height: 46px; padding: 0 12px; border: 1px solid var(--color-border-strong); border-radius: 10px; background: var(--color-surface); color: var(--color-text-primary); font: 14px var(--font-body); }
+.adm-item { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-width: 0; overflow-wrap: anywhere; }
+.adm-list .adm-row > input, .adm-bulk input { width: 18px; height: 18px; flex: none; accent-color: var(--color-accent); }
+.adm-bulk label { display: flex; align-items: center; gap: 12px; }
+@media (max-width: 600px) { .adm-select { font-size: 16px; flex: 1 1 100%; } }
+.adm-filterbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.adm-filter { display: grid; gap: 4px; flex: 0 1 200px; min-width: 150px; font-size: 12px; color: var(--color-text-secondary); }
+.adm-filter .adm-select { width: 100%; min-width: 0; }
+@media (max-width: 600px) { .adm-filter { flex: 1 1 calc(50% - 12px); } }

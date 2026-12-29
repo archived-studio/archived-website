@@ -108,7 +108,6 @@ function View({ kind, id }: { kind: Kind; id: string }) {
           </Fragment>
         })}
         <div className="adm-actions adm-full">
-          {!creating && <DeleteButton what={module.one} note={kind === 'clients' ? 'Their inquiries and leads are kept.' : ''} busy={busy} onConfirm={() => void remove()} />}
           <Button className="is-secondary adm-push" onClick={() => { setMessage(''); if (creating) navigate(`/admin/${kind}`); else setEditing(false) }}>Cancel</Button>
           <Button type="submit" disabled={busy}>{creating ? `Create ${module.one}` : 'Save'}</Button>
         </div>
@@ -130,6 +129,7 @@ function View({ kind, id }: { kind: Kind; id: string }) {
       <div><h1>{String(record.name)} <StatusBadge status={stage} /></h1><p className="adm-muted">{subtitle.filter(Boolean).join(' · ')}</p></div>
       <div className="adm-actions">
         <Button className="is-secondary" onClick={() => { setMessage(''); setEditing(true) }}>Edit</Button>
+        <DeleteButton what={module.one} note={kind === 'clients' ? 'Their inquiries and leads are kept.' : ''} busy={busy} onConfirm={() => void remove()} />
         {kind === 'inquiries' && <>
           <details className="adm-more"><summary className="adm-button is-secondary">More</summary><div className="adm-panel" onClick={(e) => e.currentTarget.parentElement?.removeAttribute('open')}>
             <Button className="is-secondary" disabled={busy} onClick={() => void save({ starred: !inquiry.starred }, inquiry.starred ? 'Removed star' : 'Starred')}>{inquiry.starred ? 'Remove star' : 'Star'}</Button>

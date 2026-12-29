@@ -7,15 +7,15 @@ import type { Inquiry } from '../types'
 import ImportLeads from './ImportLeads'
 import LeadFields from './LeadFields'
 import LeadPage from './LeadPage'
-import Rows from './Rows'
+import { choices, followUp, followUpValues } from './filters'
+import ListView from './ListView'
+import { sources } from '../data/modules'
 import { isOpen, stages, words } from './lead'
 
 export default function Leads() {
   const { id } = useParams()
   const { inquiries } = useAdminData()
   const navigate = useNavigate()
-  const [search, setSearch] = useState('')
-  const [stage, setStage] = useState('open')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const leads = inquiries.filter((i) => i.source && i.source !== 'website')
@@ -58,11 +58,12 @@ export default function Leads() {
     return <LeadPage key={lead.id} lead={lead} />
   }
 
-  const rows = leads.filter((l) => (stage === 'all' || (stage === 'open' ? isOpen(l) : l.status === stage)) && `${l.name} ${l.company} ${l.phone} ${l.email}`.toLowerCase().includes(search.toLowerCase()))
+  const items = leads.map((l) => ({ id: l.id, title: l.name, sub: [l.company, l.phone || l.email, words(l.source), l.follow_up_on && `follow up ${l.follow_up_on}`], status: l.status, text: `${l.name} ${l.company} ${l.phone} ${l.email}`, date: l.created_at,
+    values: { Stage: [l.status, 'all', ...(isOpen(l) ? ['open'] : [])], 'Found through': ['all', l.source], 'Follow-up': followUpValues(l.follow_up_on) } }))
+  const stageFilter = choices('Stage', [...stages, 'converted', 'not-interested'], 'All', 'open')
+  stageFilter.options.splice(1, 0, ['open', 'Open'])
   return <>
     <PageHeader title="Leads" note={`${leads.filter(isOpen).length} open`} actions={<><Link className="adm-button is-secondary" to="import">Import</Link><Link className="adm-button" to="new">New lead</Link></>} />
-    <div className="adm-chips" role="group" aria-label="Filter by stage">{['open', ...stages, 'converted', 'not-interested', 'all'].map((s) => <button key={s} type="button" aria-pressed={stage === s} onClick={() => setStage(s)}>{words(s)}<b>{leads.filter((l) => s === 'all' || (s === 'open' ? isOpen(l) : l.status === s)).length}</b></button>)}</div>
-    <input className="adm-search" type="search" aria-label="Search leads" placeholder="Search by name, company, phone or email" value={search} onChange={(e) => setSearch(e.target.value)} />
-    <Rows key={`${stage}-${search}`} items={rows.map((l) => ({ id: l.id, title: l.name, sub: [l.company, l.phone || l.email, words(l.source), l.follow_up_on && `follow up ${l.follow_up_on}`], status: l.status, text: '' }))} empty={leads.length ? 'No leads match. Try another stage or search.' : 'No leads yet. Add or import someone you are contacting.'} />
+    <ListView items={items} filters={[stageFilter, choices('Found through', sources.slice(1)), followUp]} kind="inquiries" one="lead" empty="No leads yet. Add or import someone you are contacting." />
   </>
 }

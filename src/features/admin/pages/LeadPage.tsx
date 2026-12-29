@@ -56,7 +56,6 @@ export default function LeadPage({ lead }: { lead: Inquiry }) {
     <form className="adm-panel adm-form adm-two" onSubmit={edit}>
       <LeadFields lead={lead} />
       <div className="adm-actions adm-full">
-        <DeleteButton what="lead" busy={busy} onConfirm={() => void remove()} />
         <Button className="is-secondary adm-push" onClick={() => { setEditing(false); setMessage('') }}>Cancel</Button>
         <Button type="submit" disabled={busy}>Save</Button>
       </div>
@@ -73,6 +72,7 @@ export default function LeadPage({ lead }: { lead: Inquiry }) {
       </div>
       <div className="adm-actions">
         <Button className="is-secondary" onClick={() => { setEditing(true); setMessage('') }}>Edit</Button>
+        <DeleteButton what="lead" busy={busy} onConfirm={() => void remove()} />
         {lead.clientId
           ? <><Link className="adm-button is-secondary" to={`/admin/clients/${lead.clientId}`}>View client</Link><Link className="adm-button" to={`/admin/projects/new?inquiry=${lead.id}`}>Create project</Link></>
           : <><Button className="is-secondary" disabled={busy} onClick={() => void convert(true)}>Create project</Button><Button disabled={busy} onClick={() => void convert(false)}>Convert to client</Button></>}
