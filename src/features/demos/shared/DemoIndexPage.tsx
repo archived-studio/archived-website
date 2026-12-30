@@ -1,3 +1,4 @@
+import ServicePreview from '../../home/ServicePreview'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { services } from '../../../config/services'
@@ -15,6 +16,7 @@ function DemoIndexPage() {
         <ul className="demo-grid demo-grid-2">
           {ready.map((service) => (
             <li key={service.key} className="demo-card">
+              <div className="demo-preview" aria-hidden="true"><ServicePreview kind={service.key} fast={false} /></div>
               <p className="demo-eyebrow">{service.number} · {service.category}</p>
               <h2>{service.demoName}</h2>
               <p>{service.summary}</p>

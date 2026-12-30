@@ -100,7 +100,7 @@ function SelectedWork({ variant = 'home' }: SelectedWorkProps) {
 
           <div className="project-details">
             <div className="project-meta">
-              <span>01 / CLIENT PROJECT</span>
+              <span>CLIENT PROJECT / 01</span>
               <span>FASHION & COMMERCE</span>
             </div>
 

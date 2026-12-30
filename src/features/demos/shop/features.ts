@@ -2,30 +2,30 @@ import type { DemoFeaturePages } from '../shared/guide'
 
 const features: DemoFeaturePages = {
   shop: [
-    { id: 'shop-banner', title: 'Storefront introduction', text: 'A focused campaign area introduces the store and gives visitors a clear route into the catalogue.' },
-    { id: 'shop-catalogue', title: 'Featured product catalogue', text: 'Visitors can explore featured products and continue into the full searchable catalogue.' },
-    { id: 'shop-cart', title: 'Connected shopping journey', text: 'Product discovery, cart, checkout and order management work together as one sample commerce flow.' },
+    { id: 'shop-banner', title: 'Show what you sell at once', text: 'Visitors understand the store and reach products in one tap.' },
+    { id: 'shop-catalogue', title: 'Put best sellers first', text: 'Highlight the products you most want people to see.' },
+    { id: 'shop-cart', title: 'Sell without back-and-forth messages', text: 'Customers order themselves and you receive the details.' },
   ],
   category: [
-    { id: 'shop-catalogue', title: 'Search and filter products', text: 'Search the catalogue, narrow by category or price, sort results and filter by stock availability.' },
+    { id: 'shop-catalogue', title: 'Shoppers find items faster', text: 'Search, filter and sort to reach the right product.' },
   ],
   product: [
-    { id: 'shop-product', title: 'Product details and variants', text: 'Choose product options, check availability and add the selected item to the live cart.' },
+    { id: 'shop-product', title: 'Fewer questions before buying', text: 'Price, stock, size and colour are clear on one page.' },
   ],
   cart: [
-    { id: 'shop-cart', title: 'Live cart and order summary', text: 'Update quantities, remove items and review the order total before checkout.' },
+    { id: 'shop-cart', title: 'No surprise costs', text: 'Items and totals update before the customer commits.' },
   ],
   checkout: [
-    { id: 'shop-checkout', title: 'Checkout form', text: 'Enter sample delivery details, choose a payment method and place a demo order.' },
+    { id: 'shop-checkout', title: 'Complete orders, first time', text: 'Delivery area, address and payment are collected together.' },
   ],
   admin: [
-    { id: 'shop-admin', title: 'Store administration', text: 'Review store performance, recent orders and catalogue activity from one admin overview.' },
+    { id: 'shop-admin', title: 'Run the store from one place', text: 'See orders and low stock without spreadsheets.' },
   ],
   'admin-products': [
-    { id: 'shop-products', title: 'Product management', text: 'Add sample products and update the catalogue without connecting a real store.' },
+    { id: 'shop-products', title: 'Add products yourself', text: 'New items appear in the store straight away.' },
   ],
   'admin-orders': [
-    { id: 'shop-orders', title: 'Order management', text: 'Review sample orders and change their fulfilment status.' },
+    { id: 'shop-orders', title: 'Keep every order moving', text: 'Update the status from pending to delivered.' },
   ],
 }
 

@@ -142,7 +142,7 @@ function ServicesPage() {
             >
               <div className="services-feature-copy">
                 <span className="services-feature-label">{service.number} <span>/</span> {service.category}</span>
-                <h2>{service.title}</h2>
+                <h2>{service.name}</h2>
                 <p className="services-feature-description">{service.description}</p>
                 <div className="services-deliverables">
                   <span className="services-deliverables-heading">TYPICAL DELIVERABLES</span>

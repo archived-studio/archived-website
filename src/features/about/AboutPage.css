@@ -58,7 +58,7 @@
 .about-hero h1 span,
 .about-philosophy-content h2 span,
 .about-cta h2 span {
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
 }
 
 .about-hero-bottom {
@@ -230,7 +230,7 @@
 
 .about-principle {
   display: grid;
-  grid-template-columns: 55px 1fr 1.1fr 25px;
+  grid-template-columns: 55px 1fr 1.1fr 42px;
   align-items: center;
   gap: 25px;
   padding: 29px 25px;
@@ -272,15 +272,6 @@
   line-height: 1.7;
 }
 
-.about-principle > svg {
-  color: var(--color-accent);
-  transition: transform 180ms ease;
-}
-
-.about-principle:hover > svg {
-  transform: translate(3px, -3px);
-}
-
 /* Capabilities — unified tonal panel */
 
 .about-capabilities {
@@ -318,7 +309,7 @@
 
 .about-capability {
   display: grid;
-  grid-template-columns: 35px 1fr 20px;
+  grid-template-columns: 35px 1fr 32px;
   align-items: center;
   gap: 15px;
   padding: 22px 23px;
@@ -348,18 +339,6 @@
   font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 500;
-}
-
-.about-capability svg {
-  color: var(--about-card-muted);
-  transition:
-    color 180ms ease,
-    transform 180ms ease;
-}
-
-.about-capability:hover svg {
-  color: var(--color-accent);
-  transform: translate(3px, -3px);
 }
 
 /* Closing CTA — same tonal treatment */
@@ -469,18 +448,13 @@
   }
 
   .about-principle {
-    grid-template-columns: 35px 1fr 20px;
+    grid-template-columns: 35px 1fr 42px;
     gap: 15px;
     padding: 25px 20px;
   }
 
   .about-principle p {
     grid-column: 2;
-  }
-
-  .about-principle > svg {
-    grid-column: 3;
-    grid-row: 1;
   }
 
   .about-capabilities {
@@ -522,7 +496,7 @@
   }
 
   .about-principle {
-    grid-template-columns: 28px 1fr 18px;
+    grid-template-columns: 28px 1fr 42px;
     gap: 10px;
     padding: 23px 15px;
   }
@@ -553,10 +527,12 @@
 @media (prefers-reduced-motion: reduce) {
   .about-scroll-link,
   .about-principle,
-  .about-principle > svg,
   .about-capability,
-  .about-capability svg,
   .about-cta-button {
     transition: none;
   }
+}
+
+@media (max-width: 850px) {
+  .about-principle .row-icon { grid-column: 3; grid-row: 1; }
 }

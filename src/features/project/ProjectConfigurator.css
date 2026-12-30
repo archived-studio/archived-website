@@ -57,3 +57,5 @@
 @media (max-width: 760px) { .project-configurator { padding: 76px 0 90px; } .configurator-header { margin-bottom: 54px; } .configurator-service-grid, .configurator-package-grid, .configurator-addons-layout { grid-template-columns: 1fr; } .configurator-summary { position: static; } .configurator-choice-card, .configurator-package-card { padding: 23px; } }
 @media (max-width: 480px) { .configurator-progress { gap: 5px; } .configurator-progress-step { gap: 6px; font-size: 10px; } .configurator-actions { align-items: stretch; flex-direction: column-reverse; } .configurator-back-button, .configurator-next-button { width: 100%; } .configurator-addon { align-items: flex-start; flex-wrap: wrap; } .configurator-addon-quote { margin-left: 34px; } }
 @media (prefers-reduced-motion: reduce) { .configurator-choice-card, .configurator-package-card { transition: none; } }
+
+.configurator-header h1 span { color: var(--color-accent); }

@@ -16,6 +16,7 @@ import automationFeatures from '../automation/features'
 import { useDemoDevice } from './device'
 import DemoScrollToTop from './DemoScrollToTop'
 import './demo.css'
+import DemoBackToTop from './DemoBackToTop'
 
 const demoKeys: Record<string, ServiceKey> = { web: 'web', shop: 'commerce', app: 'app', automation: 'automation' }
 
@@ -45,6 +46,7 @@ function DemoLayoutContent() {
           </div>
         </div>
         <Footer />
+        {serviceKey && <DemoBackToTop key="to-top" />}
       </div>
   )
 }

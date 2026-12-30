@@ -344,3 +344,5 @@
     padding-top: 75px;
   }
 }
+
+.work-heading h1 span { color: var(--color-accent); }

@@ -111,7 +111,7 @@ function ServicesOverview() {
                 )}
 
                 <div className="service-card-content">
-                  <h3>{service.title}</h3>
+                  <h3>{service.name}</h3>
                   <p>{service.summary}</p>
                 </div>
 
@@ -124,7 +124,7 @@ function ServicesOverview() {
                     <Link
                       to={service.demoUrl}
                       className="service-card-link"
-                      aria-label={`View live demo of ${service.title}`}
+                      aria-label={`View live demo of ${service.name}`}
                     >
                       <span>View live demo</span>
                       <ArrowUpRight size={17} />
@@ -134,7 +134,7 @@ function ServicesOverview() {
                   <Link
                     to={`/services#${service.anchor}`}
                     className="service-card-explore"
-                    aria-label={`Explore service: ${service.title}`}
+                    aria-label={`Explore service: ${service.name}`}
                   >
                     <span>Explore service</span>
                     <ArrowRight size={16} />

@@ -1,0 +1,13 @@
+
+.row-icon {
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: var(--color-surface-muted);
+  color: var(--color-accent);
+}
+.about-principle .row-icon, .about-capability .row-icon { background: var(--about-card-detail); }
+.about-capability span.row-icon { width: 32px; height: 32px; }

@@ -4,7 +4,16 @@ import { demoReady, type ServiceKey } from './demoStatus'
 
 export type { ServiceKey }
 
+/** Names shown to visitors. `title` stays as the value saved in the database. */
+export const serviceNames: Record<string, string> = {
+  'Web Development': 'Business Websites',
+  'E-commerce Solutions': 'E-commerce Stores',
+  'Custom Web Applications': 'Web Applications',
+  'Integrations & Automation': 'Automation & Integrations',
+}
+
 export type Service = {
+  name: string
   key: ServiceKey
   number: string
   category: string
@@ -36,10 +45,11 @@ export const services: Service[] = [
     number: '01',
     category: 'DIGITAL PRESENCE',
     title: 'Web Development',
+    name: 'Business Websites',
     shortLabel: 'Web',
     anchor: 'web-development',
     demoUrl: '/demo/web',
-    demoName: 'Web Development Demo',
+    demoName: 'Business Website Demo',
     demoShortName: 'WEB DEMO',
     chips: ['RESPONSIVE', 'SEO READY', 'CONTACT FORMS'],
     icon: Code2,
@@ -63,10 +73,11 @@ export const services: Service[] = [
     number: '02',
     category: 'COMMERCE SYSTEMS',
     title: 'E-commerce Solutions',
+    name: 'E-commerce Stores',
     shortLabel: 'Commerce',
     anchor: 'ecommerce',
     demoUrl: '/demo/shop',
-    demoName: 'E-commerce Demo',
+    demoName: 'E-commerce Store Demo',
     demoShortName: 'SHOP DEMO',
     chips: ['CATALOGUE', 'CART & CHECKOUT', 'ORDER ADMIN'],
     icon: ShoppingBag,
@@ -90,6 +101,7 @@ export const services: Service[] = [
     number: '03',
     category: 'DIGITAL PRODUCTS',
     title: 'Custom Web Applications',
+    name: 'Web Applications',
     shortLabel: 'Apps',
     anchor: 'web-applications',
     demoUrl: '/demo/app',
@@ -117,10 +129,11 @@ export const services: Service[] = [
     number: '04',
     category: 'CONNECTED SYSTEMS',
     title: 'Integrations & Automation',
+    name: 'Automation & Integrations',
     shortLabel: 'Automation',
     anchor: 'automation',
     demoUrl: '/demo/automation',
-    demoName: 'Automation Demo',
+    demoName: 'Automation & Integrations Demo',
     demoShortName: 'FLOW DEMO',
     chips: ['API LINKS', 'WORKFLOWS', 'NOTIFICATIONS'],
     icon: Workflow,

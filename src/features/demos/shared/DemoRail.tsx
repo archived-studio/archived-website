@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { LayoutGrid, ListChecks, Monitor, RotateCcw, Smartphone, Tablet } from 'lucide-react'
+import { LayoutGrid, ListChecks, Monitor, Rocket, RotateCcw, Smartphone, Tablet } from 'lucide-react'
 import { serviceByKey } from '../../../config/services'
 import type { ServiceKey } from '../../../config/demoStatus'
 import { useDemoDevice } from './device'
 import { useFeatureGuide } from './guide'
 import Sheet from './Sheet'
+import { offers } from './offer'
 
 const demoLinks: { key: ServiceKey; to: string }[] = [
   { key: 'web', to: '/demo/web' },
@@ -60,6 +61,9 @@ function DemoRail({ serviceKey }: { serviceKey: ServiceKey }) {
           <RotateCcw size={18} /><span>Reset</span>
         </button>
       )}
+      <Link to="/start-project" state={{ service: serviceByKey(serviceKey).title, packageId: offers[serviceKey].packageId }} className="demo-rail-button" aria-label="Start a project like this">
+        <Rocket size={18} /><span>Build</span>
+      </Link>
       {menuOpenedAt === location.key && (
         <Sheet title="Switch demo" root={guideRoot} onClose={() => setMenuOpenedAt(null)}>
           <nav aria-label="Demos">

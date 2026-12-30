@@ -1221,6 +1221,13 @@
   border: 1px solid var(--color-border);
   border-radius: 4px;
   background: var(--color-background);
+  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease;
+}
+
+.services-maintenance-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-muted);
 }
 
 .services-maintenance-card h3 {
@@ -1317,7 +1324,8 @@
 @media (prefers-reduced-motion: reduce) {
 
   .services-package-card,
-  .services-package-button {
+  .services-package-button,
+  .services-maintenance-card {
     transition: none;
   }
 }
@@ -1331,3 +1339,5 @@
     scroll-margin-top: 76px;
   }
 }
+
+.services-hero-copy h1 span { color: var(--color-accent); }
