@@ -206,3 +206,42 @@ html:has(.adm-modal[open]) { overflow: hidden; }
 .adm-filter { display: grid; gap: 4px; flex: 0 1 200px; min-width: 150px; font-size: 12px; color: var(--color-text-secondary); }
 .adm-filter .adm-select { width: 100%; min-width: 0; }
 @media (max-width: 600px) { .adm-filter { flex: 1 1 calc(50% - 12px); } }
+
+/* color, icons and motion */
+.adm-shell { --blue: #3b6fb6; --violet: #7a5bb5; --amber: #a86a12; --green: #3f7d5a; --rose: #b4535f; --teal: #24797a; }
+:root[data-theme='dark'] .adm-shell { --blue: #8ab4f0; --violet: #bda4ee; --amber: #e5b567; --green: #8fcca5; --rose: #eb98a3; --teal: #7fcaca; }
+.adm-shell { --c: var(--teal); }
+.adm-c-dashboard { --c: var(--teal); } .adm-c-inquiries { --c: var(--blue); } .adm-c-leads { --c: var(--violet); }
+.adm-c-clients { --c: var(--green); } .adm-c-projects { --c: var(--amber); } .adm-c-settings { --c: var(--rose); }
+.adm-chip { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 9px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.adm-shell nav a svg { color: var(--c); transition: transform .2s; }
+.adm-shell nav a:hover svg { transform: scale(1.18); }
+.adm-shell nav a.active { background: color-mix(in srgb, var(--c) 12%, transparent); box-shadow: inset 3px 0 var(--c); }
+.adm-panel h2 { display: flex; align-items: center; gap: 10px; }
+.adm-stats dt { display: flex; align-items: center; gap: 10px; }
+.adm-stats > div { box-shadow: inset 0 3px var(--c); transition: background-color .2s; }
+.adm-stats > div:hover { background: color-mix(in srgb, var(--c) 7%, var(--color-surface)); }
+.adm-stats .adm-chip, .adm-panel h2 .adm-chip { transition: transform .2s; }
+.adm-stats > div:hover .adm-chip, .adm-grid .adm-panel:hover h2 .adm-chip { transform: scale(1.12) rotate(-6deg); }
+.adm-grid .adm-panel { transition: transform .22s, border-color .22s; }
+.adm-grid .adm-panel:hover { transform: translateY(-4px); border-color: var(--c); }
+.adm-row { transition: padding .2s; }
+a.adm-row:hover { padding-inline: 8px; }
+.adm-badge.is-new, .adm-badge.is-planning { --b: var(--blue); }
+.adm-badge.is-contacted, .adm-badge.is-proposal-sent, .adm-badge.is-review { --b: var(--violet); }
+.adm-badge.is-follow-up, .adm-badge.is-final-follow-up, .adm-badge.is-in-progress { --b: var(--amber); }
+.adm-badge.is-interested, .adm-badge.is-converted, .adm-badge.is-completed, .adm-badge.is-active { --b: var(--green); }
+.adm-badge.is-not-interested { --b: var(--rose); }
+.adm-badge { border-color: color-mix(in srgb, var(--b, var(--color-text-secondary)) 45%, transparent); background: color-mix(in srgb, var(--b, transparent) 12%, transparent); }
+.adm-shell .adm-badge { color: var(--b, var(--color-text-secondary)); }
+.adm-shell .adm-button { transition: transform .18s, opacity .18s; }
+.adm-shell .adm-button:hover:not(:disabled) { transform: translateY(-2px); opacity: .86; }
+.adm-content main > * { animation: adm-in .35s ease backwards; }
+.adm-content main > :nth-child(2) { animation-delay: .05s; }
+.adm-content main > :nth-child(3) { animation-delay: .1s; }
+.adm-content main > :nth-child(n+4) { animation-delay: .15s; }
+@keyframes adm-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .adm-shell *, .adm-content main > * { transition: none !important; animation: none !important; }
+  .adm-shell .adm-grid .adm-panel:hover, .adm-shell .adm-button:hover, .adm-shell nav a:hover svg, .adm-shell .adm-chip { transform: none !important; }
+}
