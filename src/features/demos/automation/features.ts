@@ -2,17 +2,17 @@ import type { DemoFeaturePages } from '../shared/guide'
 
 const features: DemoFeaturePages = {
   automation: [
-    { id: 'flow-library', title: 'Workflow library', text: 'Reusable workflows connect common business events to practical actions.' },
+    { id: 'flow-library', title: 'Stop repeating the same tasks', text: 'Switch routine jobs on once and let them run.' },
   ],
   run: [
-    { id: 'flow-runner', title: 'Visual workflow run', text: 'Submit a sample inquiry and watch each connected workflow step execute.' },
-    { id: 'flow-failure', title: 'Error handling and retries', text: 'Simulate a failed step, observe retry attempts and review the resulting team alert.' },
+    { id: 'flow-runner', title: 'Watch the work happen', text: 'See each step complete, from the inquiry to your team.' },
+    { id: 'flow-failure', title: 'Problems do not go unnoticed', text: 'A failed step is retried, then your team is told.' },
   ],
   connections: [
-    { id: 'flow-connections', title: 'Connected tools', text: 'Review the tools a workflow can connect to and distinguish connected services from available integrations.' },
+    { id: 'flow-connections', title: 'Your tools work together', text: 'Information moves between services without copying it by hand.' },
   ],
   activity: [
-    { id: 'flow-activity', title: 'Workflow activity log', text: 'Review successful and failed sample executions with their status and duration.' },
+    { id: 'flow-activity', title: 'Check what ran and when', text: 'Every run is listed with its result.' },
   ],
 }
 

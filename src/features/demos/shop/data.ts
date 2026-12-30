@@ -9,12 +9,13 @@ export const seedProducts: ShopProduct[] = Array.from({ length: 12 }, (_, index)
   sizes: ['S', 'M', 'L'],
   colours: ['Sage', 'Charcoal', 'Sand'],
 }))
-export type ShopOrder = { id: number; name: string; total: number; status: 'Pending' | 'Packed' | 'Shipped' | 'Delivered'; date: string }
+export type ShopOrder = { id: number; name: string; total: number; payment?: string; area?: string; status: 'Pending' | 'Packed' | 'Shipped' | 'Delivered'; date: string }
+const daysAgo = (days: number) => new Date(Date.now() - days * 86400000).toISOString().slice(0, 10)
 export const seedOrders: ShopOrder[] = [
-  { id: 1006, name: 'Client A', total: 2850, status: 'Pending', date: '2026-12-21' },
-  { id: 1005, name: 'Client B', total: 1750, status: 'Packed', date: '2026-12-20' },
-  { id: 1004, name: 'Client C', total: 4100, status: 'Shipped', date: '2026-12-19' },
-  { id: 1003, name: 'Client A', total: 1250, status: 'Delivered', date: '2026-12-18' },
-  { id: 1002, name: 'Client D', total: 2200, status: 'Delivered', date: '2026-12-17' },
-  { id: 1001, name: 'Client B', total: 950, status: 'Delivered', date: '2026-12-16' },
+  { id: 1006, name: 'Client A', total: 2850, status: 'Pending', date: daysAgo(1) },
+  { id: 1005, name: 'Client B', total: 1750, status: 'Packed', date: daysAgo(2) },
+  { id: 1004, name: 'Client C', total: 4100, status: 'Shipped', date: daysAgo(3) },
+  { id: 1003, name: 'Client A', total: 1250, status: 'Delivered', date: daysAgo(4) },
+  { id: 1002, name: 'Client D', total: 2200, status: 'Delivered', date: daysAgo(5) },
+  { id: 1001, name: 'Client B', total: 950, status: 'Delivered', date: daysAgo(6) },
 ]

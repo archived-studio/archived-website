@@ -170,3 +170,5 @@
 
 @media (max-width: 900px) { .svc-preview { aspect-ratio: 16 / 10; } }
 @media (max-width: 650px) { .svc-preview { aspect-ratio: 2 / 1; } }
+
+.svc-preview-toast { top: 1em; bottom: auto; right: 4.5em; }

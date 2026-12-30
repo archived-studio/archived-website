@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, UserRound, X } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Code2, Layers3, Menu, Moon, ShoppingBag, Sun, UserRound, Workflow, X } from 'lucide-react'
 import { useTheme } from '../../lib/theme'
 import './Navbar.css'
 
@@ -15,10 +15,10 @@ const navigation = [
 ]
 
 const demoLinks = [
-  { label: 'Web Development', path: '/demo/web' },
-  { label: 'E-commerce', path: '/demo/shop' },
-  { label: 'Web Applications', path: '/demo/app' },
-  { label: 'Automation', path: '/demo/automation' },
+  { label: 'Business Websites', path: '/demo/web', icon: Code2, hint: 'Pages, forms and FAQs' },
+  { label: 'E-commerce Stores', path: '/demo/shop', icon: ShoppingBag, hint: 'Cart, checkout and admin' },
+  { label: 'Web Applications', path: '/demo/app', icon: Layers3, hint: 'Roles, records and reports' },
+  { label: 'Automation & Integrations', path: '/demo/automation', icon: Workflow, hint: 'Triggers, steps and alerts' },
 ]
 
 function Navbar() {
@@ -101,7 +101,8 @@ function Navbar() {
                 <span className="navbar-demo-label">Interactive demos</span>
                 {demoLinks.map((demo) => (
                   <NavLink key={demo.path} to={demo.path} onClick={closeMenu} className={({ isActive }) => `navbar-demo-item ${isActive ? 'active' : ''}`}>
-                    {demo.label}<ArrowUpRight size={14} />
+                    <span className="navbar-demo-icon" aria-hidden="true"><demo.icon size={18} /></span>
+                    <span className="navbar-demo-text"><b>{demo.label}</b><small>{demo.hint}</small></span>
                   </NavLink>
                 ))}
                 <Link to="/demo" className="navbar-demo-all" onClick={closeMenu}>Explore all demos <span aria-hidden="true">→</span></Link>

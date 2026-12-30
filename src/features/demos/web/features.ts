@@ -2,25 +2,25 @@ import type { DemoFeaturePages } from '../shared/guide'
 
 const features: DemoFeaturePages = {
   home: [
-    { id: 'home-hero', title: 'Clear first impression', text: 'A focused headline and supporting copy explain what the business does straight away.' },
-    { id: 'home-actions', title: 'Visible next steps', text: 'Primary actions make it easy to book a call or explore the services.' },
-    { id: 'home-trust', title: 'Trust signals', text: 'Short reassurance points answer common concerns before a visitor gets in touch.' },
-    { id: 'home-services', title: 'Service previews', text: 'A small selection of services helps visitors understand the offer quickly.' },
-    { id: 'home-testimonial', title: 'Customer feedback', text: 'One concise testimonial adds a human proof point without distracting from the page.' },
+    { id: 'home-hero', title: 'Visitors know what you do', text: 'The first screen says what you offer and what to do next.' },
+    { id: 'home-actions', title: 'More people get in touch', text: 'Quote and service buttons are where visitors look.' },
+    { id: 'home-trust', title: 'Build confidence early', text: 'Short promises answer doubts before they are asked.' },
+    { id: 'home-services', title: 'Show your main services', text: 'Visitors spot what they need and read more.' },
+    { id: 'home-testimonial', title: 'Let customers vouch for you', text: 'A space for genuine reviews from your clients.' },
   ],
   services: [
-    { id: 'services-list', title: 'Scannable service cards', text: 'Each service has a short description and a direct path to ask a question.' },
-    { id: 'services-faq', title: 'Expandable answers', text: 'Visitors can open the questions they care about without leaving the page.' },
+    { id: 'services-list', title: 'Easy to compare services', text: 'Each service is explained briefly with a way to ask.' },
+    { id: 'services-faq', title: 'Fewer repeat phone calls', text: 'Common questions are answered before people ring you.' },
   ],
   about: [
-    { id: 'about-intro', title: 'Business story', text: 'A short introduction gives the business room to explain its approach.' },
-    { id: 'about-values', title: 'Working principles', text: 'A simple set of values communicates how the team works.' },
-    { id: 'about-team', title: 'Team section', text: 'A consistent team layout can introduce the people behind the service.' },
-    { id: 'about-numbers', title: 'Key numbers', text: 'Useful business facts are easy to scan in a compact grid.' },
+    { id: 'about-intro', title: 'Tell people who you are', text: 'Your story makes the business feel real and approachable.' },
+    { id: 'about-values', title: 'Explain how you work', text: 'Customers know what to expect from you.' },
+    { id: 'about-team', title: 'Show the people behind it', text: 'Familiar faces make first contact easier.' },
+    { id: 'about-numbers', title: 'Show your experience', text: 'A few true figures say more than long text.' },
   ],
   contact: [
-    { id: 'contact-info', title: 'Contact options', text: 'Hours and contact methods are grouped together so visitors know how to reach the business.' },
-    { id: 'contact-form', title: 'Validated enquiry form', text: 'The form checks required details locally and shows a demo-only confirmation.' },
+    { id: 'contact-info', title: 'Reach you their way', text: 'Phone, email, hours and location sit together.' },
+    { id: 'contact-form', title: 'Receive usable inquiries', text: 'The form checks details so you can reply.' },
   ],
 }
 

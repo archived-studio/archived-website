@@ -1,34 +1,39 @@
 
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Code2, Layers, Rocket, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { m } from 'framer-motion'
 import './Process.css'
+import RowIcon from '../../components/layout/RowIcon'
 
 const steps = [
   {
     number: '01',
-    title: 'Discovery',
+    icon: Search,
+    title: 'Discover',
     description:
       'We start by understanding your business, your audience and the problem you want to solve.',
     deliverable: 'Clarity & requirements',
   },
   {
     number: '02',
-    title: 'Design',
+    icon: Layers,
+    title: 'Plan',
     description:
-      'We plan the structure and user experience, then establish a visual direction that fits your brand.',
-    deliverable: 'Structure & visual direction',
+      'We define the scope, structure and visual direction, then agree a clear project roadmap.',
+    deliverable: 'Scope & roadmap',
   },
   {
     number: '03',
-    title: 'Development',
+    icon: Code2,
+    title: 'Build',
     description:
-      'We turn the approved direction into a responsive, functional and maintainable digital product.',
+      'We design, develop and refine a responsive, maintainable digital product.',
     deliverable: 'Working digital product',
   },
   {
     number: '04',
-    title: 'Testing & Launch',
+    icon: Rocket,
+    title: 'Launch',
     description:
       'We test the experience across devices, resolve issues and prepare the product for deployment.',
     deliverable: 'Tested & deployed product',
@@ -113,7 +118,7 @@ function Process() {
                 <p>{step.deliverable}</p>
               </div>
 
-              <ArrowUpRight className="process-arrow" size={20} />
+              <RowIcon icon={step.icon} />
             </m.article>
           ))}
         </m.div>

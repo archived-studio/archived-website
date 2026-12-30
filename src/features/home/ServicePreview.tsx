@@ -1,8 +1,8 @@
 import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from 'react'
 import { useInView, useReducedMotion } from 'framer-motion'
 import {
-  Database, FileText, Footprints, Glasses, Headphones, Mail, Search,
-  Shirt, ShoppingBag, Users, Watch,
+  Armchair, Coffee, Database, Flame, Flower2, Lamp, Soup, FileText, Mail, Search,
+  ShoppingBag, Users, 
 } from 'lucide-react'
 import type { ServiceKey } from '../../config/demoStatus'
 import './ServicePreview.css'
@@ -58,19 +58,19 @@ function WebSketch() {
 }
 
 const products = [
-  { icon: Shirt, name: 'Shirt', price: '৳1,200' },
-  { icon: Watch, name: 'Watch', price: '৳2,450' },
-  { icon: ShoppingBag, name: 'Tote bag', price: '৳850' },
-  { icon: Headphones, name: 'Headset', price: '৳1,900' },
-  { icon: Footprints, name: 'Sneakers', price: '৳3,200' },
-  { icon: Glasses, name: 'Glasses', price: '৳990' },
+  { icon: Flower2, name: 'Product 1', price: '৳1,250' },
+  { icon: Coffee, name: 'Product 2', price: '৳1,650' },
+  { icon: Armchair, name: 'Product 3', price: '৳1,850' },
+  { icon: Flame, name: 'Product 4', price: '৳1,100' },
+  { icon: Lamp, name: 'Product 5', price: '৳2,100' },
+  { icon: Soup, name: 'Product 6', price: '৳2,200' },
 ]
 
 function CommerceSketch() {
   return (
     <div className="svc-preview-shop">
       <div className="svc-preview-shop-head">
-        <strong>Store</strong>
+        <strong>Your Business</strong>
         <span><Search />Search products</span>
         <div className="svc-preview-cart">
           <ShoppingBag />
@@ -87,7 +87,7 @@ function CommerceSketch() {
           </div>
         ))}
       </div>
-      <div className="svc-preview-toast">✓ Watch added to cart</div>
+      <div className="svc-preview-toast">✓ Product 2 added to cart</div>
     </div>
   )
 }
@@ -98,7 +98,7 @@ function AppSketch() {
   return (
     <div className="svc-preview-app">
       <div className="svc-preview-app-side">
-        <strong><i />Workspace</strong>
+        <strong><i />Your Business</strong>
         <span className="is-active">Dashboard</span><span>Records</span><span>Reports</span><span>Team</span>
       </div>
       <div className="svc-preview-app-main">
@@ -155,7 +155,7 @@ function AutomationSketch() {
 
 const sketches = { web: WebSketch, commerce: CommerceSketch, app: AppSketch, automation: AutomationSketch }
 
-/** Decorative browser-frame sketch. Loops only while it is on screen. */
+/** Category Cative browser-frame sketch. Loops only while it is on screen. */
 function ServicePreview({ kind, fast }: { kind: ServiceKey; fast: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.4 })

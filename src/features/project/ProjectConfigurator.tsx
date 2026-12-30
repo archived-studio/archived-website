@@ -1,3 +1,4 @@
+import { serviceNames } from '../../config/services'
 import { useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, CheckCircle2 } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -137,7 +138,7 @@ function ProjectConfigurator() {
               {serviceOptions.map((item, index) => (
                 <button className="configurator-choice-card" type="button" key={item.name} onClick={() => chooseService(item.name)}>
                   <span className="configurator-choice-number">0{index + 1}</span>
-                  <strong>{item.name}</strong>
+                  <strong>{serviceNames[item.name] ?? item.name}</strong>
                   <span>{item.description}</span>
                   <span className="configurator-choice-action">Choose service <ArrowRight size={15} /></span>
                 </button>
@@ -151,13 +152,13 @@ function ProjectConfigurator() {
             <div className="configurator-section-heading">
               <span className="section-eyebrow">STEP 02 / PACKAGE</span>
               <h2>Choose your starting point.</h2>
-              <p>Selected service: <strong>{service}</strong>. Choose a suitable package or a discovery-led custom engagement.</p>
+              <p>Selected service: <strong>{serviceNames[service]}</strong>. Choose a suitable package or a discovery-led custom engagement.</p>
             </div>
             <div className="configurator-package-grid">
               {availablePackages.map((item) => (
                 <button type="button" key={item.id} className={`configurator-package-card ${packageId === item.id ? 'is-selected' : ''}`} onClick={() => setPackageId(item.id)} aria-pressed={packageId === item.id}>
                   <span className="configurator-choice-number">{item.id === 'essential' ? '01' : item.id === 'commerce' ? '02' : '03'} / PACKAGE</span>
-                  <strong>{item.name}</strong>
+                  <strong>{serviceNames[item.name] ?? item.name}</strong>
                   <span className="configurator-package-price">{item.priceLabel}</span>
                   <span className="configurator-package-description">{item.description}</span>
                   <span className="configurator-package-features">{item.features.map((feature) => <span key={feature}><Check size={14} />{feature}</span>)}</span>
@@ -197,7 +198,7 @@ function ProjectConfigurator() {
               <aside className="configurator-summary">
                 <span className="section-eyebrow">YOUR PROJECT</span>
                 <h3>Project summary</h3>
-                <div><small>Service</small><strong>{service}</strong></div>
+                <div><small>Service</small><strong>{serviceNames[service]}</strong></div>
                 <div><small>Package</small><strong>{selectedPackage.name}</strong></div>
                 <div><small>Starting price</small><strong>{selectedPackage.priceLabel}</strong></div>
                 <div><small>Additional requirements</small><strong>{selectedAddOnLabels.length ? selectedAddOnLabels.length : 'None selected'}</strong></div>

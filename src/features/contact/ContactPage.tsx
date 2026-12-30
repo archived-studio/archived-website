@@ -1,3 +1,4 @@
+import { serviceNames } from '../../config/services'
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -204,7 +205,7 @@ function ContactPage() {
           transition={{ duration: 0.7 }}
         >
           <span className="contact-page-eyebrow">
-            LET'S WORK TOGETHER — 01
+            LET'S WORK TOGETHER / 01
           </span>
 
           <h1>
@@ -302,7 +303,7 @@ function ContactPage() {
               <>
                 <div className="contact-form-heading">
                   <span className="contact-page-label">
-                    PROJECT INQUIRY — 02
+                    PROJECT INQUIRY / 02
                   </span>
 
                   <h2>Tell us about your project.</h2>
@@ -433,7 +434,7 @@ function ContactPage() {
 
                         {serviceOptions.map((service) => (
                           <option key={service} value={service}>
-                            {service}
+                            {serviceNames[service]}
                           </option>
                         ))}
                       </select>

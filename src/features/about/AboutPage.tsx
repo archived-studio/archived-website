@@ -1,5 +1,7 @@
+import { serviceNames } from '../../config/services'
+import RowIcon from '../../components/layout/RowIcon'
 
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Code2, Layers3, PenTool, RefreshCw, Search, ShoppingBag, Workflow } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { m } from 'framer-motion'
 import './AboutPage.css'
@@ -38,6 +40,9 @@ const capabilities = [
   'Integrations & Automation',
 ]
 
+const principleIcons = [Search, PenTool, Code2, RefreshCw]
+const capabilityIcons = [Code2, ShoppingBag, Layers3, Workflow]
+
 function AboutPage() {
   return (
     <div className="about-page">
@@ -51,7 +56,7 @@ function AboutPage() {
           transition={{ duration: 0.7 }}
         >
           <span className="about-eyebrow">
-            ABOUT THE STUDIO — 01
+            ABOUT THE STUDIO / 01
           </span>
 
           <h1>
@@ -93,7 +98,7 @@ function AboutPage() {
         {/* Philosophy */}
         <section className="about-philosophy" id="philosophy">
           <div className="about-section-label">
-            <span>02 / OUR PHILOSOPHY</span>
+            <span>OUR PHILOSOPHY / 02</span>
           </div>
 
           <div className="about-philosophy-content">
@@ -121,7 +126,7 @@ function AboutPage() {
         {/* Principles */}
         <section className="about-principles">
           <div className="about-section-heading">
-            <span className="about-eyebrow">03 — HOW WE THINK</span>
+            <span className="about-eyebrow">HOW WE THINK / 03</span>
             <h2>
               A considered approach
               <br />
@@ -147,7 +152,7 @@ function AboutPage() {
 
                 <p>{principle.description}</p>
 
-                <ArrowUpRight size={19} />
+                <RowIcon icon={principleIcons[index]} />
               </m.article>
             ))}
           </div>
@@ -156,7 +161,7 @@ function AboutPage() {
         {/* Capabilities */}
         <section className="about-capabilities">
           <div>
-            <span className="about-eyebrow">04 — WHAT WE DO</span>
+            <span className="about-eyebrow">WHAT WE DO / 04</span>
             <h2>
               Thoughtful design.
               <br />
@@ -172,8 +177,8 @@ function AboutPage() {
             {capabilities.map((capability, index) => (
               <div className="about-capability" key={capability}>
                 <span>0{index + 1}</span>
-                <strong>{capability}</strong>
-                <ArrowUpRight size={18} />
+                <strong>{serviceNames[capability]}</strong>
+                <RowIcon icon={capabilityIcons[index]} />
               </div>
             ))}
           </div>
@@ -181,7 +186,7 @@ function AboutPage() {
 
         {/* CTA */}
         <section className="about-cta">
-          <span className="about-eyebrow">05 — START SOMETHING</span>
+          <span className="about-eyebrow">START SOMETHING / 05</span>
           <h2>
             Have something
             <br />

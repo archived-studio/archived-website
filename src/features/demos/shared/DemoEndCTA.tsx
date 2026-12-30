@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
+import { offers } from './offer'
 import { serviceByKey, type ServiceKey } from '../../../config/services'
 
 function DemoEndCTA({ service }: { service: ServiceKey }) {
@@ -8,9 +9,10 @@ function DemoEndCTA({ service }: { service: ServiceKey }) {
       <div>
         <p className="demo-eyebrow">LIKE WHAT YOU SEE? / DEMO</p>
         <h2>Get this built <span>for your business.</span></h2>
+        <p>{offers[service].price}. Final quote after discussion.</p>
       </div>
       <div className="demo-actions">
-        <Link to="/start-project" state={{ service: serviceByKey(service).title }} className="demo-button">
+        <Link to="/start-project" state={{ service: serviceByKey(service).title, packageId: offers[service].packageId }} className="demo-button">
           Start a project <ArrowUpRight size={16} />
         </Link>
         <Link to="/services#project-packages" className="demo-button demo-button-quiet">View pricing</Link>

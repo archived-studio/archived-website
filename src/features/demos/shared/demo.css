@@ -332,3 +332,17 @@
 @media (max-width: 900px) {
   [data-device='desktop'] .demo-sheet, [data-device='tablet'] .demo-sheet { margin-top: 96px; max-height: calc(100dvh - 112px); }
 }
+
+.demo-index h1 span { color: var(--color-accent); }
+.demo-index .demo-card > .service-preview, .demo-preview { margin-bottom: 18px; }
+
+a.demo-rail-button { text-decoration: none; }
+
+.demo-toast { position: fixed; right: 20px; bottom: 20px; z-index: 60; max-width: min(360px, calc(100vw - 40px)); padding: 12px 16px; border-radius: 6px; background: var(--color-inverse-surface); color: var(--color-inverse-text); font-size: 13px; }
+/* One button shape in every demo */
+.demo-root :is(.demo-button, .shop-primary, .shop-secondary, .app-button, .flow-primary) { min-height: 44px; padding-inline: 18px; border-radius: 6px; font: 600 13px var(--font-body); }
+
+
+
+.demo-to-top { position: fixed; right: 20px; bottom: 84px; z-index: 50; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); color: var(--color-text-primary); box-shadow: var(--shadow-floating); cursor: pointer; }
+.demo-to-top:hover { background: var(--color-surface-muted); }
